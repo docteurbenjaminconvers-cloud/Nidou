@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experts-comptables et AGA : le dossier 2035 de vos clients, prêt — Lucien</title>
+<meta name="description" content="Vos clients indépendants classent leurs recettes et dépenses dans les rubriques de la 2035 avec Lucien. Vous consultez leur dossier par un lien, en lecture seule, sans compte à créer.">
+<link rel="canonical" href="https://monlucien.fr/experts-comptables.html">
+<meta property="og:title" content="Lucien pour les experts-comptables">
+<meta property="og:description" content="Le dossier 2035 de vos clients indépendants, classé et partagé en lecture seule.">
+<meta property="og:image" content="https://monlucien.fr/img/partage.png">
+<meta property="og:url" content="https://monlucien.fr/experts-comptables.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#FBF4F0">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="accueil.css">
+<script>var LUCIEN_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /onrender\.com$|^app\./.test(location.hostname) ? "" : "https://nidou.onrender.com";</script>
+<style>
+.ec-hero{padding:48px 0 88px}
+.ec-hero .l{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:center}
+.ec-hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04;max-width:14ch}
+.ec-tel{justify-self:center;width:min(300px,80%);border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -30px rgba(59,42,58,.4)}
+.ec-tel img{width:100%;height:auto}
+.voit{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.voit div{background:var(--papier);border-radius:28px;padding:28px}
+.voit h3{margin-bottom:14px}
+.voit ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.voit li{padding-left:28px;position:relative}
+.voit li::before{position:absolute;left:0;font-weight:900}
+.voit .oui li::before{content:"✓";color:#1F6B4A}
+.voit .non li::before{content:"×";color:var(--corail);font-size:20px;line-height:1.1}
+.ec-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ec-form input{min-height:54px;border-radius:999px;border:0;padding:0 20px;font:600 16px var(--texte);color:var(--encre);background:#fff;min-width:0}
+.ec-form .btn{grid-column:1/-1}
+#p-msg{margin-top:12px;font-weight:700;color:#9FDDBF}
+#p-msg.erreur{color:#FFB8A6}
+@media (max-width:860px){.ec-hero .l{grid-template-columns:minmax(0,1fr)}.voit{grid-template-columns:1fr}.ec-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="barre">
+  <div class="l">
+    <a class="marque" href="./" aria-label="Lucien, accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="32" fill="#D95F45"/><path d="M12 21.5c0-2.6 2.7-4.3 5-3.2l11.5 6.2v15l-11.5 6.2c-2.3 1.1-5-.6-5-3.2z" fill="#FBF4F0"/><path d="M52 21.5c0-2.6-2.7-4.3-5-3.2l-11.5 6.2v15l11.5 6.2c2.3 1.1 5-.6 5-3.2z" fill="#FBF4F0"/><rect x="26.5" y="24.5" width="11" height="15" rx="4" fill="#E9B23A"/></svg>Lucien</a>
+    <nav aria-label="Sections">
+      <a href="#fonctionnement">Comment ça marche</a>
+      <a class="btn" href="#partenaire">Devenir partenaire</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="ec-hero">
+  <div class="l">
+    <div>
+      <h1>Vos clients indépendants préparent. Vous validez.</h1>
+      <p class="sous">Avec Lucien, vos clients libéraux et micro-entrepreneurs classent leurs recettes et leurs dépenses dans les rubriques de la 2035, à partir de leur compte pro. Ils vous donnent un lien : vous voyez leur dossier, sans compte à créer.</p>
+      <div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+        <a class="btn" href="#partenaire">Devenir cabinet partenaire</a>
+        <a class="btn clair" href="app/">Voir la démo</a>
+      </div>
+    </div>
+    <div class="ec-tel"><img src="img/app-espace-pro.webp" alt="L'espace Vie pro d'un indépendant dans Lucien" width="600" height="1298"></div>
+  </div>
+</section>
+
+<section class="rubriques">
+  <div class="l">
+    <h2>Seulement l'activité, rien d'autre.</h2>
+    <p class="sous">Le lien que votre client vous donne ouvre son activité professionnelle, et elle seule.</p>
+    <div class="voit">
+      <div class="oui">
+        <h3>Ce que vous voyez</h3>
+        <ul>
+          <li>Les recettes et les dépenses de l'activité, classées rubrique par rubrique de la 2035</li>
+          <li>Le livre des recettes et des dépenses, à télécharger</li>
+          <li>Le matériel à immobiliser et les dépenses non classées, signalés</li>
+          <li>Pour un micro-entrepreneur : chiffre d'affaires, cotisations URSSAF, plafonds et seuils de TVA</li>
+        </ul>
+      </div>
+      <div class="non">
+        <h3>Ce que vous ne voyez pas</h3>
+        <ul>
+          <li>Les comptes et les dépenses personnels du foyer</li>
+          <li>Les bulletins de salaire et les papiers de la famille</li>
+          <li>Rien de modifiable : l'accès est en lecture seule</li>
+          <li>Rien au-delà d'un an, ni après que votre client a retiré le lien</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gestes" id="fonctionnement">
+  <div class="l">
+    <h2>Trois étapes, sans logiciel de plus.</h2>
+    <ol>
+      <li><h3>Vous vous inscrivez</h3><p>Nous vérifions votre cabinet ou votre AGA, puis nous vous envoyons votre code partenaire par email.</p></li>
+      <li><h3>Vos clients l'utilisent</h3><p>Avec votre code, leur premier mois d'abonnement à Lucien est offert.</p></li>
+      <li><h3>Ils vous partagent leur dossier</h3><p>Un lien en lecture seule, valable un an, qu'ils peuvent retirer à tout moment. Vous l'ouvrez dans votre navigateur.</p></li>
+    </ol>
+    <p class="note-prix" style="margin-top:36px">L'accès est gratuit pour les cabinets. Lucien n'est pas un logiciel de comptabilité et ne remplace pas votre travail : il prépare les pièces et le classement que vous révisez.</p>
+  </div>
+</section>
+
+<section class="fin" id="partenaire">
+  <div class="l">
+    <div class="carton">
+      <div>
+        <h2>Devenir cabinet partenaire</h2>
+        <p class="sous">Gratuit pour le cabinet. Vous recevez votre code dès que nous avons vérifié votre inscription.</p>
+      </div>
+      <div>
+        <form class="ec-form" id="form-partenaire" novalidate>
+          <input id="p-nom" required autocomplete="organization" placeholder="Nom du cabinet" aria-label="Nom du cabinet">
+          <input id="p-ville" autocomplete="address-level2" placeholder="Ville" aria-label="Ville">
+          <input id="p-email" type="email" required autocomplete="email" placeholder="Email professionnel" aria-label="Email professionnel" style="grid-column:1/-1">
+          <button class="btn" type="submit" id="p-envoyer">Envoyer mon inscription</button>
+        </form>
+        <p id="p-msg" role="status" hidden></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="l">
+    <span>© 2026 Lucien · Fait en Occitanie</span>
+    <nav aria-label="Pied de page"><a href="./">Accueil</a><a href="/guides/">Guides pratiques</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité</a><a href="ou-vont-vos-donnees.html">Où vont vos données</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var f = document.getElementById("form-partenaire"), m = document.getElementById("p-msg"), b = document.getElementById("p-envoyer");
+  function dire(t, erreur) { m.textContent = t; m.className = erreur ? "erreur" : ""; m.hidden = false; }
+  f.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var nom = document.getElementById("p-nom").value.trim(), email = document.getElementById("p-email").value.trim(), ville = document.getElementById("p-ville").value.trim();
+    if (nom.length < 2) { dire("Indiquez le nom du cabinet.", true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { dire("Vérifiez l'adresse email.", true); return; }
+    b.disabled = true; b.textContent = "Un instant…";
+    try {
+      var r = await fetch(LUCIEN_API + "/api/partenaires", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ nom: nom, email: email, ville: ville || undefined }) });
+      if (r.ok) { dire("Merci : nous vérifions votre cabinet et vous envoyons votre code par email."); f.reset(); }
+      else dire("L'inscription n'a pas pu être envoyée. Réessayez dans un instant, ou écrivez à bonjour@monlucien.fr.", true);
+    } catch (x) { dire("L'inscription n'a pas pu être envoyée. Réessayez dans un instant, ou écrivez à bonjour@monlucien.fr.", true); }
+    b.disabled = false; b.textContent = "Envoyer mon inscription";
+  });
+})();
+</script>
+</body>
+</html>
