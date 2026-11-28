@@ -33,6 +33,8 @@ import { Semaine, calculerSemaine } from "./screens/Semaine";
 import { Dossier, Dossiers } from "./screens/Dossiers";
 import { Menage } from "./screens/Menage";
 import { Partages } from "./screens/Partages";
+import { Courses } from "./screens/Courses";
+import { AgendaPerso } from "./screens/AgendaPerso";
 import { CoupDur, Urgence } from "./screens/Urgence";
 import { ConsentPage, VeilleDetail, VeilleNouvelle } from "./screens/Veille";
 import { ApiError } from "./api";
@@ -135,7 +137,7 @@ export default function App() {
     );
   }
 
-  const tab = route.s === "dossiers" || route.s === "dossier" || route.s === "menage" ? "docs" : route.s === "doc" || route.s === "add" ? "" : route.s === "membre" || route.s === "activite" || route.s === "veille" || route.s === "veille-nouvelle" || route.s === "partages" || route.s === "poche" ? "famille" : route.s;
+  const tab = route.s === "dossiers" || route.s === "dossier" || route.s === "menage" ? "docs" : route.s === "doc" || route.s === "add" ? "" : route.s === "membre" || route.s === "activite" || route.s === "veille" || route.s === "veille-nouvelle" || route.s === "partages" || route.s === "poche" || route.s === "courses" ? "famille" : route.s === "agenda-perso" ? "deadlines" : route.s;
 
   return (
     <FamilleCtx.Provider value={{ api, famille, household, go }}>
@@ -162,6 +164,8 @@ export default function App() {
       {route.s === "coup-dur" && route.id && <CoupDur cle={route.id} docs={docs} go={go} onBack={() => go("urgence")} />}
       {route.s === "menage" && <Menage api={api} docs={docs} go={go} onBack={() => go("docs")} onChanged={reload} toast={toast} />}
       {route.s === "dossiers" && <Dossiers docs={docs} go={go} onBack={() => go("docs")} />}
+      {route.s === "courses" && <Courses api={api} onBack={() => (history.length > 1 ? history.back() : go("home"))} toast={toast} />}
+      {route.s === "agenda-perso" && <AgendaPerso api={api} membres={famille?.membres ?? []} go={go} onBack={() => (history.length > 1 ? history.back() : go("deadlines"))} toast={toast} />}
       {route.s === "partages" && <Partages api={api} onBack={() => history.back()} toast={toast} />}
       {route.s === "poche" && route.id && <Poche api={api} membre={route.id} onBack={() => history.back()} toast={toast} />}
       {route.s === "dossier" && route.id && <Dossier cle={route.id} api={api} household={household} docs={docs} go={go} onBack={() => go("dossiers")} toast={toast} />}
@@ -176,7 +180,7 @@ export default function App() {
       {route.s === "semaine" && <Semaine point={calculerSemaine(household, deadlines, docs, budget, famille)} household={household} go={go} onBack={() => history.length > 1 ? history.back() : go("home")} />}
       {route.s === "connecteur" && <Connecteur api={api} onChanged={reload} household={household} go={go} onBack={() => history.length > 1 ? history.back() : go("settings")} toast={toast} />}
       {route.s === "settings" && <Settings api={api} household={household} onBack={() => go("home")} onPlan={() => reload()} toast={toast} go={go} />}
-      {(route.s === "home" || !["deadlines", "docs", "doc", "add", "budget", "settings", "notifs", "famille", "membre", "activite", "veille", "veille-nouvelle", "assistant", "connecteur", "semaine", "poche", "dossiers", "dossier", "menage", "urgence", "coup-dur", "offre", "espace", "partages", "location", "situations", "situation", "verif-pro"].includes(route.s) || (!route.id && ["membre", "activite", "veille", "veille-nouvelle", "doc", "dossier", "coup-dur", "espace", "situation", "location"].includes(route.s))) && (
+      {(route.s === "home" || !["deadlines", "docs", "doc", "add", "budget", "settings", "notifs", "famille", "membre", "activite", "veille", "veille-nouvelle", "assistant", "connecteur", "semaine", "poche", "dossiers", "dossier", "menage", "urgence", "coup-dur", "offre", "espace", "partages", "courses", "agenda-perso", "location", "situations", "situation", "verif-pro"].includes(route.s) || (!route.id && ["membre", "activite", "veille", "veille-nouvelle", "doc", "dossier", "coup-dur", "espace", "situation", "location"].includes(route.s))) && (
         <Today api={api} household={household} deadlines={deadlines} docs={docs} charges={charges} budget={budget} go={go} onDone={onDone} unread={notifs.unread} famille={famille} />
       )}
 
@@ -196,7 +200,7 @@ export default function App() {
           <button className="tab ordi" aria-current={tab === "settings" || tab === "connecteur" ? "page" : undefined} onClick={() => go("settings")}><TabIcon d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" />Réglages</button>
         </div>
       </nav>
-      {!["assistant", "add", "home"].includes(route.s) && (
+      {!["assistant", "add", "home", "courses"].includes(route.s) && (
         <button className="demander" onClick={() => go("assistant")} aria-label="Demander à Lucien">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>
           <span>Demander à Lucien</span>

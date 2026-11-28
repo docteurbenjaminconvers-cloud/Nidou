@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Api } from "../api";
-import type { Creneau, Deadline, FamilleReport } from "../types";
+import type { Creneau, Deadline, EvenementPerso, FamilleReport } from "../types";
 import { Portrait, pour } from "./Famille";
 
 type Membre = FamilleReport["membres"][number];
@@ -15,7 +15,11 @@ const EMOJI: [RegExp, string][] = [
   [/dessin|peinture|art/i, "🎨"], [/équitation|poney|cheval/i, "🐴"], [/gym|sport|athlé|course/i, "🏃"], [/anglais|cours|soutien|devoirs/i, "📚"],
   [/garde|nounou|baby|périscolaire|garderie/i, "🧸"], [/scout/i, "⛺"], [/médecin|orthodont|dentiste|kiné|ortho/i, "🩺"],
 ];
-const emoji = (titre: string, type: string) => EMOJI.find(([r]) => r.test(`${titre} ${type}`))?.[1] ?? "✨";
+/** A rendez-vous of a linked personal calendar, shaped like an activity for the day (type « perso »). */
+export const creneauxPerso = (perso: EvenementPerso[] | undefined, x: string): Creneau[] => (perso ?? []).filter((e) => e.date === x).map((e) => ({
+  jour: ((new Date(`${x}T12:00:00`).getDay() + 6) % 7) + 1, heure_debut: e.heure_debut, heure_fin: e.heure_fin, titre: e.titre, membre: null, member_id: e.member_id, lieu: e.lieu, type: "perso", activite_id: null,
+}));
+const emoji = (titre: string, type: string) => type === "perso" ? "🗓️" : EMOJI.find(([r]) => r.test(`${titre} ${type}`))?.[1] ?? "✨";
 
 const HEURE = 56; // px per hour in the day view
 const minutes = (h: string | null) => { if (!h) return null; const [a, b] = h.split(":").map(Number); return a * 60 + (b || 0); };
@@ -29,7 +33,7 @@ const vueInitiale = (): Vue => {
  * L'agenda de la famille, three ways: a day as a 24-hour notebook page, the week as sticky notes on a planner,
  * or the month. Each activity takes the colour of the person it concerns; tap faces to see only some members.
  */
-export function Semainier({ api, membres, semaine, deadlines, go, mois }: { api: Api; membres: Membre[]; semaine: Creneau[]; deadlines: Deadline[]; go: (s: string, id?: string) => void; mois?: (ouvrir: (jour: string) => void) => ReactNode }) {
+export function Semainier({ api, membres, semaine, deadlines, go, mois, perso }: { api: Api; membres: Membre[]; semaine: Creneau[]; deadlines: Deadline[]; go: (s: string, id?: string) => void; mois?: (ouvrir: (jour: string) => void) => ReactNode; perso?: EvenementPerso[] }) {
   const auj = iso(new Date());
   const [vue, setVueEtat] = useState<Vue>(vueInitiale);
   const [jourChoisi, setJourChoisi] = useState(auj);
@@ -50,11 +54,11 @@ export function Semainier({ api, membres, semaine, deadlines, go, mois }: { api:
     ? `${debut.getDate()} – ${fin.getDate()} ${fin.toLocaleDateString("fr-FR", { month: "long" })}`
     : `${debut.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} – ${fin.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
   const titreJour = new Date(`${jourChoisi}T12:00:00`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-  const actsDu = (x: string) => { const j = ((new Date(`${x}T12:00:00`).getDay() + 6) % 7) + 1; return semaine.filter((s) => s.jour === j && garde(s)).sort((a, b) => (a.heure_debut ?? "99").localeCompare(b.heure_debut ?? "99")); };
+  const actsDu = (x: string) => { const j = ((new Date(`${x}T12:00:00`).getDay() + 6) % 7) + 1; return [...semaine.filter((s) => s.jour === j), ...creneauxPerso(perso, x)].filter(garde).sort((a, b) => (a.heure_debut ?? "99").localeCompare(b.heure_debut ?? "99")); };
   const echsDu = (x: string) => deadlines.filter((e) => e.date.slice(0, 10) === x && gardeEch(e));
   const total = jours.reduce((n, d) => n + actsDu(iso(d)).length, 0);
   const ouvrirJour = (x: string) => { setJourChoisi(x); setVue("jour"); };
-  const ouvrirAct = (s: Creneau) => (s.activite_id ? go("activite", s.activite_id) : s.member_id ? go("membre", s.member_id) : go("famille"));
+  const ouvrirAct = (s: Creneau) => (s.type === "perso" ? go("agenda-perso") : s.activite_id ? go("activite", s.activite_id) : s.member_id ? go("membre", s.member_id) : go("famille"));
   const ouvrirEch = (e: Deadline) => (e.document_id ? go("doc", e.document_id) : e.member_id ? go("membre", e.member_id) : undefined);
 
   return (
@@ -126,7 +130,7 @@ export function Semainier({ api, membres, semaine, deadlines, go, mois }: { api:
                 {acts.map((s, i) => {
                   const qui = concernes(s);
                   return (
-                    <button key={i} className={`sem-note t-${teinteDe(s)}`} style={{ ["--r" as string]: `${(((k * 3 + i * 5) % 5) - 2) * 0.6}deg` }} onClick={() => ouvrirAct(s)}>
+                    <button key={i} className={`sem-note t-${teinteDe(s)}${s.type === "perso" ? " perso" : ""}`} style={{ ["--r" as string]: `${(((k * 3 + i * 5) % 5) - 2) * 0.6}deg` }} onClick={() => ouvrirAct(s)}>
                       <span className="sem-h">{s.heure_debut ?? "Journée"}{s.heure_fin ? `–${s.heure_fin}` : ""}</span>
                       <b><span aria-hidden>{emoji(s.titre, s.type)}</span> {s.titre}</b>
                       {s.lieu && <small>{s.lieu}</small>}
@@ -175,7 +179,7 @@ function Calepin({ jour, auj, acts, echs, teinteDe, concernes, api, ouvrirAct, o
       {(echs.length > 0 || journee.length > 0) && (
         <div className="cp-journee">
           {echs.map((e) => <button key={e.id} className="cp-etiq ech" onClick={() => ouvrirEch(e)}>📌 {e.titre.replace(/^[^:]+:\s*/, "")}</button>)}
-          {journee.map((s, i) => <button key={i} className={`cp-etiq t-${teinteDe(s)}`} onClick={() => ouvrirAct(s)}>{emoji(s.titre, s.type)} {s.titre}</button>)}
+          {journee.map((s, i) => <button key={i} className={`cp-etiq t-${teinteDe(s)}${s.type === "perso" ? " perso" : ""}`} onClick={() => ouvrirAct(s)}>{emoji(s.titre, s.type)} {s.titre}</button>)}
         </div>
       )}
       <div className="cp-page" ref={boite}>
@@ -187,7 +191,7 @@ function Calepin({ jour, auj, acts, echs, teinteDe, concernes, api, ouvrirAct, o
               const qui = concernes(p.s);
               const court = p.f - p.d < 50;
               return (
-                <button key={i} className={`cp-bloc t-${teinteDe(p.s)}${court ? " court" : ""}`} onClick={() => ouvrirAct(p.s)}
+                <button key={i} className={`cp-bloc t-${teinteDe(p.s)}${court ? " court" : ""}${p.s.type === "perso" ? " perso" : ""}`} onClick={() => ouvrirAct(p.s)}
                   style={{ top: (p.d / 60) * HEURE + 1, height: ((p.f - p.d) / 60) * HEURE - 3, left: `calc(${(p.col / p.cols) * 100}% + 2px)`, width: `calc(${100 / p.cols}% - 4px)` }}>
                   <span className="cp-t"><b>{emoji(p.s.titre, p.s.type)} {p.s.titre}</b><small>{p.s.heure_debut}{p.s.heure_fin ? `–${p.s.heure_fin}` : ""}{p.s.lieu ? ` · ${p.s.lieu}` : ""}</small></span>
                   {qui.length > 0 && <span className="sem-visages">{qui.slice(0, 4).map((m) => <Portrait key={m.id} api={api} m={m} size={court ? 18 : 24} />)}</span>}

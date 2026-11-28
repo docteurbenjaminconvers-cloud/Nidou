@@ -1705,3 +1705,43 @@ section.visite-cible { padding: 10px; margin-left: -10px; margin-right: -10px; }
 .rub-bientot { flex: none; font-size: 12.5px; font-weight: 800; color: var(--mist); background: var(--line); border-radius: 999px; padding: 6px 12px; }
 @media (min-width: 700px) { .rub-grille { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); } }
 @media (min-width: 1024px) { .rub-catalogue { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Liste de courses ---------- */
+.crs-ajout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 14px 0 16px; position: sticky; top: 0; z-index: 2; padding: 6px 0; background: var(--paper); }
+.crs-ajout .in { margin: 0; min-height: 52px; font-size: 16px; }
+.crs-ajout .btn { min-height: 52px; }
+.crs-liste { list-style: none; margin: 0; padding: 0; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.crs-liste li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; border-top: 1px solid var(--line); }
+.crs-liste li:first-child { border-top: 0; }
+.crs-case { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; background: none; border: 0; padding: 14px 4px 14px 16px; min-height: 56px; color: var(--ink); font: 600 16.5px var(--font); }
+.crs-rond { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--peach-ink); display: grid; place-items: center; color: var(--white); transition: background .15s; }
+.crs-rond svg { width: 16px; height: 16px; }
+.crs-liste li.on .crs-rond { background: var(--mint-ink); border-color: var(--mint-ink); }
+.crs-liste li.on .crs-texte { text-decoration: line-through; color: var(--mist); font-weight: 500; }
+.crs-texte small { display: block; font-size: 12.5px; font-weight: 600; color: var(--mist); margin-top: 1px; }
+.crs-suppr { width: 44px; height: 44px; border: 0; background: none; color: var(--mist); font-size: 24px; line-height: 1; border-radius: 50%; }
+.crs-suppr:hover { background: var(--peach); color: var(--peach-ink); }
+.crs-liste.fait { box-shadow: none; background: var(--moss-soft); }
+.crs-vide { text-align: center; padding: 26px 16px; background: var(--white); border-radius: var(--radius); }
+.crs-vide p { color: var(--mist); max-width: 34ch; margin: 10px auto 0; }
+
+/* ---------- Mon agenda perso ---------- */
+.agenda .agenda-tel + .agenda-tel { margin-top: 10px; }
+.agenda-tel-carte:has(img) { background: var(--lilac-soft); }
+.agenda-tel-carte:has(img) span span { color: var(--lilac-ink); }
+.ap-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ap-liste li { background: var(--white); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.ap-tete b { display: block; font-size: 16.5px; }
+.ap-reglages { margin-top: 10px; display: grid; gap: 8px; }
+.ap-bascule { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.35; margin: 6px 0; }
+.ap-bascule input { width: 20px; height: 20px; flex: none; accent-color: var(--nest); margin-top: 1px; }
+.ap-actions { display: flex; gap: 18px; flex-wrap: wrap; }
+.link.danger { color: var(--ember); }
+.ap-err { color: var(--ember); font-weight: 600; font-size: 14px; line-height: 1.4; }
+.ap-onglets { display: inline-flex; background: var(--white); border-radius: 999px; padding: 4px; gap: 2px; box-shadow: var(--shadow); }
+.ap-onglets button { border: 0; background: none; border-radius: 999px; padding: 8px 16px; font: 700 14.5px var(--font); color: var(--ink); min-height: 40px; }
+.ap-onglets button.on { background: var(--lilac-ink); color: var(--white); }
+.ap-etapes { margin: 14px 0 6px; padding-left: 22px; display: grid; gap: 8px; line-height: 1.45; }
+.ap-garanties { margin: 0; padding-left: 20px; display: grid; gap: 6px; line-height: 1.45; color: var(--ink); }
+/* personal rendez-vous in the agenda: same colour as the person, a dashed edge says « from your own calendar » */
+.sem-note.perso, .cp-bloc.perso, .cp-etiq.perso { outline: 2px dashed rgba(59, 42, 58, .28); outline-offset: -4px; }

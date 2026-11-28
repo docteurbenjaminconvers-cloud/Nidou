@@ -131,6 +131,8 @@ export const MODE_EMPLOI = `Mode d'emploi de Lucien (barre du bas : Aujourd'hui,
 - Dossiers prêts (en haut de Papiers) : location, CAF, école et cantine, prêt immobilier, passeport ou carte d'identité, sinistre. Lucien dit quelles pièces sont prêtes, trop anciennes ou manquantes, où les obtenir, et prépare un .zip avec le bordereau et les fichiers.
 - Combien de temps garder un papier : indiqué sur chaque papier (durées de service-public.fr) ; « Grand ménage » en haut de Papiers liste ce qui peut partir.
 - Agenda du téléphone : en bas de l'écran Agenda, abonnement Google, Apple ou Outlook (échéances et activités des enfants).
+- Mon agenda perso (écran Agenda, ou rubrique de l'accueil) : relier son propre agenda Google, Apple ou Outlook par son lien iCal ; ses rendez-vous s'affichent dans l'agenda de Lucien (icône 🗓️), visibles par soi seul sauf si on choisit de les montrer au foyer. Lecture seule, relu toutes les 30 minutes environ.
+- Liste de courses (rubrique de l'accueil, « Ajouter une rubrique » si elle n'y est pas) : une liste partagée par tout le foyer ; plusieurs articles d'un coup séparés par des virgules, on coche en magasin, « Retirer les cochés ».
 - En cas de coup dur (bas de l'accueil) : portefeuille perdu ou volé, dégât des eaux ou cambriolage, accident de voiture, hospitalisation ; étapes dans l'ordre, numéros utiles, numéros de contrat du foyer.
 - Vos espaces (accueil, sous « Votre semaine ») : modules en option. Budget expert (compte de résultat du foyer, prévisionnel par poste, bilan patrimonial, ratios d'endettement et d'épargne, clôture du mois, grand livre exportable). Vie pro (salarié : contrat, bulletins contrôlés, cumul du net imposable ; indépendant en BNC : livre des recettes et dépenses depuis le compte pro, rubriques de la 2035, micro ou réel, échéances). Patrimoine locatif (loyers rapprochés de la banque, impayés, quittances, relances, révision IRL, DPE, micro-foncier ou réel, LMNP).
 - L'offre (Réglages, « Modules et packs ») : socle Solo, Duo ou Tribu, modules à la carte, packs Sérénité, Indépendant, Patrimoine, Intégral ; annuel = 10 mois.
@@ -147,7 +149,7 @@ export const MODE_EMPLOI = `Mode d'emploi de Lucien (barre du bas : Aujourd'hui,
 
 const ECRANS: Record<string, string> = {
   home: "Accueil", add: "Ajouter un papier", docs: "Papiers", deadlines: "Agenda", budget: "Budget", famille: "Famille",
-  notifs: "Notifications", settings: "Réglages", connecteur: "Tuto du connecteur IA", semaine: "Votre semaine", dossiers: "Dossiers prêts", menage: "Grand ménage", urgence: "En cas de coup dur",
+  notifs: "Notifications", settings: "Réglages", connecteur: "Tuto du connecteur IA", semaine: "Votre semaine", dossiers: "Dossiers prêts", menage: "Grand ménage", urgence: "En cas de coup dur", courses: "Liste de courses", "agenda-perso": "Mon agenda perso",
 };
 
 const OUTIL_ECRAN: Anthropic.Tool = {

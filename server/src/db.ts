@@ -538,6 +538,12 @@ export class Db {
 
   leaveHousehold(household_id: string, user_id: string) {
     this.raw.prepare("DELETE FROM household_users WHERE household_id = ? AND user_id = ?").run(household_id, user_id);
+    try { // their personal calendars leave with them (agendaPerso.ts)
+      for (const a of this.raw.prepare("SELECT id FROM agendas_perso WHERE household_id = ? AND user_id = ?").all(household_id, user_id) as unknown as { id: string }[]) {
+        this.raw.prepare("DELETE FROM agenda_perso_evenements WHERE agenda_id = ?").run(a.id);
+        this.raw.prepare("DELETE FROM agendas_perso WHERE id = ?").run(a.id);
+      }
+    } catch { /* table not created yet */ }
   }
 
   householdsOfUser(user_id: string): (HouseholdRow & { role: string })[] {

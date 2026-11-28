@@ -33,8 +33,8 @@ export const RUBRIQUES: Rubrique[] = [
   { id: "pro", nom: "Vie pro", phrase: "Bulletins de salaire, revenus d'activité, 2035", teinte: "b", aller: () => ["espace", "pro"] },
   { id: "locatif", nom: "Locatif", phrase: "Loyers, quittances, révision, impôts", teinte: "d", aller: () => ["espace", "locatif"] },
   { id: "connecteur", nom: "Mon IA", phrase: "Claude ou ChatGPT consultent vos papiers, si vous l'autorisez", teinte: "b", aller: () => ["connecteur"] },
-  { id: "courses", nom: "Liste de courses", phrase: "Partagée avec la famille", teinte: "a", bientot: true },
-  { id: "agenda_perso", nom: "Mon agenda perso", phrase: "Google, Apple ou Outlook dans Lucien", teinte: "b", bientot: true },
+  { id: "courses", nom: "Liste de courses", phrase: "Une liste pour tout le foyer, cochée en magasin", teinte: "a", aller: () => ["courses"] },
+  { id: "agenda_perso", nom: "Mon agenda perso", phrase: "Google, Apple ou Outlook dans l'agenda de Lucien", teinte: "b", aller: () => ["agenda-perso"] },
 ];
 
 const CLE = "lucien.rubriques";

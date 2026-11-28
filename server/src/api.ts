@@ -44,6 +44,8 @@ import { remarquer, type EtapeSituation } from "./remarques.js";
 import { vueSituation, type SituationRow } from "./situationsApi.js";
 import { accesAutorise, MESSAGE_FERME, monterAcces, synchroniserOffert, entrerParLien } from "./acces.js";
 import { monterPartages } from "./partages.js";
+import { monterCourses } from "./courses.js";
+import { monterAgendaPerso } from "./agendaPerso.js";
 import { monterPoche } from "./poche.js";
 import { monterSituations } from "./situationsApi.js";
 import { bordereau, etatDossiers, etatKit, KITS } from "./dossiers.js";
@@ -102,7 +104,7 @@ export function dispositionFichier(type: "inline" | "attachment", nom: string): 
 /** Opaque, stable name of an invitation (a hash of its token, which is a login link and must stay secret). */
 const idInvitation = (token: string) => createHash("sha256").update(token).digest("base64url").slice(0, 16);
 
-export function createApi(db: Db, opts: { uploadDir: string }) {
+export function createApi(db: Db, opts: { uploadDir: string; fetcher?: typeof fetch }) {
   const api = new Hono();
   // every request has its own AI meter: what each call really cost is what the household's budget counts (ia.ts)
   api.use("*", (c, next) => avecCompteur(() => next()));
@@ -327,6 +329,8 @@ export function createApi(db: Db, opts: { uploadDir: string }) {
   monterSupport(api, db, { household, utilisateur: currentUser });
   monterAcces(api, db);
   monterPartages(api, db, { household });
+  monterCourses(api, db, { household, prenom: (c) => currentUser(c)?.prenom ?? null });
+  monterAgendaPerso(api, db, { household, user: currentUser, fetcher: opts.fetcher });
   monterPoche(api, db, { household });
   monterSituations(api, db, { household, prenom: (c) => currentUser(c)?.prenom ?? null });
 

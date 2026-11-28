@@ -43,6 +43,8 @@ import { remarquer } from "./remarques.js";
 import { vueSituation } from "./situationsApi.js";
 import { accesAutorise, MESSAGE_FERME, monterAcces, synchroniserOffert, entrerParLien } from "./acces.js";
 import { monterPartages } from "./partages.js";
+import { monterCourses } from "./courses.js";
+import { monterAgendaPerso } from "./agendaPerso.js";
 import { monterPoche } from "./poche.js";
 import { monterSituations } from "./situationsApi.js";
 import { bordereau, etatDossiers, etatKit, KITS } from "./dossiers.js";
@@ -342,6 +344,8 @@ export function createApi(db, opts) {
     monterSupport(api, db, { household, utilisateur: currentUser });
     monterAcces(api, db);
     monterPartages(api, db, { household });
+    monterCourses(api, db, { household, prenom: (c) => currentUser(c)?.prenom ?? null });
+    monterAgendaPerso(api, db, { household, user: currentUser, fetcher: opts.fetcher });
     monterPoche(api, db, { household });
     monterSituations(api, db, { household, prenom: (c) => currentUser(c)?.prenom ?? null });
     // ---------- abonnement (Stripe) ----------

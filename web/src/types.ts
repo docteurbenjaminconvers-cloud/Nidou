@@ -247,3 +247,12 @@ export interface AnalysePro { comptes: string[]; mois: number; prelevements: Pre
 export interface Remarque { cle: string; niveau: "alerte" | "conseil" | "info"; titre: string; detail: string; action: { libelle: string; route: string } | null }
 
 export interface EtatCoffre { chiffrement: boolean; categories: string[]; ouvert: boolean; jusqu_au: string | null; verrou: boolean; passkeys: { id: string; appareil: string | null; cree_le: string; utilisee_le: string | null }[]; duree_minutes: number }
+
+/** La liste de courses du foyer (courses.ts on the server). */
+export interface ArticleCourses { id: string; texte: string; coche: boolean; ajoute_par: string | null; cree_le: string; coche_le: string | null }
+export interface EtatCourses { articles: ArticleCourses[] }
+
+/** « Mon agenda perso » : Google, Apple or Outlook read through its iCal address (agendaPerso.ts). The address itself never comes back. */
+export interface AgendaPerso { id: string; nom: string; fournisseur: "google" | "apple" | "outlook" | "proton" | string; member_id: string | null; partage: boolean; a_moi: boolean; maj_le: string | null; erreur: string | null }
+export interface EvenementPerso { agenda_id: string; date: string; heure_debut: string | null; heure_fin: string | null; titre: string; lieu: string | null; member_id: string | null }
+export interface EtatAgendaPerso { agendas: AgendaPerso[]; evenements: EvenementPerso[] }

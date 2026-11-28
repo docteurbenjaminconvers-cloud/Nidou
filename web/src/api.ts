@@ -5,7 +5,7 @@ export type { EtatPoche };
 import type { RecherchePrix } from "../../server/src/observatoire";
 export interface EtatPrix { comparable: boolean; paye_mensuel: number; recherche: RecherchePrix | null; valable: boolean; restantes: number; par_mois: number; disponible: boolean }
 import { langueChoisie } from "./i18n/traduction";
-import type { AssistantEtat, AssistantMessage, AssistantReponse, AideResiliation, ChampsLettre, ChampsCourrier, BrouillonCourrier, DetailsDoc, EtatCoffre, Resiliation, Prevision, DepensePartagee, EtatPartages, ReglementPartage } from "./types";
+import type { AssistantEtat, AssistantMessage, AssistantReponse, AideResiliation, ChampsLettre, ChampsCourrier, BrouillonCourrier, DetailsDoc, EtatCoffre, Resiliation, Prevision, DepensePartagee, EtatPartages, ReglementPartage, EtatCourses, EtatAgendaPerso, ArticleCourses, AgendaPerso, EvenementPerso } from "./types";
 import type { Activite, AnalysePro, Remarque, BankStatus, DestinationCompte, BudgetAction, BudgetReport, ChargesReport, Deadline, Doc, FamilleReport, Household, ImportResult, Member, Mesure, Temoin, Banque, BanquesReport, Veille, VeillesReport, VuePersonne } from "./types";
 import demoFamille from "./demo/famille.json";
 import { MODULES, PACKS, SOCLE, SOCLE_INCLUT, droits, normaliser, type Espace, type ModuleId } from "../../server/src/offre";
@@ -44,6 +44,7 @@ export interface SignaturePublique {
   moi: { nom: string; signe_le: string | null }; signatures: { role: "bailleur" | "locataire"; nom: string; signe_le: string | null }[];
 }
 import { scenarios } from "../../server/src/urgence";
+import { articlesDe } from "../../server/src/coursesTexte";
 import { soldes as soldesPartages, suggestions as suggestionsPartages } from "../../server/src/partagesCalcul";
 import { pointSemaine } from "../../server/src/semaine";
 import { remarquer } from "../../server/src/remarques";
@@ -117,6 +118,16 @@ export interface Api {
   relancerCourrier(documentId: string): Promise<BrouillonCourrier>;
   envoyerLettreResiliation(champs: ChampsLettre & { email: string }): Promise<{ ok: true; envoye_a: string; copie: string }>;
   /** Shared expenses between members. */
+  courses(): Promise<EtatCourses>;
+  coursesAjouter(texte: string): Promise<EtatCourses>;
+  coursesCocher(id: string, coche: boolean): Promise<EtatCourses>;
+  coursesRetirer(id: string): Promise<EtatCourses>;
+  coursesVider(): Promise<EtatCourses>;
+  agendaPerso(): Promise<EtatAgendaPerso>;
+  agendaPersoAjouter(a: { url: string; nom?: string; member_id?: string | null; partage?: boolean }): Promise<EtatAgendaPerso>;
+  agendaPersoRegler(id: string, p: { nom?: string; member_id?: string | null; partage?: boolean }): Promise<EtatAgendaPerso>;
+  agendaPersoActualiser(id: string): Promise<EtatAgendaPerso & { erreur: string | null }>;
+  agendaPersoRetirer(id: string): Promise<EtatAgendaPerso>;
   partages(): Promise<EtatPartages>;
   ajouterDepensePartagee(d: { date: string; libelle: string; montant: number; paye_par: string; participants: string[]; transaction_id?: string | null }): Promise<EtatPartages>;
   supprimerDepensePartagee(id: string): Promise<EtatPartages>;
@@ -365,6 +376,16 @@ const serverApi: Api = {
   suiviCourriers: () => call("/courriers/suivi"),
   courrierRepondu: async (document_id, repondu) => { await call("/courriers/suivi/repondu", json({ document_id, repondu })); },
   relancerCourrier: (document_id) => call("/courriers/relance", json({ document_id })),
+  courses: () => call("/courses"),
+  coursesAjouter: (texte) => call("/courses", json({ texte })),
+  coursesCocher: (id, coche) => call(`/courses/${encodeURIComponent(id)}`, json({ coche }, "PATCH")),
+  coursesRetirer: (id) => call(`/courses/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  coursesVider: () => call("/courses/vider", { method: "POST" }),
+  agendaPerso: () => call("/agenda-perso"),
+  agendaPersoAjouter: (a) => call("/agenda-perso", json(a)),
+  agendaPersoRegler: (id, p) => call(`/agenda-perso/${encodeURIComponent(id)}`, json(p, "PATCH")),
+  agendaPersoActualiser: (id) => call(`/agenda-perso/${encodeURIComponent(id)}/actualiser`, { method: "POST" }),
+  agendaPersoRetirer: (id) => call(`/agenda-perso/${encodeURIComponent(id)}`, { method: "DELETE" }),
   partages: () => call("/partages"),
   ajouterDepensePartagee: (d) => call("/partages/depenses", json(d)),
   supprimerDepensePartagee: (id) => call(`/partages/depenses/${encodeURIComponent(id)}`, { method: "DELETE" }),
@@ -574,6 +595,8 @@ function rechercheDemo(d: Doc): NonNullable<EtatPrix["recherche"]> {
 
 function makeDemoApi(): Api {
   const state = {
+    courses: COURSES_DEMO.map((texte, k) => ({ id: `c${k}`, texte, coche: k === 4, ajoute_par: k % 2 ? "Camille" : "Moi", cree_le: new Date(Date.now() - k * 36e5).toISOString(), coche_le: k === 4 ? new Date().toISOString() : null })) as ArticleCourses[],
+    agendasPerso: [] as AgendaPerso[],
     depensesPartagees: [] as DepensePartagee[],
     reglementsPartages: [] as ReglementPartage[],
     resiliations: [] as Resiliation[],
@@ -673,6 +696,17 @@ function makeDemoApi(): Api {
       return { lues: 127, ajoutees: 127, doublons: 0 };
     },
     decide: async (cle, decision) => { state.decisions[cle] = decision; },
+    ...coursesDemo(() => state.courses, (l) => { state.courses = l; }),
+    agendaPerso: async () => agendaPersoDemo(state.agendasPerso),
+    agendaPersoAjouter: async (a) => {
+      const f = /google/i.test(a.url) ? "google" : /icloud/i.test(a.url) ? "apple" : /outlook|office/i.test(a.url) ? "outlook" : /proton/i.test(a.url) ? "proton" : null;
+      if (!f || !/^(https|webcals?):\/\//i.test(a.url.trim())) throw new Error("Lucien lit les agendas Google, Apple (iCloud), Outlook et Proton. Copiez le lien iCal donné par l'un d'eux.");
+      state.agendasPerso.push({ id: nouvelId(), nom: a.nom || { google: "Google Agenda", apple: "Apple Calendrier", outlook: "Outlook", proton: "Proton Calendar" }[f], fournisseur: f, member_id: a.member_id ?? state.famille.membres[0]?.id ?? null, partage: !!a.partage, a_moi: true, maj_le: new Date().toISOString(), erreur: null });
+      return agendaPersoDemo(state.agendasPerso);
+    },
+    agendaPersoRegler: async (id, p) => { state.agendasPerso = state.agendasPerso.map((a) => (a.id === id ? { ...a, ...p } : a)); return agendaPersoDemo(state.agendasPerso); },
+    agendaPersoActualiser: async () => ({ ...agendaPersoDemo(state.agendasPerso), erreur: null }),
+    agendaPersoRetirer: async (id) => { state.agendasPerso = state.agendasPerso.filter((a) => a.id !== id); return agendaPersoDemo(state.agendasPerso); },
     partages: async () => etatPartagesDemo(state.famille.membres, state.depensesPartagees, state.reglementsPartages),
     ajouterDepensePartagee: async (d) => { state.depensesPartagees.unshift({ id: nouvelId(), ...d, transaction_id: d.transaction_id ?? null }); return etatPartagesDemo(state.famille.membres, state.depensesPartagees, state.reglementsPartages); },
     supprimerDepensePartagee: async (id) => { state.depensesPartagees = state.depensesPartagees.filter((x) => x.id !== id); return etatPartagesDemo(state.famille.membres, state.depensesPartagees, state.reglementsPartages); },
@@ -1112,6 +1146,35 @@ export interface PartageComptable { token: string; member_id: string | null; nom
 export interface VueComptable { prenom: string; nom_comptable: string | null; expire_le: string; independant: import("../../server/src/viePro").RapportIndependant }
 
 /** Demo: the same pure functions as the server, on the Martin family's fictional accounts. */
+const COURSES_DEMO = ["Lait demi-écrémé", "Pain de mie", "Pommes", "Couches taille 4", "Café", "Lessive", "Yaourts nature"];
+function coursesDemo(lire: () => ArticleCourses[], poser: (l: ArticleCourses[]) => void): Pick<Api, "courses" | "coursesAjouter" | "coursesCocher" | "coursesRetirer" | "coursesVider"> {
+  const etat = (): EtatCourses => ({ articles: [...lire()].sort((a, b) => Number(a.coche) - Number(b.coche) || (a.coche ? (b.coche_le ?? "").localeCompare(a.coche_le ?? "") : a.cree_le.localeCompare(b.cree_le))) });
+  return {
+    courses: async () => etat(),
+    coursesAjouter: async (texte) => {
+      const l = lire();
+      for (const t of articlesDe(texte)) {
+        const deja = l.find((a) => a.texte.toLocaleLowerCase("fr") === t.toLocaleLowerCase("fr"));
+        if (deja) { deja.coche = false; deja.coche_le = null; } else l.push({ id: nouvelId(), texte: t, coche: false, ajoute_par: "Moi", cree_le: new Date().toISOString(), coche_le: null });
+      }
+      poser(l); return etat();
+    },
+    coursesCocher: async (id, coche) => { poser(lire().map((a) => (a.id === id ? { ...a, coche, coche_le: coche ? new Date().toISOString() : null } : a))); return etat(); },
+    coursesRetirer: async (id) => { poser(lire().filter((a) => a.id !== id)); return etat(); },
+    coursesVider: async () => { poser(lire().filter((a) => !a.coche)); return etat(); },
+  };
+}
+/** A made-up work calendar for the demo: the same few rendez-vous every week, around today. */
+function agendaPersoDemo(agendas: AgendaPerso[]): EtatAgendaPerso {
+  const evenements: EvenementPerso[] = [];
+  const modele: [number, string, string, string, string | null][] = [[1, "09:00", "10:00", "Réunion d'équipe", "Bureau"], [2, "12:30", "13:30", "Déjeuner avec Sophie", null], [3, "18:30", "19:30", "Yoga", "Studio du Peyrou"], [4, "14:00", "15:00", "Rendez-vous banque", null], [5, "17:00", "18:00", "Point projet", "Visio"]];
+  const lundi = new Date(); lundi.setHours(12, 0, 0, 0); lundi.setDate(lundi.getDate() - ((lundi.getDay() + 6) % 7) - 7);
+  for (const a of agendas) for (let s = 0; s < 6; s++) for (const [j, hd, hf, titre, lieu] of modele) {
+    const d = new Date(lundi); d.setDate(lundi.getDate() + s * 7 + j - 1);
+    evenements.push({ agenda_id: a.id, date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, heure_debut: hd, heure_fin: hf, titre, lieu, member_id: a.member_id });
+  }
+  return { agendas, evenements };
+}
 const nouvelId = () => Math.random().toString(36).slice(2, 10);
 
 /** Demo shared expenses: same arithmetic as the server (server/src/partages.ts, pure functions). */

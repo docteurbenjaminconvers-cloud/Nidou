@@ -1,10 +1,10 @@
 import { Bell } from "../notifications";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Api } from "../api";
-import type { Creneau as CreneauFamille, Deadline, FamilleReport, Household } from "../types";
+import type { Creneau as CreneauFamille, Deadline, EvenementPerso, FamilleReport, Household } from "../types";
 import { agendaIcs } from "../../../server/src/ics";
 import { DateChip, daysUntil, relative } from "../ui";
-import { Semainier } from "./Semainier";
+import { Semainier, creneauxPerso } from "./Semainier";
 
 const TYPE_LABEL: Record<string, string> = {
   resiliation: "Résiliation", renouvellement: "Renouvellement", expiration: "Expiration", garantie: "Garantie",
@@ -18,14 +18,25 @@ export function Deadlines({ api, membres, deadlines, go, onDone, unread, semaine
     { label: "Dans 1 à 3 mois", items: deadlines.filter((d) => daysUntil(d.date) > 30 && daysUntil(d.date) <= 90) },
     { label: "Plus tard", items: deadlines.filter((d) => daysUntil(d.date) > 90) },
   ].filter((g) => g.items.length);
+  const [perso, setPerso] = useState<EvenementPerso[]>([]);
+  const [nbAgendas, setNbAgendas] = useState(0);
+  useEffect(() => { api?.agendaPerso().then((x) => { setPerso(x.evenements); setNbAgendas(x.agendas.length); }).catch(() => null); }, [api]);
 
   return (
     <div className="screen colonnes agenda">
       <div className="top"><div><h1>Agenda</h1><p className="sub">{deadlines.length} échéance{deadlines.length > 1 ? "s" : ""} à venir, d'après vos papiers et votre famille</p></div><Bell unread={unread} onClick={() => go("notifs")} /></div>
       {api && membres
-        ? <Semainier api={api} membres={membres} semaine={semaine ?? []} deadlines={deadlines} go={go} mois={(ouvrir) => <Calendrier deadlines={deadlines} semaine={semaine ?? []} go={go} onDone={onDone} onOuvrir={ouvrir} />} />
+        ? <Semainier api={api} membres={membres} semaine={semaine ?? []} perso={perso} deadlines={deadlines} go={go} mois={(ouvrir) => <Calendrier deadlines={deadlines} semaine={semaine ?? []} perso={perso} go={go} onDone={onDone} onOuvrir={ouvrir} />} />
         : <Calendrier deadlines={deadlines} semaine={semaine ?? []} go={go} onDone={onDone} />}
       {deadlines.length === 0 && <div className="empty"><b>Aucune échéance</b>Ajoutez un contrat, une facture ou une pièce d'identité.</div>}
+      {api && (
+        <section className="section agenda-tel">
+          <button className="agenda-tel-carte" onClick={() => go("agenda-perso")}>
+            <span className="agenda-tel-ico" aria-hidden><img src="icones/agenda_perso.svg" width="28" height="28" alt="" /></span>
+            <span><b>{nbAgendas ? "Mon agenda perso" : "Votre agenda perso dans Lucien"}</b><span>{nbAgendas ? `${nbAgendas} agenda${nbAgendas > 1 ? "s" : ""} relié${nbAgendas > 1 ? "s" : ""} : vos rendez-vous s'affichent ici, avec l'icône 🗓️.` : "Vos rendez-vous Google, Apple ou Outlook à côté des activités des enfants."}</span></span>
+          </button>
+        </section>
+      )}
       {extra}
       {groups.map((g) => (
         <section className="section" key={g.label}>
@@ -61,14 +72,14 @@ const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
 const JOURS = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"];
 
 /** A month you can click through: each day shows its deadlines and the family's weekly activities. */
-function Calendrier({ deadlines, semaine, go, onDone, onOuvrir }: { deadlines: Deadline[]; semaine: Creneau[]; go: (s: string, id?: string) => void; onDone: (id: string) => void; onOuvrir?: (jour: string) => void }) {
+function Calendrier({ deadlines, semaine, perso, go, onDone, onOuvrir }: { deadlines: Deadline[]; semaine: Creneau[]; perso?: EvenementPerso[]; go: (s: string, id?: string) => void; onDone: (id: string) => void; onOuvrir?: (jour: string) => void }) {
   const auj = iso(new Date());
   const [mois, setMois] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const [choisi, setChoisi] = useState(auj);
   const parJour = new Map<string, Deadline[]>();
   for (const d of deadlines) parJour.set(d.date.slice(0, 10), [...(parJour.get(d.date.slice(0, 10)) ?? []), d]);
   const jourSemaine = (x: string) => ((new Date(`${x}T12:00:00`).getDay() + 6) % 7) + 1;
-  const activites = (x: string) => semaine.filter((c) => c.jour === jourSemaine(x)).sort((a, b) => (a.heure_debut ?? "99").localeCompare(b.heure_debut ?? "99"));
+  const activites = (x: string) => [...semaine.filter((c) => c.jour === jourSemaine(x)), ...creneauxPerso(perso, x)].sort((a, b) => (a.heure_debut ?? "99").localeCompare(b.heure_debut ?? "99"));
   // 6 rows of 7 days, starting on the Monday on or before the 1st
   const debut = new Date(mois); debut.setDate(1 - ((mois.getDay() + 6) % 7));
   const cases = Array.from({ length: 42 }, (_, k) => { const d = new Date(debut); d.setDate(debut.getDate() + k); return d; });
