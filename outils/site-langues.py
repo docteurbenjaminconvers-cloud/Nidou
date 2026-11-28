@@ -29,6 +29,11 @@ VIDES = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "me
 
 # alt texts, aria labels and the few words written outside data-i18n, so that images and screen readers follow the page language
 ATTRIBUTS = {
+    "L'accueil de Lucien : une question à poser, puis les rubriques du foyer": {"en": "Lucien's home screen: a question to ask, then the household's sections", "es": "El inicio de Lucien: una pregunta que hacer y luego las secciones del hogar", "it": "La home di Lucien: una domanda da fare, poi le sezioni della famiglia", "el": "Η αρχική οθόνη του Lucien: μια ερώτηση και μετά οι ενότητες του νοικοκυριού", "ar": "الشاشة الرئيسية للوسيان: سؤال تطرحه، ثم أقسام البيت"},
+    "Les rubriques de Lucien": {"en": "Lucien's sections", "es": "Las secciones de Lucien", "it": "Le sezioni di Lucien", "el": "Οι ενότητες του Lucien", "ar": "أقسام لوسيان"},
+    "Sections": {"en": "Sections", "es": "Secciones", "it": "Sezioni", "el": "Ενότητες", "ar": "الأقسام"},
+    "Pied de page": {"en": "Footer", "es": "Pie de página", "it": "Piè di pagina", "el": "Υποσέλιδο", "ar": "تذييل الصفحة"},
+    "Écran de Lucien": {"en": "Lucien screen", "es": "Pantalla de Lucien", "it": "Schermata di Lucien", "el": "Οθόνη του Lucien", "ar": "شاشة لوسيان"},
     "Lucien sur ordinateur": {"en": "Lucien on a computer", "es": "Lucien en el ordenador", "it": "Lucien sul computer", "el": "Ο Lucien στον υπολογιστή", "ar": "لوسيان على الحاسوب"},
     "Écrans sur ordinateur": {"en": "Computer screens", "es": "Pantallas en el ordenador", "it": "Schermate sul computer", "el": "Οθόνες στον υπολογιστή", "ar": "شاشات على الحاسوب"},
     "Lettre de résiliation préparée par Lucien": {"en": "Cancellation letter prepared by Lucien", "es": "Carta de baja preparada por Lucien", "it": "Lettera di disdetta preparata da Lucien", "el": "Επιστολή καταγγελίας που ετοίμασε ο Lucien", "ar": "رسالة إلغاء أعدّها لوسيان"},
@@ -64,6 +69,7 @@ ATTRIBUTS = {
     "Votre situation (facultatif)": {"en": "Your situation (optional)", "es": "Su situación (opcional)", "it": "La sua situazione (facoltativo)", "el": "Η κατάστασή σας (προαιρετικό)", "ar": "وضعك (اختياري)"},
 }
 TEXTES = {
+    ">Copier<": {"en": ">Copy<", "es": ">Copiar<", "it": ">Copia<", "el": ">Αντιγραφή<", "ar": ">نسخ<"},
     ">Guides pratiques<": {"en": ">Practical guides (in French)<", "es": ">Guías prácticas (en francés)<", "it": ">Guide pratiche (in francese)<", "el": ">Πρακτικοί οδηγοί (στα γαλλικά)<", "ar": ">أدلة عملية (بالفرنسية)<"},
     ">Guides pratiques : combien de temps garder ses papiers, résilier une assurance, dossier de location, déménagement →<": {"en": ">Practical guides, in French: how long to keep papers, cancelling insurance, rental applications, moving house →<", "es": ">Guías prácticas en francés: cuánto tiempo guardar los papeles, cancelar un seguro, expediente de alquiler, mudanza →<", "it": ">Guide pratiche in francese: per quanto conservare i documenti, disdire un'assicurazione, dossier per l'affitto, trasloco →<", "el": ">Πρακτικοί οδηγοί στα γαλλικά: πόσο κρατάμε τα έγγραφα, καταγγελία ασφάλισης, φάκελος ενοικίασης, μετακόμιση →<", "ar": ">أدلة عملية بالفرنسية: مدة الاحتفاظ بالأوراق، إلغاء التأمين، ملف الإيجار، الانتقال →<"},
     ">Vous pouvez aussi nous écrire : <": {"en": ">You can also write to us: <", "es": ">También puede escribirnos: <", "it": ">Può anche scriverci: <", "el": ">Μπορείτε επίσης να μας γράψετε: <", "ar": ">يمكنك أيضًا مراسلتنا: <"},

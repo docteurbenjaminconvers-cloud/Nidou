@@ -36,52 +36,249 @@
 <link rel="preload" href="../fonts/nunito-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monlucien.fr/#organisation", "name": "Lucien", "url": "https://monlucien.fr/", "logo": "https://monlucien.fr/apple-touch-icon.png", "email": "bonjour@monlucien.fr"}, {"@type": "WebSite", "@id": "https://monlucien.fr/#site", "name": "Lucien", "url": "https://monlucien.fr/", "inLanguage": ["fr", "en", "es", "it", "el", "ar"], "publisher": {"@id": "https://monlucien.fr/#organisation"}}, {"@type": "SoftwareApplication", "name": "Lucien", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, iOS, Android", "description": "لوسيان يرتّب أوراق عائلتك، وينبّهك قبل كل موعد استحقاق، ويجد لك الوفورات السهلة في مصاريفك. مع موصّل لمساعدك الذكي.", "url": "https://monlucien.fr/ar/", "inLanguage": "ar", "image": "https://monlucien.fr/img/partage.png", "publisher": {"@id": "https://monlucien.fr/#organisation"}, "offers": {"@type": "Offer", "price": "6.90", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "هل عليّ مسح كل شيء بنفسي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. تضيف الأوراق تباعًا: صورة عند وصول رسالة، بريد محوَّل لفاتورة. ويتعرّف لوسيان أيضًا على عقودك من الخصومات البنكية ويقترح إضافة الورقة الناقصة."}}, {"@type": "Question", "name": "أعيش وحدي: هل لوسيان مناسب لي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. لا شيء يلزمك بإضافة أحد: صيغة Solo تغطي شخصًا واحدًا. الأوراق والمواعيد والميزانية وملخّص الأحد وخطوات الطوارئ تعمل بالطريقة نفسها. وإن صرت يومًا تدير أوراق قريب، تضيفه بلمسة واحدة."}}, {"@type": "Question", "name": "هل يستطيع لوسيان تحضير ملف الإيجار الخاص بي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. للإيجار والمساعدات العائلية والمدرسة والقرض وجواز السفر والحوادث، يجمع لوسيان الوثائق المطلوبة، ويُشير إلى القديمة أو الناقصة، ويدلّك أين تحصل عليها، ويُحضّر ملفًا واحدًا مع قائمة بالمحتوى."}}, {"@type": "Question", "name": "هل يساعدني لوسيان عند الانتقال أو عند ولادة طفل؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. في «مواقف الحياة»، اختر ما يحدث وتاريخه: انتقال، ولادة، زواج أو شراكة مدنية، انفصال، وفاة قريب، سيارة جديدة، فقدان العمل، شراء مسكن، قرض عقاري، ابن يغادر للدراسة، التقاعد. تصل كل خطوة إلى أجندتك في التاريخ المناسب، مرتبطة بعقودك، مع الرسائل جاهزة: تغيير العنوان، إشعار المؤجّر."}}, {"@type": "Question", "name": "كم من الوقت يجب أن أحتفظ بوثائقي؟", "acceptedAnswer": {"@type": "Answer", "text": "تشير كل وثيقة إلى ذلك، وفق المدد التي تنشرها الإدارة الفرنسية: 5 سنوات لفاتورة الطاقة، 3 سنوات للإشعار الضريبي، وحتى التقاعد لقسائم الرواتب. يخبرك لوسيان بما يمكن التخلّص منه، وليس أبدًا عقدًا لا يزال ساريًا."}}, {"@type": "Question", "name": "هل يمكنني رؤية مواعيدي في تقويم هاتفي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم: اشترك مرة واحدة من شاشة التقويم، في Google أو Apple أو Outlook. تظهر المواعيد وأنشطة الأطفال تلقائيًا، مع تذكير مسبق."}}, {"@type": "Question", "name": "ماذا لو أخطأ الذكاء الاصطناعي في تاريخ؟", "acceptedAnswer": {"@type": "Answer", "text": "كل حقل مستخرَج يُعرض مع مستوى ثقته. تصحّحه بلمسة، فتُعاد حساب التذكيرات. لا يُنشأ أي موعد على تاريخ لم تتمكّن من رؤيته."}}, {"@type": "Question", "name": "هل يصل لوسيان إلى حسابي البنكي؟", "acceptedAnswer": {"@type": "Answer", "text": "أنت تختار: استيراد كشف حساب (CSV أو PDF) أو ربط بنكك عبر مجمّع مرخّص (Enable Banking). في هذه الحالة لا يتلقى لوسيان سوى قائمة العمليات، للقراءة فقط. لا يستطيع الدفع ولا التحويل، ولا يعرف بيانات دخولك."}}, {"@type": "Question", "name": "كيف يحسب لوسيان الوفورات؟", "acceptedAnswer": {"@type": "Answer", "text": "كل إجراء (إلغاء، إعادة تفاوض، حذف اشتراك مكرر) يحمل ربحًا سنويًا تقديريًا محسوبًا من اقتطاعاتك أنت. لا يضيف العدّاد توفيرًا إلا بعد إثباته: عندما يختفي الاقتطاع من كشوف حسابك بعد الإلغاء. لا يتضخّم أبدًا بالافتراضات."}}, {"@type": "Question", "name": "ما الفرق مع تطبيق ميزانية؟", "acceptedAnswer": {"@type": "Answer", "text": "تطبيق الميزانية يخبرك كم أنفقت. لوسيان يخبرك ماذا تلغي، وقبل أي تاريخ، وكم تربح، ويكتب الرسالة. يربط المصاريف بالعقود، وهو ما لا يستطيعه تطبيق الميزانية."}}, {"@type": "Question", "name": "كيف يعمل موصّل الذكاء الاصطناعي؟", "acceptedAnswer": {"@type": "Answer", "text": "تضيف لوسيان كموصّل في مساعدك (Claude وChatGPT وأي أداة متوافقة مع MCP). يستطيع المساعد حينها الاطلاع على أوراقك ومواعيدك ليجيبك. افتراضيًا لا يمكنه تعديل شيء؛ وإذا سمحت له في لوسيان، يمكنه إضافة ورقة أو موعد أو نشاط، دون أن يحذف أو يرسل شيئًا أبدًا. ولا يصل إلى الملفات التي استبعدتها. وكل وصول يظهر في سجلك."}}, {"@type": "Question", "name": "هل أستطيع إدارة أوراق والديّ؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، مع خطة العائلة: مساحة لكل شخص تساعده، وصلاحيات لكل ملف، وتذكيرات تصل إلى المرافق. بشرطين، لأن القانون يحمي الأشخاص المُساعَدين: يجب أن يمنح الشخص موافقته في لوسيان (ويمكنه سحبها في أي وقت)، ولا يمكن ربط بنكه إلا بنفسه أو بممثله القانوني. وإن كان تحت وصاية أو قوامة، فالوصي أو القيّم هو من يأذن بالوصول، في حدود تفويضه."}}, {"@type": "Question", "name": "هل يمكنني تغيير رأيي بعد الدفع؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. خلال 14 يومًا من اشتراك جديد، يوقف زر «Me rétracter» في الإعدادات كل شيء ويعيد إليك ما دفعته، مطروحًا منه الأيام المستخدمة. بعد ذلك، تلغي متى شئت: ينتهي الاشتراك في نهاية الفترة المدفوعة، دون رسوم."}}, {"@type": "Question", "name": "وماذا لو توقّفت؟", "acceptedAnswer": {"@type": "Answer", "text": "تصدّر كل شيء في ملف واحد، ثم تحذف حسابك. يُمحى في نهاية الفترة المدفوعة، أو فورًا إن طلبت. دون أسئلة."}}, {"@type": "Question", "name": "هل التطبيق متوفر بالإنجليزية؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. لوسيان بالفرنسية افتراضيًا، ويمكنك تحويله إلى الإنجليزية من الإعدادات. أما الرسائل المعدّة للهيئات الفرنسية فتبقى بالفرنسية."}}]}]}</script>
 <script>document.documentElement.classList.add("js");</script>
 <script>/* where the forms are sent: monlucien.fr is a static site, so to the Lucien server (same host only on the app or a local server) */var LUCIEN_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /onrender\.com$|^app\./.test(location.hostname) ? "" : "https://nidou.onrender.com";</script>
+<style>
+:root{--papier:#FBF4F0;--encre:#3B2A3A;--brume:#7E6478;--corail:#D95F45;--corail-fonce:#B84A33;--peche:#F6D5C8;--lilas:#E8DDF3;--menthe:#CDEBDD;--soleil:#FBEFD0;--trait:#EFE2E9;--blanc:#fff;
+--display:"Fraunces",Georgia,serif;--texte:"Nunito",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 17px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--corail);outline-offset:3px;border-radius:8px}
+.l{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;font-style:italic;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08;max-width:20ch}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+.sous{color:var(--brume);font-size:18px;max-width:58ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--corail);color:#fff;font:800 16px var(--texte);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--corail-fonce)}
+.btn.clair{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 2px var(--encre)}
+.btn.clair:hover{background:var(--encre);color:#fff}
+section{padding:96px 0}
+
+/* barre */
+.barre{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papier) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.barre .l{display:flex;align-items:center;gap:24px;height:72px}
+.marque{display:flex;align-items:center;gap:10px;font:italic 600 26px var(--display);text-decoration:none}
+.marque svg{width:34px;height:34px}
+.barre nav{display:flex;align-items:center;gap:22px;margin-left:auto;font-weight:700;font-size:15px}
+.barre nav a{text-decoration:none}
+.barre nav a:not(.btn):hover{color:var(--corail)}
+.barre .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:860px){.barre nav a:not(.btn){display:none}}
+
+/* hero : l'accueil de Lucien, en grand */
+.hero{padding:40px 0 110px}
+.hero .l{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,74px);line-height:1.02;max-width:12ch}
+.hero .sous{font-size:19px;margin-top:22px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .garanties{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;font-weight:700;color:var(--brume);padding:0;list-style:none}
+.hero .garanties li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#58B98C;margin-right:8px;vertical-align:1px}
+.ecran{position:relative;background:var(--blanc);border-radius:36px;padding:26px 24px 24px;box-shadow:0 30px 70px -30px rgba(59,42,58,.35)}
+.ecran-tete{display:flex;justify-content:space-between;align-items:baseline}
+.ecran-tete b{font:italic 600 28px var(--display)}
+.ecran-tete span{font-size:14px;color:var(--brume);font-weight:700}
+.question{display:flex;align-items:center;gap:10px;margin:16px 0 18px;padding:14px 18px;border-radius:999px;background:var(--encre);color:#fff;font-weight:800;font-size:15px}
+.question svg{flex:none}
+.question small{margin-left:auto;font-weight:600;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tuiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tuile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:20px;background:var(--papier);font-weight:800;font-size:12.5px;text-align:center;line-height:1.2}
+.tuile i{display:grid;place-items:center;width:54px;height:54px;border-radius:17px}
+.tuile i img{width:38px;height:38px}
+.a{background:var(--peche)}.b{background:var(--lilas)}.c{background:var(--menthe)}.d{background:var(--soleil)}
+.bulle{position:absolute;display:flex;gap:10px;align-items:center;background:var(--blanc);border-radius:18px;padding:12px 14px;font-size:14px;font-weight:700;box-shadow:0 14px 34px -14px rgba(59,42,58,.35);max-width:250px;line-height:1.3}
+.bulle b{font:italic 600 20px var(--display);color:#1F6B4A;white-space:nowrap}
+.bulle.b1{left:-34px;bottom:-58px}
+.bulle.b2{right:-18px;top:-22px}
+.bulle .pt{width:10px;height:10px;border-radius:50%;background:var(--corail);flex:none}
+@media (prefers-reduced-motion:no-preference){
+ .js .tuiles .tuile{animation:pose .5s cubic-bezier(.2,.8,.3,1.2) both}
+ .js .tuiles .tuile:nth-child(2){animation-delay:.06s}.js .tuiles .tuile:nth-child(3){animation-delay:.12s}.js .tuiles .tuile:nth-child(4){animation-delay:.18s}
+ .js .tuiles .tuile:nth-child(5){animation-delay:.24s}.js .tuiles .tuile:nth-child(6){animation-delay:.3s}.js .tuiles .tuile:nth-child(7){animation-delay:.36s}.js .tuiles .tuile:nth-child(8){animation-delay:.42s}
+ @keyframes pose{from{opacity:0;transform:translateY(14px) scale(.9)}}
+}
+@media (max-width:920px){.hero .l{grid-template-columns:minmax(0,1fr);gap:56px}.bulle.b1{left:8px}.bulle.b2{right:8px}}
+@media (max-width:480px){.bulle.b2{top:-46px}.ecran{margin-top:30px}.choix{grid-template-columns:repeat(3,1fr)}.choix button{font-size:12px}.choix button i{width:50px;height:50px}.choix button i img{width:36px;height:36px}.tuiles{grid-template-columns:repeat(3,1fr)}.tuiles .tuile:nth-child(n+7){display:none}.ecran{padding:20px 16px}}
+
+/* le constat */
+.constat{background:var(--encre);color:#fff}
+.constat .l{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.constat h2{color:#fff}
+.oublis{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.oublis li{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.14)}
+.oublis li:last-child{border:0}
+.oublis b{grid-row:span 2;font:italic 600 34px/1 var(--display);color:var(--peche);min-width:96px}
+.oublis strong{font-size:18px}
+.oublis span{color:#D9C9D4}
+@media (max-width:860px){.constat .l{grid-template-columns:1fr;gap:32px}}
+
+/* trois gestes */
+.gestes ol{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:g}
+.gestes li{counter-increment:g;position:relative;padding-top:64px}
+.gestes li::before{content:counter(g);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--corail);color:#fff;font:italic 600 22px var(--display)}
+.gestes li:not(:last-child)::after{content:"";position:absolute;top:23px;left:58px;right:-16px;border-top:2px dashed #DCC3D1}
+.gestes h3{margin-bottom:8px}
+.gestes p{color:var(--brume)}
+@media (max-width:760px){.gestes ol{grid-template-columns:1fr}.gestes li:not(:last-child)::after{display:none}}
+
+/* l'explorateur des rubriques */
+.rubriques{background:var(--blanc)}
+.explo{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;margin-top:44px;align-items:start}
+.choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:12px}
+.choix button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border-radius:22px;background:var(--papier);font-weight:800;font-size:13.5px;text-align:center;line-height:1.2;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s,transform .15s}
+.choix button i{display:grid;place-items:center;width:58px;height:58px;border-radius:18px}
+.choix button i img{width:42px;height:42px}
+.choix button:hover{transform:translateY(-2px)}
+.choix button[aria-selected="true"]{background:var(--blanc);box-shadow:inset 0 0 0 2px var(--encre),0 10px 24px -14px rgba(59,42,58,.5)}
+.choix button:focus-visible{outline:3px solid var(--corail);outline-offset:3px}
+.panneau{position:sticky;top:96px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;background:var(--papier);border-radius:32px;padding:24px}
+.panneau .tel{border-radius:26px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(59,42,58,.45);background:#fff;aspect-ratio:600/1298}
+.panneau .tel img{width:100%;height:100%;object-fit:cover}
+.panneau h3{font-size:26px}
+.panneau p{color:var(--brume);margin-top:10px}
+.panneau a{display:inline-block;margin-top:16px;font-weight:800;color:var(--corail);text-decoration:none}
+.panneau a:hover{text-decoration:underline}
+@media (max-width:960px){.explo{grid-template-columns:1fr}.panneau{position:static;order:-1}}
+@media (max-width:520px){.choix{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.choix button{font-size:12px}.choix button i{width:50px;height:50px}.choix button i img{width:36px;height:36px}.panneau{grid-template-columns:120px 1fr;padding:16px;gap:16px}.panneau h3{font-size:21px}.panneau p{font-size:15px}}
+
+/* économies */
+.eco .l{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.releve{background:var(--blanc);border-radius:28px;padding:26px 26px 18px;box-shadow:0 24px 60px -34px rgba(59,42,58,.45)}
+.releve header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--encre)}
+.releve header span{color:var(--brume);font-weight:700;font-size:14px}
+.releve header b{font:italic 600 30px var(--display);color:#1F6B4A;white-space:nowrap}
+.releve ul{list-style:none;margin:0;padding:0}
+.releve li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--trait)}
+.releve li span{display:block;color:var(--brume);font-size:14px}
+.releve li em{font-style:normal;font-weight:800;white-space:nowrap}
+.releve small{display:block;color:var(--brume);font-size:12.5px;margin-top:12px}
+.preuve{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.preuve li{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:baseline}
+.preuve b{font:italic 600 22px var(--display)}
+.preuve li:last-child b{color:#1F6B4A}
+.preuve span{color:var(--brume)}
+@media (max-width:900px){.eco .l{grid-template-columns:1fr}}
+
+/* courriers */
+.courrier{background:var(--peche)}
+.courrier .l{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.lettre{background:var(--blanc);border-radius:6px;padding:34px 36px;box-shadow:0 30px 60px -30px rgba(122,59,44,.5);transform:rotate(-1.5deg);font-size:15px;line-height:1.55}
+.lettre .exp{color:var(--brume);font-size:13px}
+.lettre .obj{font-weight:800;margin:18px 0 12px}
+.lettre .env{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:16px;border-top:1px dashed #E3CFC6;font-weight:800;font-size:14px;color:#1F6B4A}
+.etapes{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.etapes li{display:flex;gap:12px;align-items:flex-start}
+.etapes img{width:34px;height:34px;flex:none}
+.etapes span{display:block;color:#7A4A3C}
+@media (max-width:900px){.courrier .l{grid-template-columns:1fr}}
+
+/* IA */
+.ia .l{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.chat{display:grid;gap:12px}
+.msg{max-width:88%;padding:14px 18px;border-radius:22px;font-size:15.5px}
+.msg.moi{justify-self:end;background:var(--encre);color:#fff;border-bottom-right-radius:6px}
+.msg.lui{background:var(--blanc);border-bottom-left-radius:6px;box-shadow:0 12px 30px -20px rgba(59,42,58,.5)}
+.msg.lui small{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--brume);font-weight:700;font-size:12.5px}
+.regles{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.regles li{padding-left:28px;position:relative}
+.regles li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:5px;background:var(--lilas);box-shadow:inset 0 0 0 2px #5A3F6E}
+@media (max-width:900px){.ia .l{grid-template-columns:1fr}}
+
+/* pour qui */
+.qui{background:var(--blanc)}
+.profils{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:2px solid var(--encre)}
+.profils div{padding:22px 22px 24px 0;border-bottom:1px solid var(--trait)}
+.profils b{font:italic 600 22px var(--display);display:block;margin-bottom:6px}
+.profils p{color:var(--brume);font-size:15.5px}
+@media (max-width:860px){.profils{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.profils{grid-template-columns:1fr}}
+
+/* tarifs */
+.formules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;align-items:stretch}
+.formule{background:var(--blanc);border-radius:26px;padding:24px;display:flex;flex-direction:column}
+.formule.mise{background:var(--encre);color:#fff}
+.formule h3{font-size:26px}
+.formule .pour{color:var(--brume);font-size:15px;margin-top:2px}
+.formule.mise .pour{color:#D9C9D4}
+.formule .prix{font:italic 600 46px/1 var(--display);margin:20px 0 4px}
+.formule .prix small{font:700 15px var(--texte);font-style:normal;color:var(--brume)}
+.formule.mise .prix small{color:#D9C9D4}
+.formule ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px;font-size:15px;flex:1}
+.formule li::before{content:"✓";color:#1F6B4A;font-weight:900;margin-right:8px}
+.formule.mise li::before{color:#9FDDBF}
+.formule .btn{width:100%}
+.formule.mise .btn{background:var(--corail)}
+.modules{margin-top:22px;background:var(--blanc);border-radius:26px;padding:6px 24px}
+.modules summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between}
+.modules summary::after{content:"+";font-size:22px;line-height:1}
+.modules[open] summary::after{content:"−"}
+.modules dl{display:grid;grid-template-columns:1fr auto;gap:10px 20px;margin:0 0 20px}
+.modules dt{font-weight:800}.modules dt span{display:block;font-weight:400;color:var(--brume);font-size:14.5px}
+.modules dd{margin:0;font-weight:800;white-space:nowrap;text-align:right}
+.note-prix{color:var(--brume);font-size:14px;margin-top:16px;max-width:70ch}
+@media (max-width:980px){.formules{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.formules{grid-template-columns:1fr}.modules dl{grid-template-columns:1fr}.modules dd{text-align:left;margin-top:-6px}}
+
+/* confiance */
+.confiance{background:var(--lilas)}
+.confiance .l{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
+.engag{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.engag b{display:block;font-size:17px;margin-bottom:4px}
+.engag span{color:#5A3F6E;font-size:15.5px}
+.confiance a.lien{display:inline-block;margin-top:22px;font-weight:800;color:#5A3F6E}
+@media (max-width:860px){.confiance .l{grid-template-columns:1fr;gap:32px}.engag{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq .liste{margin-top:36px;max-width:820px}
+.faq details{border-bottom:1px solid #E5D3DE;padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:16px 0;font-weight:800;font-size:18px}
+.faq summary::after{content:"+";font:400 26px/1 var(--texte);color:var(--corail)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--brume);padding:0 0 18px;max-width:70ch}
+
+/* inscription */
+.fin{padding-top:24px}
+.carton{background:var(--encre);color:#fff;border-radius:40px;padding:64px 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.carton h2{color:#fff}
+.carton .sous{color:#D9C9D4}
+.form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.form>*{min-width:0}
+.form input,.form select{min-height:54px;border-radius:999px;border:0;padding:0 20px;font:600 16px var(--texte);color:var(--encre);background:#fff}
+.form select{grid-column:1/-1;appearance:none}
+.ok,.err,.alt{margin-top:12px;font-weight:700}.ok{color:#9FDDBF}.err{color:#FFB8A6}
+.carton .demo{display:inline-block;margin-top:18px;color:#fff;font-weight:800}
+@media (max-width:860px){.carton>*{min-width:0}.carton{grid-template-columns:minmax(0,1fr);padding:44px 24px;border-radius:32px}.form{grid-template-columns:1fr}}
+
+footer{padding:40px 0 56px;color:var(--brume);font-size:14px}
+footer .l{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{text-decoration:none}footer a:hover{color:var(--encre)}
+
+.lang{display:inline-flex;align-items:center;gap:4px;color:var(--brume)}
+.lang select{border:0;background:transparent;font:800 14px var(--texte);color:var(--encre);cursor:pointer}
+.alt{color:#D9C9D4;font-size:14px}.alt .copy{margin-inline-start:8px;border:0;border-radius:999px;padding:4px 12px;font:700 13px var(--texte);cursor:pointer}
+[dir="rtl"] .bulle.b1{left:auto;right:-34px}[dir="rtl"] .bulle.b2{right:auto;left:-18px}
+[dir="rtl"] .gestes li::before{left:auto;right:0}[dir="rtl"] .gestes li:not(:last-child)::after{left:-16px;right:58px}
+[dir="rtl"] .regles li{padding-left:0;padding-right:28px}[dir="rtl"] .regles li::before{left:auto;right:0}
+[dir="rtl"] .profils div{padding:22px 0 24px 22px}[dir="rtl"] .formule li::before{margin-right:0;margin-left:8px}
+[dir="rtl"] .lettre{transform:rotate(1.5deg)}
+@media (max-width:920px){[dir="rtl"] .bulle.b1{right:8px}[dir="rtl"] .bulle.b2{left:8px}}
+</style>
 </head>
 <body>
-
-<!-- Ouverture : le nœud papillon de Lucien se déploie, puis le nom apparaît (une fois par visite, ignorée si mouvements réduits). -->
-<div id="intro" aria-hidden="true">
-  <div class="intro-inner">
-    <svg class="intro-noeud" viewBox="0 0 64 64">
-      <circle class="intro-rond" cx="32" cy="32" r="32" fill="#D95F45"/>
-      <path class="intro-aile g" d="M12 21.5c0-2.6 2.7-4.3 5-3.2l11.5 6.2v15l-11.5 6.2c-2.3 1.1-5-.6-5-3.2z" fill="#FBF4F0"/>
-      <path class="intro-aile d" d="M52 21.5c0-2.6-2.7-4.3-5-3.2l-11.5 6.2v15l11.5 6.2c2.3 1.1 5-.6 5-3.2z" fill="#FBF4F0"/>
-      <rect class="intro-centre" x="26.5" y="24.5" width="11" height="15" rx="4" fill="#E9B23A"/>
-    </svg>
-    <div class="intro-titre">Lucien</div>
-  </div>
-</div>
-<script>
-(function () {
-  var el = document.getElementById("intro"), vu = false;
-  try { vu = sessionStorage.getItem("lucien.intro") === "1"; sessionStorage.setItem("lucien.intro", "1"); } catch (e) {}
-  if (vu || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); return; }
-  document.documentElement.classList.add("intro-on");
-  var fin = function () { if (!el.isConnected) return; el.classList.add("intro-fin"); document.documentElement.classList.remove("intro-on"); setTimeout(function () { el.remove(); }, 450); };
-  setTimeout(fin, 2100);
-  el.addEventListener("click", fin);
-})();
-</script>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="لوسيان، الصفحة الرئيسية">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="32" fill="#D95F45"/><path d="M12 21.5c0-2.6 2.7-4.3 5-3.2l11.5 6.2v15l-11.5 6.2c-2.3 1.1-5-.6-5-3.2z" fill="#FBF4F0"/><path d="M52 21.5c0-2.6-2.7-4.3-5-3.2l-11.5 6.2v15l11.5 6.2c2.3 1.1 5-.6 5-3.2z" fill="#FBF4F0"/><rect x="26.5" y="24.5" width="11" height="15" rx="4" fill="#E9B23A"/></svg>
-      Lucien
-    </a>
-    <nav>
-      <a class="nav-sec" href="#visite" data-i18n="n1">الجولة</a>
-      <a class="nav-sec" href="#economies" data-i18n="t1">الوفورات</a>
-      <a href="#espaces" data-i18n="n2">المساحات</a>
-      <a href="#ia" data-i18n="t3">موصّل الذكاء الاصطناعي</a>
+<header class="barre">
+  <div class="l">
+    <a class="marque" href="#top" aria-label="لوسيان، الصفحة الرئيسية"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="32" fill="#D95F45"/><path d="M12 21.5c0-2.6 2.7-4.3 5-3.2l11.5 6.2v15l-11.5 6.2c-2.3 1.1-5-.6-5-3.2z" fill="#FBF4F0"/><path d="M52 21.5c0-2.6-2.7-4.3-5-3.2l-11.5 6.2v15l11.5 6.2c2.3 1.1 5-.6 5-3.2z" fill="#FBF4F0"/><rect x="26.5" y="24.5" width="11" height="15" rx="4" fill="#E9B23A"/></svg>Lucien</a>
+    <nav aria-label="الأقسام">
+      <a href="#rubriques" data-i18n="z1">ماذا يفعل</a>
+      <a href="#economies" data-i18n="t1">الوفورات</a>
       <a href="#tarifs" data-i18n="t4">الأسعار</a>
-      <a href="#comptables" data-i18n="n3">المحاسبون</a>
-      <a href="#faq" data-i18n="t5">أسئلة</a>
-      <a class="btn cta-principal" href="#inscription" data-ouvert-court="o2" data-ouvert-long="o1"><span class="long" data-i18n="t6">الانضمام إلى قائمة الانتظار</span><span class="short" data-i18n="t6s">سجّلني</span></a>
+      <a href="#questions" data-i18n="t5">أسئلة</a>
+      <a class="btn cta-principal" href="#inscription" data-i18n="t6s" data-ouvert="o2">سجّلني</a>
       <label class="lang" aria-label="اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><select id="lang"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="it">IT</option><option value="el">EL</option><option value="ar">AR</option></select></label>
     </nav>
   </div>
@@ -89,489 +286,219 @@
 
 <main id="top">
 
-<!-- ========== HERO ========== -->
 <section class="hero">
-  <svg class="blob b1" viewBox="0 0 200 200" aria-hidden="true"><path d="M44.7,-58.6C57.1,-47.4,66.1,-33.2,70.4,-17.2C74.7,-1.2,74.2,16.6,66.5,30.4C58.8,44.2,43.9,54,27.8,61.4C11.7,68.8,-5.6,73.8,-22.6,70.5C-39.6,67.2,-56.3,55.6,-65.9,39.8C-75.5,24,-78,4,-73.2,-13.6C-68.4,-31.2,-56.3,-46.4,-41.6,-57.2C-26.9,-68,-13.4,-74.4,1.5,-76.2C16.5,-78,32.3,-69.8,44.7,-58.6Z" transform="translate(100 100)"/></svg>
-  <svg class="blob b2" viewBox="0 0 200 200" aria-hidden="true"><path d="M38.5,-47.2C50.7,-36.4,61.6,-24.4,65.3,-10.1C69,4.2,65.5,20.8,56.5,33.4C47.5,46,33,54.6,17.1,60.6C1.2,66.6,-16.1,70,-30.4,64.2C-44.7,58.4,-56,43.4,-62.5,27C-69,10.6,-70.7,-7.2,-64.6,-21.8C-58.5,-36.4,-44.6,-47.8,-30.3,-58C-16,-68.2,-1.3,-77.2,11.5,-74.6C24.3,-72,26.3,-58,38.5,-47.2Z" transform="translate(100 100)"/></svg>
-  <div class="wrap">
-    <div class="hero-text">
-      <h1 data-i18n="t7">لوسيان، كبير الخدم الذي <b>يفكّر في كل شيء</b> من أجلك.</h1>
-      <p class="lead" data-i18n="t8"><strong>وداعًا للعبء الذهني في البيت.</strong> صوّر رسالة، أو حوّل فاتورة: لوسيان يرتّبها، ويحفظ كل تاريخ، وينبّهك في الوقت المناسب. يقرأ مصاريفك، ويكتشف الاشتراكات المنسية والزيادات الخفية في الأسعار، ويحسب اليوروهات التي تستردّها. ومساعدك الذكي يستطيع أخيرًا أن يجيب عن «متى ينتهي تأمين سيارتي؟».</p>
-      <div class="cta">
-        <a class="btn big cta-principal" href="#inscription" data-i18n="t9" data-ouvert="o1">الانضمام إلى قائمة الانتظار</a>
-        <a class="btn ghost big" href="../app/" data-i18n="d1">جرّب العرض التوضيحي</a>
+  <div class="l">
+    <div>
+      <h1 data-i18n="z2">التطبيق الذي يرتّب أوراقك ويخفّض مصاريفك.</h1>
+      <p class="sous" data-i18n="z3">صوّر رسالة، أو أعد توجيه فاتورة: يرتّبها لوسيان، ويحفظ كل تاريخ، وينبّهك قبل فوات الأوان. يقرأ كشوف حسابك ويقول لك ماذا توقف لتدفع أقل.</p>
+      <div class="actions">
+        <a class="btn cta-principal" href="#inscription" data-i18n="t9" data-ouvert="o1">الانضمام إلى قائمة الانتظار</a>
+        <a class="btn clair" href="../app/" data-i18n="d1">جرّب العرض التوضيحي</a>
       </div>
-      <ul class="pills-trust">
-        <li data-i18n="h1">مستضاف في أوروبا</li>
-        <li data-i18n="h2">بلا إعلانات</li>
-        <li data-i18n="h3">البنك للقراءة فقط</li>
-      </ul>
+      <ul class="garanties"><li data-i18n="h1">مستضاف في أوروبا</li><li data-i18n="h2">بلا إعلانات</li><li data-i18n="h3">البنك للقراءة فقط</li></ul>
     </div>
-
-    <div class="hero-art" aria-label="معاينة تطبيق لوسيان">
-      <figure class="device back"><img src="../img/app-reveal.webp" width="300" height="649" alt="شاشة لوسيان: 1949 يورو من التوفير السهل سنويًا" loading="eager"></figure>
-      <figure class="device front">
-        <video id="hero-video" src="../video/lucien-visite.mp4" poster="../video/lucien-visite.webp" width="300" height="649" autoplay muted loop playsinline preload="auto" aria-label="جولة في تطبيق لوسيان: الصفحة الرئيسية، التوفير في كشف الحساب، التقويم، الأوراق"></video>
-        <button class="vid-toggle" id="vid-toggle" type="button" aria-label="إيقاف الفيديو مؤقتًا">❚❚</button>
-      </figure>
-      <div class="float f1"><span class="dot ember"></span><span data-i18n="b1">مهلة الإلغاء: بقي 12 يومًا</span></div>
-      <div class="float f2"><span class="dot moss"></span><span data-i18n="b2">فاتورة رُتّبت وحدها</span></div>
-      <div class="float f3"><b>+419 €</b><span data-i18n="b3">سنويًا، اشتراك منسي</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== PROBLEM ========== -->
-<section class="pain">
-  <svg class="wave top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,0 L0,0 Z"/></svg>
-  <div class="wrap">
-    <h2 class="rv" data-i18n="t15">الأوراق في كل مكان. والمواعيد في لا مكان.</h2>
-    <p class="lead rv" data-i18n="t16">البريد، الدرج، حساب العميل، صورة في الهاتف. شخص واحد في البيت يحفظ كل شيء في رأسه. وكل نسيان يكلّف مالًا.</p>
-    <div class="grid3">
-      <div class="item rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="15"/><path d="M24 18v9l6 4M17 7l-6 5M31 7l6 5"/></svg></span><b data-i18n="t17">منسيّ</b><p data-i18n="t18">مرّت مهلة الإلغاء: يتجدّد التأمين سنة أخرى، بالسعر الجديد.</p></div>
-      <div class="item rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 24s7-12 18-12 18 12 18 12-7 12-18 12S6 24 6 24z"/><circle cx="24" cy="24" r="5"/><path d="M9 39 39 9"/></svg></span><b data-i18n="t19">غير مرئي</b><p data-i18n="t20">تجربة مجانية صارت مدفوعة، خدمتان للشيء نفسه، رسوم بنكية كل شهر.</p></div>
-      <div class="item rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="m30 30 11 11M17 17l8 8M25 17l-8 8"/></svg></span><b data-i18n="t21">لا يُعثر عليه</b><p data-i18n="t22">رقم العقد، فاتورة الغسالة المعطّلة، شهادة التأمين المدرسي وقت التسجيل.</p></div>
-    </div>
-  </div>
-  <svg class="wave bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,0 480,80 720,50 C960,20 1200,70 1440,40 L1440,80 L0,80 Z"/></svg>
-</section>
-
-<!-- ========== POUR QUI ========== -->
-<section id="pour-qui" class="pourqui">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="q0">لمن؟</p>
-    <h2 class="rv" data-i18n="q1">وحدك أو في عائلة من ستة، لوسيان يتكيّف.</h2>
-    <div class="pq-grille">
-      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/camille.svg" width="56" height="56" alt="" loading="lazy"></div><span class="tag" data-i18n="q2">تعيش وحدك</span><h3 data-i18n="q3">لا أحد يتذكّر مهلة الإشعار؟ لوسيان يتذكّر.</h3><p data-i18n="q4">أوراقك ومواعيدك وميزانيتك، دون مشاركتها مع أحد. وفي اليوم الذي يسوء فيه كل شيء، تكون الخطوات جاهزة.</p></div>
-      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/moi.svg" width="56" height="56" alt="" loading="lazy"><img src="../img/portraits/camille.svg" width="56" height="56" alt="" loading="lazy"></div><span class="tag" data-i18n="q5">زوجان</span><h3 data-i18n="q6">معًا، دون أن يقع كل شيء على عاتق واحد.</h3><p data-i18n="q7">البيت نفسه على هاتفين: الأوراق نفسها، التذكيرات نفسها، الميزانية نفسها.</p></div>
-      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/moi.svg" width="56" height="56" alt="" loading="lazy"><img src="../img/portraits/jean.svg" width="56" height="56" alt="" loading="lazy"></div><span class="tag" data-i18n="q8">والد أو والدة بمفرده</span><h3 data-i18n="q9">حليف في مواجهة العبء الذهني الذي تحمله وحدك.</h3><p data-i18n="q10">المطعم المدرسي، الأنشطة، المساعدات العائلية، ملفات جاهزة: لوسيان يفكّر في المواعيد بينما تفكّر في الأطفال.</p></div>
-      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/lea.svg" width="56" height="56" alt="" loading="lazy"><img src="../img/portraits/jean.svg" width="56" height="56" alt="" loading="lazy"><img src="../img/portraits/jeanne.svg" width="56" height="56" alt="" loading="lazy"></div><span class="tag" data-i18n="q11">العائلات ومقدّمو الرعاية</span><h3 data-i18n="q12">الأطفال، وأحيانًا الوالدان.</h3><p data-i18n="q13">أسبوع كل فرد بالصور، أوراق والد مسنّ بموافقته، والمراقبة ضد الاحتيال.</p></div>
-      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/moi.svg" width="56" height="56" alt="" loading="lazy"><span class="pq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 8V5a1 1 0 011-1h6a1 1 0 011 1v3M3 13h18"/></svg></span></div><span class="tag" data-i18n="q14">مستقلّ</span><h3 data-i18n="q15">نشاطك، دون عناء الأوراق.</h3><p data-i18n="q16">مقاول ذاتي أو مهنة حرّة: رقم الأعمال يُقرأ من الحساب المهني، والاشتراكات محسوبة، والمواعيد مُذكَّر بها، ووصول للقراءة فقط لمحاسبك.</p></div>
-      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/jeanne.svg" width="56" height="56" alt="" loading="lazy"><span class="pq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span></div><span class="tag" data-i18n="q17">مالك مؤجِّر</span><h3 data-i18n="q18">إيجاراتك متابَعة كما تفعل وكالة.</h3><p data-i18n="q19">إيجارات مطابَقة مع البنك، وإيصالات وتذكيرات جاهزة، ومراجعة الإيجار وتنبيهات الأداء الطاقي، للإيجار الفارغ أو المفروش أو عبر شركة.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== TOUR ========== -->
-<section id="visite" class="tour">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="v0">الجولة</p>
-    <h2 class="rv" data-i18n="v00">البيت كله في تطبيق واحد.</h2>
-    <p class="lead rv" data-i18n="v000">اثنتا عشرة شاشة، ولن يفوتك شيء بعد اليوم. مرّر.</p>
-  </div>
-  <div class="tour-track" id="tour" tabindex="0" aria-label="شاشات تطبيق لوسيان">
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-home.webp" width="260" height="562" alt="الشاشة الرئيسية للوسيان" loading="lazy"></div><figcaption><b data-i18n="v1">اليوم</b><span data-i18n="v2">سؤال إلى Lucien، وما يجب القيام به، ثم أقسامك: كلٌّ يصمّم شاشته الرئيسية.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-deadlines.webp" width="260" height="562" alt="تقويم لوسيان" loading="lazy"></div><figcaption><b data-i18n="v3">المفكرة</b><span data-i18n="v4">مواعيد الأوراق وأنشطة الأطفال في مكان واحد، مع التذكير مسبقًا.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-docs.webp" width="260" height="562" alt="أوراق مرتبة في لوسيان" loading="lazy"></div><figcaption><b data-i18n="v5">الأوراق</b><span data-i18n="v6">كل عقد بتواريخه ومهلة إلغائه ومبلغه. بحث واحد ويظهر.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-reclamation.webp" width="260" height="562" alt="شكوى حرّرها لوسيان" loading="lazy"></div><figcaption><b data-i18n="v17">الشكاوى</b><span data-i18n="v18">تشرح في جملتين: يكتب لوسيان الرسالة، بالعنوان والبريد الإلكتروني المقروءين في الورقة.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-suivi.webp" width="260" height="562" alt="متابعة رسالة في لوسيان" loading="lazy"></div><figcaption><b data-i18n="v19">متابعة الرسائل</b><span data-i18n="v20">لا ردّ بعد 15 يومًا؟ رسالة التذكير مكتوبة سلفًا. ثم الوسيط.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-prix.webp" width="260" height="562" alt="عروض أرخص وجدها لوسيان" loading="lazy"></div><figcaption><b data-i18n="v21">السعر الصحيح</b><span data-i18n="v22">يبحث لوسيان عن العروض الحالية للخدمة نفسها، مع رابط كل سعر.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-famille.webp" width="260" height="562" alt="العائلة في لوسيان" loading="lazy"></div><figcaption><b data-i18n="v7">العائلة</b><span data-i18n="v8">العائلة كلها بالصور: من يفعل ماذا اليوم، الأسبوع، التواريخ المهمة والمساعدات.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-membre.webp" width="260" height="562" alt="صفحة ليا في لوسيان" loading="lazy"></div><figcaption><b data-i18n="v15">صفحة كل فرد</b><span data-i18n="v16">المس وجهًا: أسبوعه، أوراقه، ما هو قادم، وكم يكلّف.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-poche.webp" width="260" height="562" alt="مصروف جيب مراهق في لوسيان" loading="lazy"></div><figcaption><b data-i18n="v23">مصروف الجيب</b><span data-i18n="v24">حصّالة كل طفل: الإيقاع، المصاريف، المهام وهدف يُبلَغ.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-budget.webp" width="260" height="562" alt="الميزانية والتوفير في لوسيان" loading="lazy"></div><figcaption><b data-i18n="v9">الميزانية</b><span data-i18n="v10">مصاريفك الحقيقية، والتوفير السهل مرتّبًا حسب المكسب، مع زر التنفيذ.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-semaine.webp" width="260" height="562" alt="الأسبوع مع لوسيان" loading="lazy"></div><figcaption><b data-i18n="v11">أسبوعك</b><span data-i18n="v12">ملخّص مساء الأحد: المواعيد النهائية، جدول الأطفال، الخطوة المربحة ونصيحة.</span></figcaption></figure>
-    <figure class="tour-card rv"><div class="device"><img src="../img/app-dossiers.webp" width="260" height="562" alt="ملف إيجار أعدّه لوسيان" loading="lazy"></div><figcaption><b data-i18n="v13">ملفات جاهزة</b><span data-i18n="v14">الإيجار، المساعدات العائلية، المدرسة، القرض: الوثائق مجمّعة، والناقص مُشار إليه، والكل في ملف واحد.</span></figcaption></figure>
-  </div>
-  <div class="wrap tour-nav">
-    <button class="round" id="tour-prev" type="button" aria-label="الشاشة السابقة">‹</button>
-    <button class="round" id="tour-next" type="button" aria-label="الشاشة التالية">›</button>
-  </div>
-</section>
-
-<!-- ========== SUR ORDINATEUR ========== -->
-<section id="ordinateur" class="ordi">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="dk0">على الحاسوب أيضًا</p>
-    <h2 class="rv" data-i18n="dk1">لوسيان نفسه، بحجم كبير على حاسوبك.</h2>
-    <p class="lead rv" data-i18n="dk2">التنقل على اليسار، وبطاقاتك في عمودين: الأسرة كلها بنظرة واحدة. ما ترتّبه على الهاتف موجود هنا أيضًا.</p>
-    <div class="ordi-onglets rv" role="tablist" aria-label="شاشات على الحاسوب">
-      <button type="button" role="tab" aria-selected="true" data-src="../img/desk-home.webp" data-i18n="dk3">اليوم</button>
-      <button type="button" role="tab" aria-selected="false" data-src="../img/desk-famille.webp" data-i18n="dk4">العائلة</button>
-      <button type="button" role="tab" aria-selected="false" data-src="../img/desk-expert.webp" data-i18n="dk5">ميزانية الخبراء</button>
-    </div>
-    <figure class="navigateur rv">
-      <div class="navigateur-barre" aria-hidden="true"><i></i><i></i><i></i><span>monlucien.fr</span></div>
-      <img id="ordi-ecran" src="../img/desk-home.webp" width="1440" height="900" alt="لوسيان على الحاسوب" loading="lazy">
-    </figure>
-  </div>
-</section>
-
-<!-- ========== RÉSILIER POUR VOUS ========== -->
-<section id="resilier" class="resilier">
-  <div class="wrap">
-    <div class="grid2" style="margin-top:0;align-items:center">
-      <div>
-        <p class="eyebrow rv" data-i18n="rs0">إلغاء الاشتراك دون كتابة سطر واحد</p>
-        <h2 class="rv" data-i18n="rs1">يكتب لوسيان الرسالة، ويجد العنوان، ويرسلها.</h2>
-        <p class="lead rv" style="margin-top:14px" data-i18n="rs2">تضغط «إلغاء». يجد لوسيان في أوراقك عنوان خدمة العملاء ورقم عقدك، ويُعدّ رسالة حقيقية ويرسلها باسمك. تصلك نسخة، ويصلك الرد مباشرة.</p>
-        <ul class="howsave">
-          <li class="rv" data-i18n="rs3"><b>بالبريد الإلكتروني، بنقرة واحدة</b><span>الرسالة مرفقة بصيغة PDF، مرسلة باسمك، مع نسخة لك</span></li>
-          <li class="rv"><b><span data-i18n="rs4">بالبريد المسجّل مع إشعار بالاستلام</span> <em class="bientot" data-i18n="rs7">قريبًا</em></b><span data-i18n="rs5">يطبعها لوسيان ويرسلها في اليوم نفسه ويعطيك إثبات الإيداع وإشعار الاستلام</span></li>
-          <li class="rv" data-i18n="rs6"><b>أو بصيغة PDF</b><span>للطباعة، أو للرفع في حساب العميل، أو لإرسالها بنفسك</span></li>
-          <li class="rv" data-i18n="rs8"><b>ثم الإثبات في كشوف حسابك</b><span>لا مزيد من الاقتطاع: التوفير مثبت. وإن عاد، فطلب الاسترداد جاهز</span></li>
-        </ul>
+    <div class="ecran" role="img" aria-label="الشاشة الرئيسية للوسيان: سؤال تطرحه، ثم أقسام البيت">
+      <div class="ecran-tete"><b data-i18n="z4">مرحبًا كاميل</b><span data-i18n="z5">عائلة مارتان</span></div>
+      <div class="question"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span data-i18n="z6">اسأل لوسيان</span><small data-i18n="z7">«متى ينتهي تأمين سيارتي؟»</small></div>
+      <div class="tuiles">
+        <span class="tuile"><i class="a"><img src="../img/icones/papiers.svg" alt="" width="38" height="38"></i><span data-i18n="zn1">الأوراق</span></span>
+        <span class="tuile"><i class="b"><img src="../img/icones/agenda.svg" alt="" width="38" height="38"></i><span data-i18n="zn2">الأجندة</span></span>
+        <span class="tuile"><i class="c"><img src="../img/icones/budget.svg" alt="" width="38" height="38"></i><span data-i18n="zn3">الميزانية</span></span>
+        <span class="tuile"><i class="d"><img src="../img/icones/famille.svg" alt="" width="38" height="38"></i><span data-i18n="zn4">العائلة</span></span>
+        <span class="tuile"><i class="a"><img src="../img/icones/courrier.svg" alt="" width="38" height="38"></i><span data-i18n="zn5">الرسائل</span></span>
+        <span class="tuile"><i class="c"><img src="../img/icones/poche.svg" alt="" width="38" height="38"></i><span data-i18n="zn7">مصروف الجيب</span></span>
+        <span class="tuile"><i class="a"><img src="../img/icones/dossiers.svg" alt="" width="38" height="38"></i><span data-i18n="zn9">الملفات الجاهزة</span></span>
+        <span class="tuile"><i class="a"><img src="../img/icones/urgence.svg" alt="" width="38" height="38"></i><span data-i18n="zn10">الطوارئ</span></span>
       </div>
-      <div class="lettre-demo rv">
-        <div class="lettre-mail" aria-hidden="true">
-          <div><span data-i18n="rs9">إلى</span> resiliation@keepcool.fr</div>
-          <div><span data-i18n="rs10">نسخة</span> claire@exemple.fr</div>
-          <div class="pj">Resiliation-Keepcool.pdf</div>
-        </div>
-        <img src="../img/lettre-resiliation.webp" width="910" height="797" alt="رسالة إلغاء أعدّها لوسيان" loading="lazy">
-      </div>
+      <div class="bulle b2"><span class="pt"></span><span data-i18n="z8">مهلة إلغاء تأمين السيارة: بقي 12 يومًا</span></div>
+      <div class="bulle b1"><b data-i18n="z9">‎+419 €</b><span data-i18n="z10">سنويًا: اشتراك رياضي منسي</span></div>
     </div>
   </div>
 </section>
 
-<!-- ========== LES ESPACES (modules) ========== -->
-<section id="espaces" class="espaces">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="e0">المساحات</p>
-    <h2 class="rv" data-i18n="e1">ثلاث مهن إضافية، على البيانات نفسها.</h2>
-    <p class="lead rv" data-i18n="e2">أضف فقط ما يفيدك: كل مساحة تمتلئ من أوراقك وبنكك، دون إدخال مزدوج.</p>
-    <div class="espaces-grille">
-      <figure class="tour-card rv"><div class="device"><img src="../img/app-espace-budget.webp" width="260" height="562" alt="مساحة الميزانية المتقدمة في لوسيان" loading="lazy"></div><figcaption><b data-i18n="e3">ميزانية الخبير</b><span data-i18n="e4">حساب نتيجة الأسرة والتوقّعات وصافي الثروة والنِّسب، كما يقدّمها محاسب.</span></figcaption></figure>
-      <figure class="tour-card rv"><div class="device"><img src="../img/app-espace-pro.webp" width="260" height="562" alt="مساحة الحياة المهنية في لوسيان" loading="lazy"></div><figcaption><b data-i18n="e5">الحياة المهنية</b><span data-i18n="e6">قسائم رواتب مُراجَعة، واشتراكات المقاولين الذاتيين، وعناصر التصريح للمهن الحرّة.</span></figcaption></figure>
-      <figure class="tour-card rv"><div class="device"><img src="../img/app-espace-locatif.webp" width="260" height="562" alt="مساحة العقارات المؤجرة في لوسيان" loading="lazy"></div><figcaption><b data-i18n="e7">العقارات المؤجَّرة</b><span data-i18n="e8">عقد الإيجار ومحضر الحالة موقّعان إلكترونيًا، الإيجارات والمتأخرات والإيصالات ومراجعة الإيجار والضرائب حسب نوع الإيجار.</span></figcaption></figure>
+<section class="constat">
+  <div class="l">
+    <div>
+      <h2 data-i18n="t15">الأوراق في كل مكان. والمواعيد في لا مكان.</h2>
+      <p class="sous" data-i18n="z11">البريد، الدرج، حساب العميل، صورة في الهاتف. غالبًا ما يحمل شخص واحد في البيت كل شيء في رأسه، وكل نسيان له ثمن.</p>
     </div>
-    <p class="espaces-remplir rv" data-i18n="e10">لا شيء لنسخه: صوّر كشف راتب أو عقد إيجار، فيقرؤه لوسيان ويملأ المساحة نيابةً عنك.</p>
-    <p class="espaces-lien rv"><a class="btn ghost" href="#tarifs" data-i18n="e9">عرض الأسعار</a></p>
+    <ul class="oublis">
+      <li><b data-i18n="z12">سنة</b><strong data-i18n="z13">فاتت مهلة الإلغاء.</strong><span data-i18n="z14">يتجدّد التأمين سنة أخرى بالسعر الجديد.</span></li>
+      <li><b>12 ×</b><strong data-i18n="z15">أصبحت التجربة المجانية مدفوعة.</strong><span data-i18n="z16">وتُقتطع كل شهر دون أن يستعملها أحد.</span></li>
+      <li><b>?</b><strong data-i18n="z17">فاتورة الغسالة لا أثر لها.</strong><span data-i18n="z18">يوم تتعطل وهي ما تزال تحت الضمان.</span></li>
+    </ul>
   </div>
 </section>
 
-
-<!-- ========== SAVINGS ========== -->
-<section id="economies" class="savings">
-  <div class="wrap">
-    <div class="grid2" style="margin-top:0;align-items:center">
-      <div>
-        <p class="eyebrow rv" data-i18n="t23">وفورات محقّقة</p>
-        <h2 class="rv" data-i18n="t24">لوسيان يُقاس باليوروهات المستردّة.</h2>
-        <p class="lead rv" style="margin-top:14px" data-i18n="t25">لا رسوم بيانية دائرية، ولا «أنفقت 12 % أكثر في المطاعم». قائمة إجراءات مرتّبة حسب المكسب والجهد، وزر للتنفيذ، وعدّاد لما استرددته فعلًا.</p>
-        <ul class="howsave">
-          <li class="rv" data-i18n="t26"><b>اشتراكات منسية</b><span>تجربة صارت مدفوعة، خدمة منسية، تُخصم كل شهر</span></li>
-          <li class="rv" data-i18n="t27"><b>زيادات صامتة</b><span>العقد نفسه والمبلغ يرتفع: غالبًا يمنحك حق الإلغاء دون رسوم</span></li>
-          <li class="rv" data-i18n="t28"><b>تكرارات</b><span>ناديان رياضيان، أربع منصات بث، تأمينان للخطر نفسه</span></li>
-          <li class="rv" data-i18n="t29"><b>رسوم يمكن تجنّبها</b><span>رسوم البطاقة، عمولات التدخّل، فوائد السحب على المكشوف</span></li>
-          <li class="rv" data-i18n="t30"><b>عقود لم يُعد التفاوض عليها قط</b><span>التأمين، الإنترنت، الطاقة: أسعار الدخول لدى المنافسين أقل</span></li>
-        </ul>
-        <p class="boucle-titre rv" data-i18n="nb0">حتى الإثبات في كشوف حسابك</p>
-        <ol class="boucle rv">
-          <li><b data-i18n="nb1">تم رصده</b><span data-i18n="nb2">يُعثر على الاقتطاع في كشوف حسابك، مع تكلفته على مدى سنة.</span></li>
-          <li><b data-i18n="nb3">تم الإلغاء</b><span data-i18n="nb4">يرسل لوسيان الرسالة نيابة عنك، بالبريد الإلكتروني، أو قريبًا بالبريد المسجّل.</span></li>
-          <li><b data-i18n="nb5">تم التحقق</b><span data-i18n="nb6">يراقب لوسيان كشوف حسابك التالية: يجب أن يختفي الاقتطاع.</span></li>
-          <li><b data-i18n="nb7">مُثبَت</b><span data-i18n="nb8">عندها فقط يدخل التوفير في العدّاد. وإذا عاد الاقتطاع، يكون طلب الاسترداد جاهزًا.</span></li>
-        </ol>
-      </div>
-      <div class="ledger rv" aria-label="مثال على توفير تم رصده لعائلة">
-        <div class="ledger-head"><span data-i18n="t32">عائلة مارتان · 4 أشهر من كشوف الحساب</span><b data-i18n="t33">1 949 € / سنة تم رصدها</b></div>
-        <div class="ledger-row"><div><b>Keepcool</b><span data-i18n="t35">اشتراك منسي، 34,90 € شهريًا</span></div><em>419 €</em></div>
-        <div class="ledger-row"><div><b data-i18n="t36">ناديان رياضيان</b><span data-i18n="t37">Keepcool وBasic-Fit في الوقت نفسه</span></div><em>360 €</em></div>
-        <div class="ledger-row"><div><b data-i18n="t38">الكهرباء +22 %</b><span data-i18n="t39">جدول دفع جديد، حق الإلغاء</span></div><em>252 €</em></div>
-        <div class="ledger-row"><div><b data-i18n="t40">رسوم بنكية</b><span data-i18n="t41">رسوم البطاقة والعمولات</span></div><em>208 €</em></div>
-        <div class="ledger-row"><div><b data-i18n="t42">أربع منصات بث</b><span>Netflix, Disney+, Canal+, Prime</span></div><em>84 €</em></div>
-        <div class="ledger-row"><div><b data-i18n="t44">تأمين المنزل</b><span data-i18n="t45">3 سنوات دون إعادة تفاوض</span></div><em>46 €</em></div>
-        <div class="ledger-foot" data-i18n="t34">مثال مبني على عائلة خيالية. أرقامك تعتمد على عقودك.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== SIMULATEUR ========== -->
-<section id="simulateur" class="simu">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="s0">حساب المنسيّات</p>
-    <h2 class="rv" data-i18n="s1">كم تدفع مقابل لا شيء؟</h2>
-    <p class="lead rv" data-i18n="s2">لكل اشتراك، حدّد إن كان لديك وإن كنت لا تزال تستخدمه. ما لم يعد يفيدك هو ما سيساعدك لوسيان على إيقافه.</p>
-    <div class="simu-grid rv">
-      <div class="simu-list" id="simu-list">
-        <div class="simu-row" data-prix="13.49"><b>Netflix</b><input class="simu-prix" type="number" min="0" step="0.01" value="13.49" aria-label="السعر الشهري"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">ليس لدي</button><button type="button" data-v="oui" data-i18n="s4">أستخدمه</button><button type="button" data-v="plus" data-i18n="s5">لم أعد أستخدمه</button></div></div>
-        <div class="simu-row"><b>Disney+</b><input class="simu-prix" type="number" min="0" step="0.01" value="8.99" aria-label="السعر الشهري"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">ليس لدي</button><button type="button" data-v="oui" data-i18n="s4">أستخدمه</button><button type="button" data-v="plus" data-i18n="s5">لم أعد أستخدمه</button></div></div>
-        <div class="simu-row"><b>Canal+</b><input class="simu-prix" type="number" min="0" step="0.01" value="24.99" aria-label="السعر الشهري"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">ليس لدي</button><button type="button" data-v="oui" data-i18n="s4">أستخدمه</button><button type="button" data-v="plus" data-i18n="s5">لم أعد أستخدمه</button></div></div>
-        <div class="simu-row"><b>Amazon Prime</b><input class="simu-prix" type="number" min="0" step="0.01" value="6.99" aria-label="السعر الشهري"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">ليس لدي</button><button type="button" data-v="oui" data-i18n="s4">أستخدمه</button><button type="button" data-v="plus" data-i18n="s5">لم أعد أستخدمه</button></div></div>
-        <div class="simu-row"><b>Spotify, Deezer</b><input class="simu-prix" type="number" min="0" step="0.01" value="11.99" aria-label="السعر الشهري"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">ليس لدي</button><button type="button" data-v="oui" data-i18n="s4">أستخدمه</button><button type="button" data-v="plus" data-i18n="s5">لم أعد أستخدمه</button></div></div>
-        <div class="simu-row"><b data-i18n="s11">نادي رياضي</b><input class="simu-prix" type="number" min="0" step="0.01" value="29.99" aria-label="السعر الشهري"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">ليس لدي</button><button type="button" data-v="oui" data-i18n="s4">أستخدمه</button><button type="button" data-v="plus" data-i18n="s5">لم أعد أستخدمه</button></div></div>
-        <div class="simu-row"><b data-i18n="s12">تأمين الهاتف</b><input class="simu-prix" type="number" min="0" step="0.01" value="9.99" aria-label="السعر الشهري"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">ليس لدي</button><button type="button" data-v="oui" data-i18n="s4">أستخدمه</button><button type="button" data-v="plus" data-i18n="s5">لم أعد أستخدمه</button></div></div>
-        <div class="simu-row"><b data-i18n="s13">خيارات جهاز الإنترنت (تلفزيون، أمان)</b><input class="simu-prix" type="number" min="0" step="0.01" value="5" aria-label="السعر الشهري"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">ليس لدي</button><button type="button" data-v="oui" data-i18n="s4">أستخدمه</button><button type="button" data-v="plus" data-i18n="s5">لم أعد أستخدمه</button></div></div>
-        <div class="simu-row"><b data-i18n="s14">صحف ومجلات على الإنترنت</b><input class="simu-prix" type="number" min="0" step="0.01" value="9.99" aria-label="السعر الشهري"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">ليس لدي</button><button type="button" data-v="oui" data-i18n="s4">أستخدمه</button><button type="button" data-v="plus" data-i18n="s5">لم أعد أستخدمه</button></div></div>
-      </div>
-      <aside class="simu-total" aria-live="polite">
-        <span data-i18n="s6">ما تدفعه مقابل لا شيء</span>
-        <b id="simu-an">0 €</b>
-        <small data-i18n="s7">في السنة</small>
-        <p id="simu-mois"></p>
-        <p id="simu-garde" class="simu-garde"></p>
-        <a class="btn" href="#inscription" data-i18n="s10">أريد أن يبحث لوسيان عنّي</a>
-        <p class="small" data-i18n="s9">أسعار تقريبية قابلة للتعديل. مع كشوف حسابك، يقوم لوسيان بهذا الحساب وحده ويضيف الزيادات الصامتة والتكرارات والرسوم البنكية.</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ========== HOW ========== -->
-<section id="fonctionnement">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="t46">كيف يعمل</p>
-    <h2 class="rv" data-i18n="t47">ثلاث خطوات، ثم يعمل لوسيان من أجلك.</h2>
-    <ol class="steps">
-      <li class="rv"><span class="bubble peach" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="24" rx="6"/><circle cx="24" cy="26" r="6"/><path d="M18 14l3-5h6l3 5"/></svg></span><h3 data-i18n="t48">أنت تضيف</h3><p data-i18n="t49">صورة، ملف PDF، بريد محوَّل. عقود، فواتير، شهادات، وثائق هوية، ضمانات.</p></li>
-      <li class="rv"><span class="bubble lilac" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 8h17l9 9v23a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/><path d="M28 8v10h10M16 26h16M16 33h10"/></svg></span><h3 data-i18n="t50">لوسيان يقرأ ويرتّب</h3><p data-i18n="t51">يتعرّف الذكاء الاصطناعي على المستند، ويستخرج الجهة والرقم والمبالغ والتواريخ. وأنت تؤكّد بلمسة.</p></li>
-      <li class="rv"><span class="bubble moss" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 34V22a10 10 0 0 1 20 0v12l4 4H10z"/><path d="M20 40a4 4 0 0 0 8 0"/></svg></span><h3 data-i18n="t52">يتم تنبيهك</h3><p data-i18n="t53">آخر يوم للإلغاء، التجديد، انتهاء جواز السفر، نهاية الضمان: يصل الإشعار قبل الموعد، لا بعده.</p></li>
+<section class="gestes">
+  <div class="l">
+    <h2 data-i18n="z19">ثلاث خطوات، ثم يتولّى لوسيان الباقي.</h2>
+    <ol>
+      <li><h3 data-i18n="t48">أنت تضيف</h3><p data-i18n="z20">صورة، أو ملف PDF، أو بريد مُعاد توجيهه إلى عنوانك في لوسيان. عقود، فواتير، شهادات، ضمانات.</p></li>
+      <li><h3 data-i18n="t50">لوسيان يقرأ ويرتّب</h3><p data-i18n="z21">يتعرّف على الورقة، ويسجّل الجهة والرقم والمبالغ والتواريخ، ويربطها بالشخص المعني.</p></li>
+      <li><h3 data-i18n="z22">يصلك التنبيه في الوقت المناسب</h3><p data-i18n="z23">آخر يوم للإلغاء، تجديد، جواز سفر على وشك الانتهاء: يصل التذكير قبل، لا بعد.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- ========== FEATURES ========== -->
-<section id="fonctions" style="padding-top:0">
-  <div class="wrap">
-    <div class="features">
-      <div class="feature peach rv"><span class="tag" data-i18n="t54">الأوراق والمواعيد</span><h3 data-i18n="t55">مكان واحد لكل أوراق البيت</h3><p data-i18n="t56">ابحث بالجهة أو الرقم أو أي كلمة في المستند. كل عقد يحمل تواريخه ومهلة إلغائه. رسائل الإلغاء أو الشكوى تُكتب جاهزة للإرسال.</p></div>
-      <div class="feature yolk rv"><span class="tag" data-i18n="t57">وفورات سهلة</span><h3 data-i18n="t58">يوروهات، لا رسوم بيانية</h3><p data-i18n="t59">اربط بنكك أو استورد كشف حساب: يرصد لوسيان الاشتراكات المنسية، والزيادات الصامتة، والتكرارات، والرسوم التي يمكن تجنّبها. كل تنبيه يعرض المكسب السنوي وزر التنفيذ.</p></div>
-      <div class="feature moss rv"><span class="tag" data-i18n="t60">العائلة</span><h3 data-i18n="t61">مشترك مع من يهمّك</h3><p data-i18n="t62">شريك حياتك، أبناؤك الذين كبروا، والد مسنّ تدير أوراقه. كل واحد يرى ما ينبغي له، ولا يعود العبء على شخص واحد.</p></div>
-      <div class="feature lilac rv"><span class="tag" data-i18n="t63">موصّل الذكاء الاصطناعي</span><h3 data-i18n="t64">مساعدك يعرف أوراقك أخيرًا</h3><p data-i18n="t65">يستطيع Claude أو ChatGPT أو أي مساعد متوافق الاطلاع على خزنتك بموافقتك، ويحفظ سجلٌّ كل وصول. وإذا سمحت له، يمكنه أيضًا حفظ ورقة أو تدوين تذكير.</p></div>
-      <div class="feature yolk rv"><span class="tag" data-i18n="nf1">نهاية الشهر</span><h3 data-i18n="nf2">الرصيد المتوقع، قبل السحب على المكشوف</h3><p data-i18n="nf3">الدخل المنتظر والاقتطاعات القادمة ومصاريف الحياة اليومية، يومًا بيوم: يخبرك لوسيان برصيدك في نهاية الشهر وينبّهك قبل السحب على المكشوف، مع تاريخه.</p></div>
-      <div class="feature moss rv"><span class="tag" data-i18n="nf4">معًا</span><h3 data-i18n="nf5">من دفع ماذا، دون جدول حسابات</h3><p data-i18n="nf6">زوجان أو شركاء سكن أو أبناء بالغون: سجّلوا المصاريف المشتركة، ويحسب لوسيان من يدين بكم وأقل عدد من التسديدات لتصفية الحساب.</p></div>
-      <div class="feature peach rv"><span class="tag" data-i18n="nv1">الشكاوى</span><h3 data-i18n="nv2">فاتورة خاطئة؟ لوسيان يكتب الاعتراض</h3><p data-i18n="nv3">أخبره في جملتين بما هو الخطأ. يحرّر لوسيان الرسالة بالمراجع والعنوان والبريد الإلكتروني المقروءة في الورقة، ويرسلها باسمك. والأمر نفسه لطلب استرداد مبلغ.</p></div>
-      <div class="feature lilac rv"><span class="tag" data-i18n="nv4">متابعة الرسائل</span><h3 data-i18n="nv5">لا ردّ؟ لوسيان يذكّر</h3><p data-i18n="nv6">كل رسالة مُرسلة تُتابَع. إن لم يصل ردّ بعد 15 يومًا فرسالة التذكير جاهزة للإرسال. وإن استمر الصمت: يدلّك لوسيان على الوسيط المختص، مجانًا، ومتى يمكنك اللجوء إليه.</p></div>
-      <div class="feature yolk rv"><span class="tag" data-i18n="nv7">السعر الصحيح</span><h3 data-i18n="nv8">هل تدفع أكثر من اللازم؟ لوسيان يبحث</h3><p data-i18n="nv9">الطاقة، الإنترنت، الهاتف، التأمين، الاشتراكات: يبحث لوسيان عن العروض الحالية للخدمة نفسها. كل سعر مرفق برابط الصفحة التي قُرئ فيها. بلا عمولة وبلا شركاء.</p></div>
-      <div class="feature moss rv"><span class="tag" data-i18n="nv10">بالبريد الإلكتروني</span><h3 data-i18n="nv11">أعد التوجيه، وقد حُفظت</h3><p data-i18n="nv12">لكل أسرة عنوان لوسيان خاص بها. أعد توجيه فاتورة أو أرسل صور رسالة: تُقرأ الورقة وتُصنَّف وتُنشأ تذكيراتها، ويردّ عليك لوسيان عند الانتهاء.</p></div>
-      <div class="feature peach rv"><span class="tag" data-i18n="nv13">قراءة كاملة</span><h3 data-i18n="nv14">كل ما هو مكتوب في الورقة</h3><p data-i18n="nv15">بيانات الاتصال بالجهة، المراجع، رقم IBAN، التواريخ والمبالغ: يلتقط لوسيان كل شيء فور الإضافة. عدة أوراق دفعة واحدة، الوجه والظهر في مستند واحد، وكل ورقة مرتبطة بالشخص المناسب في الأسرة.</p></div>
-      <div class="feature lilac rv"><span class="tag" data-i18n="nv16">التقويم</span><h3 data-i18n="nv17">اليوم، الأسبوع، الشهر</h3><p data-i18n="nv18">مخطط أسبوعي لكل العائلة، تفاصيل اليوم ساعة بساعة، والشهر بنظرة واحدة. مواعيد الأوراق وأنشطة كل فرد في مكان واحد.</p></div>
-      <div class="feature yolk rv"><span class="tag" data-i18n="nv19">مصروف الجيب</span><h3 data-i18n="nv20">حصّالة المراهقين، تُدار تلقائيًا</h3><p data-i18n="nv21">مبلغ كل أسبوع أو كل شهر، المصاريف مدوّنة، مهام تُكسب قليلًا إضافيًا، وهدف لتعلّم الادخار. أنت تحتفظ بالمال، ولوسيان يمسك الحساب.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== MAJORDOME ========== -->
-<section id="majordome" class="butler">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="m0">كبير خدم حقيقي</p>
-    <h2 class="rv" data-i18n="m1">دائمًا متقدّم بخطوة، حتى مساء الأحد.</h2>
-    <p class="lead rv" data-i18n="m2">لا يكتفي لوسيان بالترتيب. إنه يُحضّر ويُنبّه ويجمع: ككبير الخدم، هو دائمًا متقدّم بخطوة.</p>
-    <div class="grid2 butler-grid">
-      <div class="rv">
-        <div class="mock-lettre" aria-hidden="true">
-          <div class="mock-tete"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#D95F45"/><path d="M12 21.5c0-2.6 2.7-4.3 5-3.2l11.5 6.2v15l-11.5 6.2c-2.3 1.1-5-.6-5-3.2z" fill="#FBF4F0"/><path d="M52 21.5c0-2.6-2.7-4.3-5-3.2l-11.5 6.2v15l11.5 6.2c2.3 1.1 5-.6 5-3.2z" fill="#FBF4F0"/><rect x="26.5" y="24.5" width="11" height="15" rx="4" fill="#E9B23A"/></svg><span data-i18n="m23">الأحد، 18:00</span></div>
-          <h3 data-i18n="m7">أسبوع عائلة مارتان</h3>
-          <p data-i18n="m8">مساء الخير كاميل، إليك ما ينتظرك: موعدان نهائيان، 5 أنشطة وخطوة تساوي 419 € في السنة.</p>
-          <ul>
-            <li><i class="d">15</i><span data-i18n="m9">الضريبة العقارية: آخر يوم للدفع</span></li>
-            <li><i class="d lil">mer</i><span data-i18n="m10">جودو جان الساعة 14</span></li>
-            <li><i class="d vert">€</i><span data-i18n="m11">خطوة الأسبوع: إلغاء اشتراك Keepcool</span><em>419 €</em></li>
-          </ul>
-          <p class="mock-sign" data-i18n="m12">لوسيان، كبير خدمك</p>
-        </div>
-        <h3 class="butler-h" data-i18n="m3">أسبوع لوسيان</h3>
-        <p data-i18n="m4">كل مساء أحد، رسالة قصيرة: المواعيد التي لا يجب تفويتها، جدول الأطفال يومًا بيوم، الخطوة الأكثر ربحًا ونصيحة. تبدأ الأسبوع مطمئن البال.</p>
+<section class="rubriques" id="rubriques">
+  <div class="l">
+    <h2 data-i18n="z24">كل بيت يصمّم لوسيانه.</h2>
+    <p class="sous" data-i18n="z25">احتفظ في شاشتك الرئيسية بالأقسام التي تستعملها، وأضف الأخرى يوم تحتاجها. المس قسمًا لتراه.</p>
+    <div class="explo">
+      <div class="choix" role="tablist" aria-label="أقسام لوسيان" id="choix">
+        <button type="button" role="tab" data-img="app-docs" id="r-papiers"><i class="a"><img src="../img/icones/papiers.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn1">الأوراق</span><span class="desc" hidden data-i18n="zd1">كل عقد بتواريخه ومهلة إلغائه ومبلغه. ابحث بالجهة أو الرقم أو أي كلمة في الوثيقة، فتجده.</span></button>
+        <button type="button" role="tab" data-img="app-deadlines" id="r-agenda"><i class="b"><img src="../img/icones/agenda.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn2">الأجندة</span><span class="desc" hidden data-i18n="zd2">مواعيد الأوراق وأنشطة الجميع في مكان واحد، مع تذكير مسبق. تظهر أيضًا في أجندة هاتفك.</span></button>
+        <button type="button" role="tab" data-img="app-budget" id="r-budget"><i class="c"><img src="../img/icones/budget.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn3">الميزانية</span><span class="desc" hidden data-i18n="zd3">مصاريفك الحقيقية، والتوفير السهل مرتبًا حسب الربح، مع زر للتنفيذ. رصيد آخر الشهر معلن قبل السحب على المكشوف.</span></button>
+        <button type="button" role="tab" data-img="app-famille" id="r-famille"><i class="d"><img src="../img/icones/famille.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn4">العائلة</span><span class="desc" hidden data-i18n="zd4">العائلة كلها بالصور: من يفعل ماذا اليوم، أسبوع كل واحد، التواريخ المهمة والمساعدات.</span></button>
+        <button type="button" role="tab" data-img="app-reclamation" id="r-courrier"><i class="a"><img src="../img/icones/courrier.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn5">الرسائل</span><span class="desc" hidden data-i18n="zd5">إلغاء، شكوى، طلب استرداد: تُكتب الرسالة بالمراجع المقروءة في الورقة، ثم تُتابع حتى الرد.</span></button>
+        <button type="button" role="tab" data-img="app-prix" id="r-prix"><i class="c"><img src="../img/icones/prix.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn6">السعر المناسب</span><span class="desc" hidden data-i18n="zd6">يبحث لوسيان عن عروض اللحظة للخدمة نفسها، مع رابط الصفحة التي قُرئ فيها كل سعر. بلا شركاء.</span></button>
+        <button type="button" role="tab" data-img="app-poche" id="r-poche"><i class="c"><img src="../img/icones/poche.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn7">مصروف الجيب</span><span class="desc" hidden data-i18n="zd7">حصّالة كل طفل: المصروف الأسبوعي، والمشتريات، ومهام صغيرة، وهدف يسعى إليه.</span></button>
+        <button type="button" role="tab" data-img="app-semaine" id="r-semaine"><i class="b"><img src="../img/icones/semaine.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn8">أسبوعي</span><span class="desc" hidden data-i18n="zd8">ملخّص مساء الأحد: المواعيد، وجدول الأطفال، والخطوة التي توفّر، ونصيحة.</span></button>
+        <button type="button" role="tab" data-img="app-dossiers" id="r-dossiers"><i class="a"><img src="../img/icones/dossiers.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn9">الملفات الجاهزة</span><span class="desc" hidden data-i18n="zd9">إيجار، مساعدات، مدرسة، قرض، جواز سفر: الوثائق مجمّعة، والناقص منها مُشار إليه، والكل في ملف واحد.</span></button>
+        <button type="button" role="tab" data-img="app-membre" id="r-urgence"><i class="a"><img src="../img/icones/urgence.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn10">الطوارئ</span><span class="desc" hidden data-i18n="zd10">محفظة ضائعة، تسرّب مياه، حادث، مستشفى: ماذا تفعل بالترتيب، مع أرقام عقودك.</span></button>
+        <button type="button" role="tab" data-img="app-espace-budget" id="r-expert"><i class="c"><img src="../img/icones/budget_expert.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn11">الميزانية المتقدمة</span><span class="desc" hidden data-i18n="zd11">حسابات البيت كما يمسكها محاسب: النتيجة، والتوقّعات، وصافي الثروة.</span></button>
+        <button type="button" role="tab" data-img="app-espace-pro" id="r-pro"><i class="b"><img src="../img/icones/pro.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn12">الحياة المهنية</span><span class="desc" hidden data-i18n="zd12">قسائم رواتب مدقّقة، واشتراكات أصحاب المشاريع الصغيرة، وبيانات الإقرار المهني.</span></button>
+        <button type="button" role="tab" data-img="app-espace-locatif" id="r-locatif"><i class="d"><img src="../img/icones/locatif.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn13">الإيجار</span><span class="desc" hidden data-i18n="zd13">عقد إيجار موقّع إلكترونيًا، إيجارات ومتأخرات، إيصالات، مراجعة الإيجار وضرائب عقاراتك.</span></button>
+        <button type="button" role="tab" data-img="app-docs" id="r-ia"><i class="b"><img src="../img/icones/connecteur.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn14">ذكائي الاصطناعي</span><span class="desc" hidden data-i18n="zd14">يطّلع Claude أو ChatGPT على أوراقك ليجيبك، بموافقتك ومع سجلّ لكل اطلاع.</span></button>
       </div>
-      <div class="rv">
-        <div class="mock-dossier" aria-hidden="true">
-          <div class="mock-dossier-tete"><span class="mock-jauge">4/5</span><div><h3 data-i18n="m13">استئجار مسكن</h3><span data-i18n="m14">4 وثائق من 5 جاهزة</span></div></div>
-          <ul>
-            <li class="ok"><span data-i18n="m15">وثيقة الهوية</span><b data-i18n="m21">جاهزة</b></li>
-            <li class="ok"><span data-i18n="m16">آخر 3 قسائم رواتب</span><b data-i18n="m21">جاهزة</b></li>
-            <li class="ok"><span data-i18n="m17">آخر إشعار ضريبي</span><b data-i18n="m21">جاهزة</b></li>
-            <li class="ok"><span data-i18n="m24">عقد العمل</span><b data-i18n="m21">جاهزة</b></li>
-            <li class="warn"><span data-i18n="m18">إثبات سكن عمره أقل من 3 أشهر</span><b data-i18n="m22">للتجديد</b><small data-i18n="m19">قديم جدًا: أضف آخر فاتورة كهرباء.</small></li>
-          </ul>
-          <span class="mock-btn" data-i18n="m20">تنزيل الملف (.zip)</span>
-        </div>
-        <h3 class="butler-h" data-i18n="m5">ملفات جاهزة للإرسال</h3>
-        <p data-i18n="m6">الإيجار، المساعدات العائلية، التسجيل المدرسي، القرض العقاري، جواز السفر، الحوادث: يجمع لوسيان الوثائق المطلوبة، ويُشير إلى القديمة أو الناقصة، ويدلّك أين تحصل عليها، ويخرج الكل في ملف واحد.</p>
-      </div>
-    </div>
-    <div class="aussi">
-      <div class="aussi-item rv"><span class="aussi-ico moss" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM9 7h6M9 11h6M11 18h2"/></svg></span><b data-i18n="m25">في تقويم الهاتف</b><span data-i18n="m26">المواعيد النهائية وأنشطة الأطفال في Google أو Apple أو Outlook، تتحدّث تلقائيًا.</span></div>
-      <div class="aussi-item rv"><span class="aussi-ico peach" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></span><b data-i18n="m27">عند حدوث مكروه</b><span data-i18n="m28">محفظة ضائعة، تسرّب مياه، حادث، مستشفى: ماذا تفعل بالترتيب، مع أرقام عقودك.</span></div>
-      <div class="aussi-item rv"><span class="aussi-ico lilac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><b data-i18n="m29">التنظيف الكبير</b><span data-i18n="m30">كل وثيقة تخبرك بمدة الاحتفاظ بها. ويخبرك لوسيان بما يمكن التخلّص منه أخيرًا.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== AI ========== -->
-<section id="ia" class="ai">
-  <div class="wrap">
-    <div class="grid2" style="margin-top:0;align-items:center">
-      <div>
-        <p class="eyebrow rv" data-i18n="t66">موصّل الذكاء الاصطناعي</p>
-        <h2 class="rv" data-i18n="t67">اسأل مساعدك. لوسيان لديه الجواب.</h2>
-        <p class="lead rv" style="margin-top:14px" data-i18n="t68">المساعدون يجيدون كتابة رسالة إلغاء. لكنهم يجهلون رقم العقد وتاريخ الاستحقاق وعنوان شركة التأمين. لوسيان يعطيهم هذه المعلومات، ولا شيء غيرها.</p>
-        <ul class="checks">
-          <li class="rv" data-i18n="t69">قراءة فقط افتراضيًا. بإذنك يستطيع المساعد إضافة ورقة أو موعد أو نشاط؛ ولا يحذف ولا يعدّل ولا يرسل أبدًا.</li>
-          <li class="rv" data-i18n="t70">نطاق مضبوط: لا تُنقل عملياتك المصرفية أبدًا.</li>
-          <li class="rv" data-i18n="t71">سجل مرئي لكل اطلاع من ذكاء اصطناعي.</li>
-          <li class="rv" data-i18n="t72">معيار مفتوح (MCP): يعمل مع مساعدي اليوم والغد.</li>
-        </ul>
-      </div>
-      <div class="chat" id="chat" aria-label="مثال على محادثة مع مساعد متصل بلوسيان">
-        <div class="msg u" data-i18n="ch1">متى ينتهي تأمين سيارتي، وكم يكلّف؟</div>
-        <div class="msg a" data-i18n="ch2">عقدك لدى MAIF (بيجو 3008) يتجدّد في 27 نوفمبر بمبلغ 612 € سنويًا. مهلة الإلغاء 60 يومًا: وقد انقضت لهذا العام.<span class="src">المصدر: لوسيان · تأمين السيارة</span></div>
-        <div class="msg u" data-i18n="ch3">اكتب رسالة الإلغاء للسنة القادمة.</div>
-        <div class="msg a" data-i18n="ch4">إليك الرسالة، برقم العقد AUT-4471-8820 وسريان من 27 نوفمبر 2027. سيذكّرك لوسيان قبل 14 يومًا من آخر موعد للإرسال.<span class="src">حُفظت الرسالة في لوسيان</span></div>
+      <div class="panneau" id="panneau" role="tabpanel">
+        <div class="tel"><img id="p-img" src="../img/app-docs.webp" alt="شاشة لوسيان" width="600" height="1298" loading="lazy"></div>
+        <div aria-live="polite"><h3 id="p-titre" data-i18n="zn1">الأوراق</h3><p id="p-texte" data-i18n="zd1">كل عقد بتواريخه ومهلة إلغائه ومبلغه. ابحث بالجهة أو الرقم أو أي كلمة في الوثيقة، فتجده.</p><a href="../app/" data-i18n="z26">شاهده في العرض التجريبي</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== PRICING ========== -->
-<section id="tarifs" class="pricing">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="t75">الأسعار</p>
-    <h2 class="rv" data-i18n="t76">15 يومًا لتجربة كل شيء. مدفوع حين يوفّر لك المال.</h2>
-    <p class="lead rv" style="margin-top:14px" data-i18n="t86">يعتمد السعر على عدد الأشخاص الذين يسجّلون الدخول. الأطفال والوالدان المسنّان دون حساب مشمولون دائمًا. إلغاء اشتراك واحد يغطي ثمن السنة.</p>
-
-    <div class="period rv" role="radiogroup" aria-label="فترة الفوترة">
-      <button type="button" role="radio" aria-checked="false" data-periode="mensuel" data-i18n="pm">شهري</button>
-      <button type="button" role="radio" aria-checked="true" data-periode="annuel"><span data-i18n="pa">سنوي</span> <em data-i18n="pa2">شهران مجانًا</em></button>
-    </div>
-
-    <div class="cards" id="cards" data-periode="annuel">
-      <article class="card rv">
-        <h3 data-i18n="t77">تجربة</h3>
-        <p class="who" data-i18n="pF">15 يومًا، كل شيء مشمول</p>
-        <div class="amount"><b>0 €</b></div>
-        <p class="eq">&nbsp;</p>
-        <p class="for" data-i18n="t78">كل لوسيان لمدة 15 يومًا، مع الوحدات، حتى 6 أشخاص، دون بطاقة بنكية.</p>
-        <ul>
-          <li data-i18n="t79">أوراق غير محدودة تقرأها الذكاء الاصطناعي</li>
-          <li data-i18n="t80">ميزانية الخبير والحياة المهنية والعقارات المؤجرة مفتوحة</li>
-          <li data-i18n="t81">تذكيرات عبر الإشعارات والبريد</li>
-          <li data-i18n="t83">بعدها تبقى أوراقك متاحة للاطلاع والتصدير</li>
-        </ul>
-        <a class="btn ghost" href="#inscription" data-i18n="t84">ابدأ التجربة</a>
-      </article>
-      <article class="card rv" data-m="6,90" data-a="69" data-eq="5,75">
-        <h3>Solo</h3>
-        <p class="who" data-i18n="pS">لك وحدك</p>
-        <div class="amount"><b class="px">69 €</b><small class="per" data-i18n-per></small></div>
-        <p class="eq"></p>
-        <p class="people"><span class="ppl" aria-hidden="true">●</span> <span data-i18n="tS">شخص واحد</span></p>
-        <ul><li data-i18n="pr1">كل لوسيان، مع القراءة بالذكاء الاصطناعي</li><li data-i18n="pr2">ربط البنك والتوفير</li><li data-i18n="pr3">تذكيرات بالإشعار والبريد</li></ul>
-        <a class="btn ghost" href="#inscription" data-i18n="t122">سجّلني</a>
-      </article>
-      <article class="card star rv" data-m="9,90" data-a="99" data-eq="8,25">
-        <span class="ribbon" data-i18n="pD">مثالي للأزواج</span>
-        <h3>Duo</h3>
-        <p class="who" data-i18n="pD2">أنت وشريكك</p>
-        <div class="amount"><b class="px">99 €</b><small class="per"></small></div>
-        <p class="eq"></p>
-        <p class="people"><span class="ppl" aria-hidden="true">●●</span> <span data-i18n="tD">شخصان</span></p>
-        <ul><li data-i18n="pr4">كل لوسيان، لكما معًا</li><li data-i18n="pr5">لكل واحد دخوله، والأوراق نفسها</li><li data-i18n="pr6">التذكيرات تصل إلى كليكما</li></ul>
-        <a class="btn" href="#inscription" data-i18n="t122">سجّلني</a>
-      </article>
-      <article class="card rv" data-m="13,90" data-a="139" data-eq="11,58">
-        <h3>Tribu</h3>
-        <p class="who" data-i18n="pT">العائلة كلها، مع الأبناء الكبار</p>
-        <div class="amount"><b class="px">139 €</b><small class="per"></small></div>
-        <p class="eq"></p>
-        <p class="people"><span class="ppl" aria-hidden="true">●●●●●●</span> <span data-i18n="tT">حتى 6 أشخاص</span></p>
-        <ul><li data-i18n="pr7">كل لوسيان، حتى 6 حسابات</li><li data-i18n="pr8">الأبناء الكبار والأجداد متصلون</li><li data-i18n="pr9">كلٌّ يرى ما يخصه</li></ul>
-        <a class="btn ghost" href="#inscription" data-i18n="t122">سجّلني</a>
-      </article>
-    </div>
-
-    <div class="included rv">
-      <h3 data-i18n="pinc">مشمول في Solo وDuo وTribu</h3>
-      <ul>
-        <li data-i18n="t87">مستندات غير محدودة يقرؤها الذكاء الاصطناعي، وملفات عائلية غير محدودة</li>
-        <li data-i18n="t87b">عنوان بريد لوسيان خاص بك: أعد توجيه فاتورة فتُرتَّب وحدها</li>
-        <li data-i18n="t87c">تنظيم العائلة: المدارس، المقصف، الأنشطة، جدول الأسبوع، المساعدات والمواعيد المهمة</li>
-        <li data-i18n="t88">ربط بنكي وكل الوفورات المرصودة</li>
-        <li data-i18n="t89">رسائل غير محدودة، يكتبها الذكاء الاصطناعي</li>
-        <li data-i18n="t90">موصّل الذكاء الاصطناعي (Claude وChatGPT…)</li>
-        <li data-i18n="t91">والد مسنّ يديره مرافق، بموافقته</li>
+<section class="eco" id="economies">
+  <div class="l">
+    <div>
+      <h2 data-i18n="t24">لوسيان يُقاس باليوروهات المستردّة.</h2>
+      <p class="sous" data-i18n="z27">لا رسوم دائرية ولا «أنفقت 12 ٪ أكثر في المطاعم». قائمة خطوات مرتبة حسب الربح، وزر للتنفيذ، وعدّاد لا يحسب إلا ما ثبت.</p>
+      <ul class="preuve">
+        <li><b data-i18n="z28">رُصد</b><span data-i18n="z29">يُعثر على الاقتطاع في كشوفك، مع كلفته على سنة.</span></li>
+        <li><b data-i18n="z30">أُلغي</b><span data-i18n="z31">يرسل لوسيان الرسالة باسمك.</span></li>
+        <li><b data-i18n="z32">تُحقّق منه</b><span data-i18n="z33">يراقب الكشوف التالية: يجب أن يختفي الاقتطاع.</span></li>
+        <li><b data-i18n="z34">ثبت</b><span data-i18n="z35">عندها فقط يدخل التوفير العدّاد. وإن عاد الاقتطاع، فطلب الاسترداد جاهز.</span></li>
       </ul>
     </div>
-
-    <div class="modules-site rv">
-      <h3 data-i18n="k0">الوحدات</h3>
-      <p class="small" data-i18n="k1">أضف فقط ما تحتاجه. تُضاف إلى Solo أو Duo أو Tribu.</p>
-      <div class="ms-grille">
-        <div class="ms"><b data-i18n="k2">ميزانية الخبير</b><p data-i18n="k3">حسابات البيت كما يمسكها محاسب: حساب النتائج، التوقعات، الميزانية العمومية، النسب، دفتر الأستاذ.</p><span class="ms-prix">3,90 € <em data-i18n="k14">شهريًا</em></span></div>
-        <div class="ms"><b data-i18n="k4">الحياة المهنية · موظف</b><p data-i18n="k5">العقد والملاحق وكشوف الرواتب المراجعة شهريًا والدخل الخاضع للضريبة المتراكم، والأوراق محفوظة حتى التقاعد.</p><span class="ms-prix">1,90 € <em data-i18n="k14">شهريًا</em></span></div>
-        <div class="ms"><b data-i18n="km0">الحياة المهنية · مقاول ذاتي</b><p data-i18n="km1">رقم الأعمال من الحساب المهني، الاشتراكات المستحقة عند كل تصريح لدى URSSAF، المواعيد، والسقوف وعتبات الضريبة على القيمة المضافة. يشمل الموظف.</p><span class="ms-prix">9,90 € <em data-i18n="k14">شهريًا</em></span></div>
-        <div class="ms"><b data-i18n="k6">الحياة المهنية · مستقل</b><p data-i18n="k7">المستقلون في النظام الفعلي: الإيرادات والمصاريف من الحساب المهني، بنود النموذج 2035، المبسّط أو الفعلي، وصول للقراءة لمحاسبك. يشمل المقاول الذاتي والموظف.</p><span class="ms-prix">19,90 € <em data-i18n="k14">شهريًا</em></span></div>
-        <div class="ms"><b data-i18n="k8">العقارات المؤجرة</b><p data-i18n="k9">إيجارات مطابقة مع البنك، غير المدفوع، إيصالات، تذكيرات، مراجعة الإيجار، شهادة الطاقة؛ إيجار غير مفروش، مفروش، سياحي، محلات تجارية، وشركات SCI.</p><span class="ms-prix">4,90 € <em data-i18n="k14">شهريًا</em> · <em data-i18n="k15">عقاران مشمولان، +1,50 € لكل عقار</em></span></div>
-        <div class="ms"><b data-i18n="k10">اسأل لوسيان</b><p data-i18n="k11">أسئلة بلغة بسيطة، وأجوبة مستمدة من أوراقك وحساباتك.</p><span class="ms-prix">2,90 € <em data-i18n="k14">شهريًا</em></span></div>
-        <div class="ms"><b data-i18n="k12">رعاية قريب</b><p data-i18n="k13">عين على حسابات والد مسنّ بموافقته: الاحتيال والمصاريف غير المعتادة.</p><span class="ms-prix">3,90 € <em data-i18n="k14">شهريًا</em> · <em data-i18n="k16">لكل قريب</em></span></div>
-      </div>
-      <h3 data-i18n="k17">الباقات</h3>
-      <p class="small" data-i18n="k18">خصم يصل إلى 30 % على الوحدات.</p>
-      <div class="ps-grille">
-        <div class="ps"><b data-i18n="k19">طمأنينة</b><p data-i18n="k20">ميزانية الخبير واسأل لوسيان</p><span class="ps-prix"><em data-i18n="k27">ابتداءً من</em> <strong>11,90 €</strong> <em data-i18n="k28">شهريًا مع Solo، شاملة الأساس</em></span></div>
-        <div class="ps"><b data-i18n="k21">مستقل</b><p data-i18n="k22">ميزانية الخبير والحياة المهنية المستقلة واسأل لوسيان</p><span class="ps-prix"><em data-i18n="k27">ابتداءً من</em> <strong>26,90 €</strong> <em data-i18n="k28">شهريًا مع Solo، شاملة الأساس</em></span></div>
-        <div class="ps"><b data-i18n="k23">عقارات</b><p data-i18n="k24">ميزانية الخبير والعقارات المؤجرة واسأل لوسيان</p><span class="ps-prix"><em data-i18n="k27">ابتداءً من</em> <strong>14,90 €</strong> <em data-i18n="k28">شهريًا مع Solo، شاملة الأساس</em></span></div>
-        <div class="ps star"><b data-i18n="k25">متكاملة</b><p data-i18n="k26">كل الوحدات</p><span class="ps-prix"><em data-i18n="k27">ابتداءً من</em> <strong>29,90 €</strong> <em data-i18n="k28">شهريًا مع Solo، شاملة الأساس</em></span></div>
-      </div>
+    <div class="releve" role="img" aria-label="مثال على توفير تم رصده لعائلة">
+      <header><span data-i18n="z36">عائلة مارتان، 4 أشهر من الكشوف</span><b data-i18n="z37">1949 € / سنة</b></header>
+      <ul>
+        <li><div>Keepcool<span data-i18n="z38">اشتراك منسي، 34,90 € شهريًا</span></div><em>419 €</em></li>
+        <li><div data-i18n="z39">ناديان رياضيان<span>Keepcool وBasic-Fit في الوقت نفسه</span></div><em>360 €</em></li>
+        <li><div data-i18n="z40">الكهرباء +22 ٪<span>جدول دفع جديد: حق الإلغاء</span></div><em>252 €</em></li>
+        <li><div data-i18n="z41">رسوم بنكية<span>رسوم البطاقة والعمولات</span></div><em>208 €</em></li>
+        <li><div data-i18n="z42">أربع منصات بث<span>Netflix وDisney+‎ وCanal+‎ وPrime</span></div><em>84 €</em></li>
+        <li><div data-i18n="z43">تأمين المسكن<span>ثلاث سنوات بلا إعادة تفاوض</span></div><em>46 €</em></li>
+      </ul>
+      <small data-i18n="z44">مثال مبني على عائلة خيالية. أرقامك تتوقف على عقودك.</small>
     </div>
-    <p class="small rv" data-i18n="t93">أسعار متوقعة عند الإطلاق. يبدأ الجميع بـ15 يومًا من لوسيان كاملًا، حتى 6 أشخاص، دون بطاقة بنكية. الاشتراك السنوي يمنح شهرين مجانًا. دون التزام: غيّر الخطة أو ألغِ بنقرة واحدة، وصدّر كل شيء.</p>
   </div>
 </section>
 
-<!-- ========== TRUST ========== -->
-<section class="trust">
-  <svg class="wave top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,0 L0,0 Z"/></svg>
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="t94">الثقة</p>
-    <h2 class="rv" data-i18n="t95">هذه أكثر أوراق البيت حساسية. ونعاملها على هذا الأساس.</h2>
-    <ul class="trust-grid">
-      <li class="rv trust-coffre" data-i18n="t130"><b>خزنة لما هو أهم</b><span>أوراقك مشفّرة على خوادمنا. أوراق الهوية والتأمين الصحي والضرائب والبنك لا تُفتح إلا بعد Face ID أو بصمتك أو رمز يصلك بالبريد، وكل فتح يُسجَّل في سجلك.</span></li>
-      <li class="rv" data-i18n="t96"><b>استضافة في أوروبا</b><span>خوادم في الاتحاد الأوروبي، تشفير أثناء النقل وفي التخزين.</span></li>
-      <li class="rv" data-i18n="t97"><b>بياناتك ملك لك</b><span>تصدير كامل وحذف نهائي بنقرة واحدة، دون مهلة أو تبرير.</span></li>
-      <li class="rv" data-i18n="t98"><b>لا تُباع أبدًا</b><span>لوسيان يعيش من اشتراكاته، لا من بياناتك. لا إعلانات.</span></li>
-      <li class="rv" data-i18n="t99"><b>البنك عبر مجمّع مرخّص</b><span>اتصال PSD2 تحت إشراف بنك فرنسا. لوسيان لا يرى بيانات دخولك البنكية أبدًا.</span></li>
-      <li class="rv" data-i18n="t100"><b>ذكاء اصطناعي تحت السيطرة</b><span>الموصّل للقراءة فقط، محدود بالملفات التي تختارها، ومسجَّل.</span></li>
-      <li class="rv" data-i18n="t101"><b>لا وثائق طبية</b><span>الوصفات والنتائج والتقارير الطبية: لا يحتفظ بها لوسيان. أما عقود التأمين الصحي التكميلي فنعم.</span></li>
+<section class="courrier">
+  <div class="l">
+    <div class="lettre" role="img" aria-label="رسالة إلغاء أعدّها لوسيان">
+      <p class="exp">Claire Martin, 12 rue des Lilas, 34000 Montpellier<br><span data-i18n="z45">العقد رقم KC-558213</span></p>
+      <p class="obj" data-i18n="z46">الموضوع: إلغاء اشتراكي</p>
+      <p data-i18n="z47">السيدات والسادة،<br>أُعلمكم بقراري إلغاء اشتراكي، وفقًا للمادة 8 من شروطكم العامة. أرجو إيقاف كل اقتطاع ابتداءً من تاريخ السريان وموافاتي بتأكيد كتابي.</p>
+      <div class="env"><img src="../img/icones/courrier.svg" width="26" height="26" alt=""><span data-i18n="z48">أُرسلت إلى resiliation@keepcool.fr، وأنت في النسخة</span></div>
+    </div>
+    <div>
+      <h2 data-i18n="z49">الإلغاء، الشكوى، المتابعة: لوسيان يكتب.</h2>
+      <p class="sous" data-i18n="z50">يجد في أوراقك عنوان خدمة العملاء ورقم عقدك، ويصفّ رسالة حقيقية ويرسلها باسمك.</p>
+      <ul class="etapes">
+        <li><img src="../img/icones/courrier.svg" alt="" width="34" height="34"><div><b data-i18n="z51">بالبريد الإلكتروني، بنقرة</b><span data-i18n="z52">الرسالة مرفقة بصيغة PDF، وأنت في النسخة، والرد يصلك مباشرة.</span></div></li>
+        <li><img src="../img/icones/agenda.svg" alt="" width="34" height="34"><div><b data-i18n="z53">متابعة حتى الرد</b><span data-i18n="z54">لا شيء بعد 15 يومًا؟ التذكير جاهز. ولا شيء بعدها: الوسيط، ومتى تلجأ إليه.</span></div></li>
+        <li><img src="../img/icones/prix.svg" alt="" width="34" height="34"><div><b data-i18n="z55">والسعر المناسب</b><span data-i18n="z56">الطاقة، الإنترنت، التأمين: يبحث لوسيان عن عروض اللحظة للخدمة نفسها، مع رابط كل سعر.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ia" id="ia">
+  <div class="l">
+    <div>
+      <h2 data-i18n="z57">مساعدك الذكي يعرف أوراقك أخيرًا.</h2>
+      <p class="sous" data-i18n="z58">يعرف Claude أو ChatGPT كتابة رسالة، لكنهما يجهلان رقم عقدك وتاريخ استحقاقه. أضف لوسيان كموصل: يطّلع مساعدك على أوراقك ليجيبك.</p>
+      <ul class="regles">
+        <li data-i18n="z59">قراءة فقط افتراضيًا. إن سمحت له، يمكنه إضافة ورقة أو تذكير، دون أن يحذف أو يرسل أبدًا.</li>
+        <li data-i18n="z60">لا تُنقل إليه عملياتك البنكية أبدًا.</li>
+        <li data-i18n="z61">كل اطلاع مسجّل في سجلّك.</li>
+      </ul>
+    </div>
+    <div class="chat" role="img" aria-label="مثال على محادثة مع مساعد متصل بلوسيان">
+      <p class="msg moi" data-i18n="z62">متى ينتهي تأمين سيارتي، وكم يكلّف؟</p>
+      <p class="msg lui"><span data-i18n="z63">عقدك لدى MAIF (Peugeot 3008) يتجدّد في 27 نوفمبر بمبلغ 612 € سنويًا. مهلة الإلغاء 60 يومًا: وقد فاتت هذا العام.</span><small><img src="../img/icones/papiers.svg" width="18" height="18" alt=""><span data-i18n="z64">المصدر: لوسيان، تأمين السيارة</span></small></p>
+      <p class="msg moi" data-i18n="z65">حضّر الإلغاء للعام القادم.</p>
+      <p class="msg lui"><span data-i18n="z66">تم: الرسالة جاهزة برقم العقد AUT-4471-8820. سيذكّرك لوسيان قبل الموعد النهائي بـ14 يومًا.</span><small><img src="../img/icones/agenda.svg" width="18" height="18" alt=""><span data-i18n="z67">أُضيف تذكير في لوسيان</span></small></p>
+    </div>
+  </div>
+</section>
+
+<section class="qui">
+  <div class="l">
+    <h2 data-i18n="z68">وحدك أو ستة، لوسيان يتكيّف.</h2>
+    <div class="profils">
+      <div><b data-i18n="z69">وحدك</b><p data-i18n="z70">أوراقك ومواعيدك وميزانيتك، دون مشاركة أي شيء. ويوم تسوء الأمور، الخطوات جاهزة.</p></div>
+      <div><b data-i18n="z71">زوجان</b><p data-i18n="z72">البيت نفسه على هاتفين، كي لا يقع كل شيء على شخص واحد.</p></div>
+      <div><b data-i18n="z73">والد وحيد</b><p data-i18n="z74">المقصف، الأنشطة، المساعدات: يفكّر لوسيان في التواريخ بينما تفكّر أنت في الأطفال.</p></div>
+      <div><b data-i18n="z75">العائلات ومقدّمو الرعاية</b><p data-i18n="z76">أسبوع كل واحد، مصروف المراهقين، أوراق والد مسنّ بموافقته.</p></div>
+      <div><b data-i18n="z77">عامل مستقل</b><p data-i18n="z78">رقم الأعمال من الحساب المهني، الاشتراكات محسوبة، ووصول للقراءة لمحاسبك.</p></div>
+      <div><b data-i18n="z79">مالك مؤجِّر</b><p data-i18n="z80">إيجارات مطابقة مع البنك، إيصالات وتذكيرات جاهزة، مراجعة الإيجار، غير مفروش أو مفروش أو عبر شركة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="l">
+    <h2 data-i18n="z81">15 يومًا لتجربة كل شيء، دون بطاقة بنكية.</h2>
+    <p class="sous" data-i18n="z82">بعدها، يتوقف السعر على عدد الأشخاص الذين يتصلون. الأطفال والوالدان المسنّان بلا اتصال مشمولون دائمًا. اشتراك واحد ملغى يغطي السنة.</p>
+    <div class="formules">
+      <div class="formule"><h3 data-i18n="z83">تجربة</h3><p class="pour" data-i18n="z84">15 يومًا، كل شيء مشمول</p><p class="prix">0 €</p><ul><li data-i18n="z85">لوسيان كاملًا، مع الوحدات</li><li data-i18n="z86">حتى 6 أشخاص</li><li data-i18n="z87">أوراقك تبقى متاحة بعدها</li></ul><a class="btn clair cta-principal" href="#inscription" data-i18n="z88" data-ouvert="o1">ابدأ التجربة</a></div>
+      <div class="formule"><h3>Solo</h3><p class="pour" data-i18n="z89">لك وحدك</p><p class="prix">69 € <small data-i18n="z90">سنويًا</small></p><ul><li data-i18n="z91">أوراق بلا حدود، يقرؤها الذكاء الاصطناعي</li><li data-i18n="z92">البنك والتوفير</li><li data-i18n="z93">تذكيرات بالإشعار والبريد</li></ul><a class="btn clair cta-principal" href="#inscription" data-i18n="t122" data-ouvert="o2">سجّلني</a></div>
+      <div class="formule mise"><h3>Duo</h3><p class="pour" data-i18n="z94">أنت وشريكك</p><p class="prix">99 € <small data-i18n="z90">سنويًا</small></p><ul><li data-i18n="z95">لوسيان كاملًا لكما</li><li data-i18n="z96">لكلٍّ وصوله، والأوراق نفسها</li><li data-i18n="z97">التذكيرات تصل إليكما معًا</li></ul><a class="btn cta-principal" href="#inscription" data-i18n="t122" data-ouvert="o2">سجّلني</a></div>
+      <div class="formule"><h3 data-i18n="z98">القبيلة</h3><p class="pour" data-i18n="z99">العائلة كلها</p><p class="prix">139 € <small data-i18n="z90">سنويًا</small></p><ul><li data-i18n="z100">حتى 6 حسابات وصول</li><li data-i18n="z101">الأبناء الكبار والأجداد</li><li data-i18n="z102">كلٌّ يرى ما يخصّه</li></ul><a class="btn clair cta-principal" href="#inscription" data-i18n="t122" data-ouvert="o2">سجّلني</a></div>
+    </div>
+    <details class="modules">
+      <summary data-i18n="z103">الوحدات، تضيفها فقط عند الحاجة</summary>
+      <dl>
+        <dt data-i18n="z104">الميزانية المتقدمة<span>حساب نتيجة البيت، التوقعات، الميزانية العمومية، النسب.</span></dt><dd data-i18n="z105">3,90 € / شهر</dd>
+        <dt data-i18n="z106">الحياة المهنية، أجير<span>قسائم رواتب مدقّقة كل شهر، مجموع الدخل الخاضع للضريبة.</span></dt><dd data-i18n="z107">1,90 € / شهر</dd>
+        <dt data-i18n="z108">الحياة المهنية، صاحب مشروع صغير<span>رقم الأعمال، الاشتراكات، السقوف وعتبات الضريبة على القيمة المضافة.</span></dt><dd data-i18n="z109">9,90 € / شهر</dd>
+        <dt data-i18n="z110">الحياة المهنية، مستقل<span>الإيرادات والنفقات، بنود الإقرار المهني، وصول للمحاسب.</span></dt><dd data-i18n="z111">19,90 € / شهر</dd>
+        <dt data-i18n="z112">العقارات المؤجّرة<span>إيجارات، متأخرات، إيصالات، مراجعة، غير مفروش أو مفروش أو شركة. عقاران مشمولان، و1,50 € لكل عقار إضافي.</span></dt><dd data-i18n="z113">4,90 € / شهر</dd>
+        <dt data-i18n="z114">اسأل لوسيان<span>أسئلتك بلغة يومية، وأجوبة مستمدّة من أوراقك.</span></dt><dd data-i18n="z115">2,90 € / شهر</dd>
+        <dt data-i18n="z116">رعاية قريب<span>الاحتيال والمصاريف غير المعتادة في حسابات أحد الوالدين، بموافقته.</span></dt><dd data-i18n="z105">3,90 € / شهر</dd>
+      </dl>
+    </details>
+    <p class="note-prix" data-i18n="z117">أسعار مقرّرة للإطلاق، باشتراك سنوي (والشهري ممكن). بلا التزام: تغيّر الباقة أو تلغي بنقرة، وتصدّر كل شيء.</p>
+  </div>
+</section>
+
+<section class="confiance">
+  <div class="l">
+    <div>
+      <h2 data-i18n="z118">أكثر أوراق البيت حساسية، تُعامل على هذا الأساس.</h2>
+      <a class="lien" href="../ou-vont-vos-donnees.html" data-i18n="z119">أين تذهب بياناتك، مزوّدًا بعد مزوّد</a>
+    </div>
+    <ul class="engag">
+      <li><b data-i18n="z120">خزنة للأساسيات</b><span data-i18n="z121">الهوية والتأمين الصحي والضرائب والبنك لا تُفتح إلا بعد Face ID أو بصمتك أو رمز يصلك بالبريد.</span></li>
+      <li><b data-i18n="z122">مستضاف في أوروبا، ومشفّر</b><span data-i18n="z123">أوراقك مشفّرة على خوادمنا داخل الاتحاد الأوروبي.</span></li>
+      <li><b data-i18n="h3">البنك للقراءة فقط</b><span data-i18n="z124">عبر مزوّد معتمد. لا يرى لوسيان بيانات دخولك أبدًا ولا يستطيع دفع أي شيء.</span></li>
+      <li><b data-i18n="z125">لا تُباع أبدًا</b><span data-i18n="z126">يعيش لوسيان من اشتراكاته. لا إعلانات ولا عمولات.</span></li>
+      <li><b data-i18n="z127">الذكاء الاصطناعي تحت السيطرة</b><span data-i18n="z128">لا يقرأ الذكاء الاصطناعي وثائق هويتك إلا إذا سمحت بذلك. ويمكنك قراءة كل شيء دون ذكاء اصطناعي.</span></li>
+      <li><b data-i18n="z129">بياناتك ملكك</b><span data-i18n="z130">تصدير كامل وحذف بنقرة، دون تبرير.</span></li>
     </ul>
   </div>
-  <svg class="wave bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,0 480,80 720,50 C960,20 1200,70 1440,40 L1440,80 L0,80 Z"/></svg>
 </section>
 
-<!-- ========== COMPTABLES ========== -->
-<section id="comptables" class="comptables">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i18n="c0">المحاسبون</p>
-    <h2 class="rv" data-i18n="c1">عملاؤك يُحضّرون. وأنت تُصادق.</h2>
-    <p class="lead rv" data-i18n="c2">يسجّل عملاؤك المستقلون إيراداتهم ومصاريفهم في لوسيان، مصنّفة وفق بنود النموذج 2035. يرسلون لك رابطًا: ترى ملفهم دون إنشاء حساب.</p>
-    <ul class="cpt-liste rv">
-      <li data-i18n="c3">وصول مجاني للقراءة فقط، يمكن للعميل إلغاؤه</li>
-      <li data-i18n="c4">دفتر الإيرادات والمصاريف للتحميل، بندًا بندًا</li>
-      <li data-i18n="c5">الأصول الواجب استهلاكها والمصاريف غير المصنّفة مُشار إليها</li>
-      <li data-i18n="c6">لا كشوف رواتب ولا حياة عائلية: النشاط فقط</li>
-    </ul>
-    <p class="cpt-offre rv" data-i18n="c8">عملاؤك: الشهر الأول مجانًا مع رمز الشراكة الخاص بك.</p>
-    <form class="form cpt-form rv" id="partenaire" novalidate>
-      <input id="p-nom" required autocomplete="organization" placeholder="اسم المكتب" data-i18n-ph="c9">
-      <input id="p-email" type="email" required autocomplete="email" placeholder="البريد المهني" data-i18n-ph="c10">
-      <input id="p-ville" autocomplete="address-level2" placeholder="المدينة" data-i18n-ph="c11">
-      <button class="btn big" type="submit" data-i18n="c7">كن مكتبًا شريكًا</button>
-      <p class="wide small" id="p-msg" hidden></p>
-    </form>
-    <script>
-    (function () {
-      var f = document.getElementById("partenaire"), m = document.getElementById("p-msg");
-      f.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        var nom = document.getElementById("p-nom").value.trim(), email = document.getElementById("p-email").value.trim(), ville = document.getElementById("p-ville").value.trim();
-        if (nom.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.textContent = lucienT("bad"); m.hidden = false; return; }
-        try {
-          var r = await fetch(LUCIEN_API + "/api/partenaires", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ nom: nom, email: email, ville: ville || undefined }) });
-          m.textContent = lucienT(r.ok ? "c12" : "c13"); if (r.ok) f.reset();
-        } catch (x) { m.textContent = lucienT("c13"); }
-        m.hidden = false;
-      });
-    })();
-    </script>
-  </div>
-</section>
-
-<!-- ========== FAQ ========== -->
-<section id="faq">
-  <div class="wrap narrow">
-    <p class="eyebrow rv" data-i18n="t102">أسئلة شائعة</p>
-    <h2 class="rv" style="margin-bottom:28px" data-i18n="t103">أكثر ما يُسأل عنه</h2>
-    <details><summary data-i18n="t104">هل عليّ مسح كل شيء بنفسي؟</summary><p data-i18n="t105">لا. تضيف الأوراق تباعًا: صورة عند وصول رسالة، بريد محوَّل لفاتورة. ويتعرّف لوسيان أيضًا على عقودك من الخصومات البنكية ويقترح إضافة الورقة الناقصة.</p></details>
+<section class="faq" id="questions">
+  <div class="l">
+    <h2 data-i18n="t103">أكثر ما يُسأل عنه</h2>
+    <div class="liste">
+<details><summary data-i18n="t104">هل عليّ مسح كل شيء بنفسي؟</summary><p data-i18n="t105">لا. تضيف الأوراق تباعًا: صورة عند وصول رسالة، بريد محوَّل لفاتورة. ويتعرّف لوسيان أيضًا على عقودك من الخصومات البنكية ويقترح إضافة الورقة الناقصة.</p></details>
     <details><summary data-i18n="f7">أعيش وحدي: هل لوسيان مناسب لي؟</summary><p data-i18n="f8">نعم. لا شيء يلزمك بإضافة أحد: صيغة Solo تغطي شخصًا واحدًا. الأوراق والمواعيد والميزانية وملخّص الأحد وخطوات الطوارئ تعمل بالطريقة نفسها. وإن صرت يومًا تدير أوراق قريب، تضيفه بلمسة واحدة.</p></details>
     <details><summary data-i18n="f1">هل يستطيع لوسيان تحضير ملف الإيجار الخاص بي؟</summary><p data-i18n="f2">نعم. للإيجار والمساعدات العائلية والمدرسة والقرض وجواز السفر والحوادث، يجمع لوسيان الوثائق المطلوبة، ويُشير إلى القديمة أو الناقصة، ويدلّك أين تحصل عليها، ويُحضّر ملفًا واحدًا مع قائمة بالمحتوى.</p></details>
     <details><summary data-i18n="nq7">هل يساعدني لوسيان عند الانتقال أو عند ولادة طفل؟</summary><p data-i18n="nq8">نعم. في «مواقف الحياة»، اختر ما يحدث وتاريخه: انتقال، ولادة، زواج أو شراكة مدنية، انفصال، وفاة قريب، سيارة جديدة، فقدان العمل، شراء مسكن، قرض عقاري، ابن يغادر للدراسة، التقاعد. تصل كل خطوة إلى أجندتك في التاريخ المناسب، مرتبطة بعقودك، مع الرسائل جاهزة: تغيير العنوان، إشعار المؤجّر.</p></details>
@@ -586,61 +513,45 @@
     <details><summary data-i18n="nq5">هل يمكنني تغيير رأيي بعد الدفع؟</summary><p data-i18n="nq6">نعم. خلال 14 يومًا من اشتراك جديد، يوقف زر «Me rétracter» في الإعدادات كل شيء ويعيد إليك ما دفعته، مطروحًا منه الأيام المستخدمة. بعد ذلك، تلغي متى شئت: ينتهي الاشتراك في نهاية الفترة المدفوعة، دون رسوم.</p></details>
     <details><summary data-i18n="t118">وماذا لو توقّفت؟</summary><p data-i18n="t119">تصدّر كل شيء في ملف واحد، ثم تحذف حسابك. يُمحى في نهاية الفترة المدفوعة، أو فورًا إن طلبت. دون أسئلة.</p></details>
     <details><summary data-i18n="nq3">هل التطبيق متوفر بالإنجليزية؟</summary><p data-i18n="nq4">نعم. لوسيان بالفرنسية افتراضيًا، ويمكنك تحويله إلى الإنجليزية من الإعدادات. أما الرسائل المعدّة للهيئات الفرنسية فتبقى بالفرنسية.</p></details>
-    <p class="guides-lien"><a href="/guides/">أدلة عملية بالفرنسية: مدة الاحتفاظ بالأوراق، إلغاء التأمين، ملف الإيجار، الانتقال →</a></p>
-  </div>
-</section>
-
-<!-- ========== WAITLIST ========== -->
-<section id="inscription" style="padding-top:0">
-  <div class="wrap">
-    <div class="join rv">
-      <svg class="lucien-art" viewBox="0 0 220 160" aria-hidden="true">
-        <path d="M58 160c0-38 22-60 52-60s52 22 52 60z" fill="#3b2a3a"/>
-        <path d="M96 101l14 30 14-30z" fill="#fbf4f0"/>
-        <path d="M95 102c0-2 2-3 3.5-2.2l9.5 5v8.4l-9.5 5c-1.5.8-3.5-.2-3.5-2.2zM125 102c0-2-2-3-3.5-2.2l-9.5 5v8.4l9.5 5c1.5.8 3.5-.2 3.5-2.2z" fill="#d95f45"/>
-        <rect x="106" y="104" width="8" height="10" rx="3" fill="#e9b23a"/>
-        <circle cx="110" cy="66" r="28" fill="#f6d5c8"/>
-        <path d="M82 62c2-18 13-28 28-28s26 10 28 28c-7-9-17-13-28-13s-21 4-28 13z" fill="#3b2a3a"/>
-        <circle cx="100" cy="68" r="3" fill="#3b2a3a"/><circle cx="120" cy="68" r="3" fill="#3b2a3a"/>
-        <path d="M110 80c-4-4-11-4-14 1 4-1 8 1 14 2 6-1 10-3 14-2-3-5-10-5-14-1z" fill="#3b2a3a"/>
-        <path d="M100 87q10 6 20 0" stroke="#3b2a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <path d="M150 132q8-16 22-30" stroke="#3b2a3a" stroke-width="13" fill="none" stroke-linecap="round"/>
-        <circle cx="173" cy="100" r="7" fill="#f6d5c8"/>
-        <ellipse cx="176" cy="94" rx="30" ry="6" fill="#e9b23a"/>
-        <rect x="160" y="72" width="34" height="22" rx="4" fill="#fbf4f0" stroke="#d95f45" stroke-width="2.5" transform="rotate(-8 177 83)"/>
-        <path d="M162 76l15 10 15-12" stroke="#d95f45" stroke-width="2.5" fill="none" stroke-linejoin="round" transform="rotate(-8 177 83)"/>
-        <path d="M170 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#e9b23a"/><path d="M40 40l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#f6d5c8"/>
-      </svg>
-      <h2 data-i18n="t120">انضم إلى قائمة الانتظار</h2>
-      <p data-i18n="t121">يفتح لوسيان في فرنسا مطلع 2027. أوائل المسجّلين يجرّبون التطبيق قبل الجميع ويختارون معنا الوظائف المهمة.</p>
-      <form class="form" id="waitlist" novalidate>
-        <input type="email" id="email" name="email" placeholder="بريدك@مثال.com" data-i18n-ph="ph1" autocomplete="email" required aria-label="بريدك الإلكتروني">
-        <button class="btn" type="submit" id="submit" data-i18n="t122">سجّلني</button>
-        <select id="situation" name="situation" class="wide" aria-label="وضعك (اختياري)">
-          <option value="" data-i18n="t123">وضعك (اختياري)</option>
-          <option value="enfants" data-i18n="t124">والد/والدة وأطفال في البيت</option>
-          <option value="aidant" data-i18n="t125">أدير أوراق أحد والديّ</option>
-          <option value="couple" data-i18n="t126">زوجان، دون أطفال</option>
-          <option value="solo" data-i18n="t127">وحدي، أول مسكن</option>
-        </select>
-      </form>
-      <p class="ok" id="ok" hidden></p>
-      <p class="err" id="err" hidden></p>
-      <p class="alt" id="alt" hidden>يمكنك أيضًا مراسلتنا: <span id="mail">bonjour@monlucien.fr</span><button class="copy" type="button" id="copy">Copier</button></p>
     </div>
   </div>
 </section>
 
+<section class="fin" id="inscription">
+  <div class="l">
+    <div class="carton">
+      <div>
+        <h2 data-i18n="z131">يفتح لوسيان في فرنسا مطلع 2027.</h2>
+        <p class="sous" data-i18n="z132">أوائل المسجّلين يجرّبونه قبل الجميع ويختارون معنا الوظائف المهمة.</p>
+        <a class="demo" href="../app/" data-i18n="z133">في الأثناء، جرّب العرض التجريبي</a>
+      </div>
+      <div>
+        <form class="form" id="waitlist" novalidate>
+          <input type="email" id="email" name="email" placeholder="بريدك@مثال.com" data-i18n-ph="ph1" autocomplete="email" required aria-label="بريدك الإلكتروني">
+          <button class="btn" type="submit" id="submit" data-i18n="t122">سجّلني</button>
+          <select id="situation" name="situation" aria-label="وضعك (اختياري)">
+            <option value="" data-i18n="t123">وضعك (اختياري)</option>
+            <option value="enfants" data-i18n="t124">والد/والدة وأطفال في البيت</option>
+            <option value="aidant" data-i18n="t125">أدير أوراق أحد والديّ</option>
+            <option value="couple" data-i18n="t126">زوجان، دون أطفال</option>
+            <option value="solo" data-i18n="t127">وحدي، أول مسكن</option>
+          </select>
+        </form>
+        <p class="ok" id="ok" hidden></p><p class="err" id="err" hidden></p>
+        <p class="alt" id="alt" hidden>يمكنك أيضًا مراسلتنا: <span id="mail">bonjour@monlucien.fr</span><button class="copy" type="button" id="copy">نسخ</button></p>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="l">
     <span data-i18n="t129">© 2026 لوسيان · صُنع في أوكسيتانيا</span>
-    <span><a href="/guides/">أدلة عملية (بالفرنسية)</a> · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../cgu.html">CGU</a> · <a href="../cgv.html">CGV</a> · <a href="../confidentialite.html">Confidentialité</a> · <a href="../ou-vont-vos-donnees.html" data-i18n="ovd">أين تذهب بياناتك</a> · <span id="mail2">bonjour@monlucien.fr</span></span>
+    <nav aria-label="تذييل الصفحة"><a href="/guides/">أدلة عملية (بالفرنسية)</a><a href="../mentions-legales.html">Mentions légales</a><a href="../cgu.html">CGU</a><a href="../cgv.html">CGV</a><a href="../confidentialite.html">Confidentialité</a><a href="../ou-vont-vos-donnees.html" data-i18n="ovd">أين تذهب بياناتك</a></nav>
   </div>
 </footer>
 
-<a class="cta-colle cta-principal" href="#inscription" data-i18n="t9" data-ouvert="o1" aria-hidden="true" tabindex="-1">الانضمام إلى قائمة الانتظار</a>
 <script>
 /* Lancement : <meta name="lucien-lancement" content="ouvert"> (et data-app) fait passer tous les boutons de la liste d'attente à l'essai de 15 jours. */
 (function () {
@@ -650,159 +561,65 @@
   document.querySelectorAll(".cta-principal").forEach(function (a) {
     a.href = app;
     if (a.dataset.ouvert) a.setAttribute("data-i18n", a.dataset.ouvert);
-    var l = a.querySelector(".long"), c = a.querySelector(".short");
-    if (l && a.dataset.ouvertLong) l.setAttribute("data-i18n", a.dataset.ouvertLong);
-    if (c && a.dataset.ouvertCourt) c.setAttribute("data-i18n", a.dataset.ouvertCourt);
   });
   var fr = {"o1": "Essayer 15 jours gratuitement", "o2": "Essayer"};
   document.querySelectorAll('[data-i18n="o1"],[data-i18n="o2"]').forEach(function (el) { el.textContent = fr[el.getAttribute("data-i18n")]; });
-})();
-(function () {
-  var b = document.querySelector(".cta-colle"), hero = document.querySelector(".hero"), fin = document.getElementById("inscription");
-  if (!b || !hero || !("IntersectionObserver" in window)) return;
-  var visHero = true, visFin = false;
-  var maj = function () { var on = !visHero && !visFin; b.classList.toggle("on", on); b.setAttribute("aria-hidden", on ? "false" : "true"); b.tabIndex = on ? 0 : -1; };
-  new IntersectionObserver(function (e) { visHero = e[0].isIntersecting; maj(); }).observe(hero);
-  if (fin) new IntersectionObserver(function (e) { visFin = e[0].isIntersecting; maj(); }).observe(fin);
 })();
 </script>
 <script>window.LUCIEN_LANG_PAGE = "ar"; window.LUCIEN_PRERENDU = true;</script>
 <script src="../i18n.js"></script>
 <script>
 (function () {
+  // the sections: a tile shows its screen and its sentence (texts are in the page, so they follow the language)
+  var boutons = Array.prototype.slice.call(document.querySelectorAll("#choix button")), img = document.getElementById("p-img"), titre = document.getElementById("p-titre"), texte = document.getElementById("p-texte"), panneau = document.getElementById("panneau");
+  var actif = 0;
+  function montrer(i, focus) {
+    actif = i; var b = boutons[i];
+    boutons.forEach(function (x, k) { x.setAttribute("aria-selected", k === i ? "true" : "false"); x.tabIndex = k === i ? 0 : -1; });
+    var nom = b.querySelector(".nom").textContent;
+    img.src = img.getAttribute("src").replace(/[^/]+\.webp$/, b.getAttribute("data-img") + ".webp"); img.alt = nom;
+    titre.textContent = nom; texte.textContent = b.querySelector(".desc").textContent;
+    panneau.setAttribute("aria-labelledby", b.id);
+    if (focus) b.focus();
+  }
+  boutons.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      montrer(i);
+      // on a phone the screen sits above the tiles: bring it into view
+      if (matchMedia("(max-width: 960px)").matches) panneau.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+    b.addEventListener("keydown", function (e) {
+      var rtl = document.documentElement.dir === "rtl";
+      var n = e.key === "ArrowDown" || e.key === (rtl ? "ArrowLeft" : "ArrowRight") ? 1 : e.key === "ArrowUp" || e.key === (rtl ? "ArrowRight" : "ArrowLeft") ? -1 : 0;
+      if (n) { e.preventDefault(); montrer((i + n + boutons.length) % boutons.length, true); }
+    });
+  });
+  montrer(0);
+  window.addEventListener("lucien:lang", function () { montrer(actif); });
+
+  // the waiting list
   var form = document.getElementById("waitlist"), ok = document.getElementById("ok"), err = document.getElementById("err"), alt = document.getElementById("alt"), btn = document.getElementById("submit");
-  function show(el, text) { el.textContent = text; el.hidden = false; }
+  function show(el, t) { el.textContent = t; el.hidden = false; }
   function hide(el) { el.hidden = true; }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-
-  // 1) Lucien server (monlucien.fr); 2) claude.ai artifact store (signed-in viewers of the demo); 3) show the address.
   async function save(payload) {
-    try {
-      var r = await fetch(LUCIEN_API + "/api/waitlist", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-      if (r.ok) return "serveur";
-    } catch (e) {}
-    try {
-      if (window.claude && window.claude.use) {
-        var db = await window.claude.use("db"), user = await window.claude.use("user");
-        if (db && user) {
-          var id = await user.id();
-          await db.collection("inscriptions").doc(id).set({ email: payload.email, situation: payload.situation || null, source: payload.source, quand: new Date().toISOString() });
-          return "demo";
-        }
-      }
-    } catch (e) {}
-    return null;
+    try { var r = await fetch(LUCIEN_API + "/api/waitlist", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) }); if (r.ok) return true; } catch (e) {}
+    return false;
   }
-
   form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    hide(ok); hide(err); hide(alt);
+    e.preventDefault(); hide(ok); hide(err); hide(alt);
     var email = document.getElementById("email").value.trim();
     if (!validEmail(email)) { show(err, lucienT("bad")); return; }
     btn.disabled = true; btn.textContent = lucienT("wait");
-    var where = await save({ email: email, situation: document.getElementById("situation").value, source: "site-" + window.LUCIEN_LANG });
+    var bon = await save({ email: email, situation: document.getElementById("situation").value, source: "site-" + window.LUCIEN_LANG });
     btn.disabled = false; btn.textContent = lucienT("t122");
-    if (where) { show(ok, lucienT("ok")); form.reset(); }
-    else { show(err, lucienT("fail")); alt.hidden = false; }
+    if (bon) { show(ok, lucienT("ok")); form.reset(); } else { show(err, lucienT("fail")); alt.hidden = false; }
   });
-
   document.getElementById("copy").addEventListener("click", function () {
     var t = document.getElementById("mail").textContent;
-    try { navigator.clipboard.writeText(t).then(function () { show(ok, lucienT("copied")); }, function () { selectText(); }); } catch (e) { selectText(); }
-    function selectText() { var r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    try { navigator.clipboard.writeText(t).then(function () { show(ok, lucienT("copied")); }); } catch (e) {}
   });
-
-  // ---- reveal on scroll (content stays visible without JS or with reduced motion) ----
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var els = [].slice.call(document.querySelectorAll(".rv"));
-  if (reduce || !("IntersectionObserver" in window)) els.forEach(function (el) { el.classList.add("in"); });
-  else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    els.forEach(function (el, i) { el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) % 6) * 70 + "ms"; io.observe(el); });
-  }
-
-  // ---- chat appears message by message ----
-  var chat = document.getElementById("chat");
-  if (chat && !reduce && "IntersectionObserver" in window) {
-    chat.classList.add("typing");
-    new IntersectionObserver(function (en, o) {
-      if (!en[0].isIntersecting) return; o.disconnect();
-      [].slice.call(chat.children).forEach(function (m, i) { setTimeout(function () { m.classList.add("shown"); }, 350 + i * 900); });
-    }, { threshold: 0.4 }).observe(chat);
-  }
-
-  // ---- hero video: no autoplay for reduced motion; pause button; pause when off-screen ----
-  var vid = document.getElementById("hero-video"), vbtn = document.getElementById("vid-toggle");
-  if (vid) {
-    var userPaused = false;
-    function setBtn() { vbtn.textContent = vid.paused ? "▶" : "❚❚"; vbtn.setAttribute("aria-label", lucienT(vid.paused ? "vplay" : "vpause")); }
-    if (reduce) { vid.removeAttribute("autoplay"); vid.pause(); }
-    vbtn.addEventListener("click", function () { if (vid.paused) { userPaused = false; vid.play().catch(function () {}); } else { userPaused = true; vid.pause(); } });
-    vid.addEventListener("play", setBtn); vid.addEventListener("pause", setBtn); setBtn(); window.addEventListener("lucien:lang", setBtn);
-    // iPhone : la lecture automatique peut être bloquée (mode économie d'énergie…) : on relance au premier geste.
-    vid.muted = true; vid.defaultMuted = true; vid.playsInline = true;
-    function lancer() { if (!reduce && !userPaused && vid.paused) vid.play().catch(attendreGeste); }
-    function attendreGeste() {
-      var go = function () { ["touchstart", "pointerdown", "scroll", "keydown"].forEach(function (e) { removeEventListener(e, go, true); }); lancer(); };
-      ["touchstart", "pointerdown", "scroll", "keydown"].forEach(function (e) { addEventListener(e, go, { capture: true, passive: true, once: true }); });
-    }
-    vid.addEventListener("canplay", lancer, { once: true });
-    if ("IntersectionObserver" in window && !reduce) new IntersectionObserver(function (en) { if (en[0].isIntersecting) lancer(); else vid.pause(); }, { threshold: 0.2 }).observe(vid);
-  }
-
-  // ---- calcul des oublis ----
-  var simu = document.getElementById("simu-list");
-  if (simu) {
-    var eur = function (n) { return Math.round(n).toLocaleString(document.documentElement.lang || "fr") + " €"; };
-    var calc = function () {
-      var perdu = 0, garde = 0;
-      simu.querySelectorAll(".simu-row").forEach(function (row) {
-        var prix = Math.max(0, parseFloat(String(row.querySelector(".simu-prix").value).replace(",", ".")) || 0);
-        var v = (row.querySelector("[aria-pressed=true]") || {}).getAttribute ? row.querySelector("[aria-pressed=true]").getAttribute("data-v") : "non";
-        row.classList.toggle("perdu", v === "plus"); row.classList.toggle("garde", v === "oui");
-        if (v === "plus") perdu += prix * 12; if (v === "oui") garde += prix * 12;
-      });
-      document.getElementById("simu-an").textContent = eur(perdu);
-      document.getElementById("simu-mois").textContent = perdu ? lucienT("s8").replace("{x}", eur(perdu / 12)) : lucienT("s15");
-      document.getElementById("simu-garde").textContent = garde ? lucienT("s16").replace("{x}", eur(garde)) : "";
-    };
-    simu.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest(".simu-choix button"); if (!b) return;
-      b.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      calc();
-    });
-    simu.addEventListener("input", calc);
-    window.addEventListener("lucien:lang", calc);
-    calc();
-  }
-
-  // ---- tour: arrows scroll one card ----
-  var track = document.getElementById("tour");
-  function step(dir) { var c = track.querySelector(".tour-card"); track.scrollBy({ left: dir * (c ? c.getBoundingClientRect().width + 24 : 300), behavior: reduce ? "auto" : "smooth" }); }
-  document.getElementById("tour-prev").addEventListener("click", function () { step(document.documentElement.dir === "rtl" ? 1 : -1); });
-  document.getElementById("tour-next").addEventListener("click", function () { step(document.documentElement.dir === "rtl" ? -1 : 1); });
-
-  // ---- pricing: monthly / yearly ----
-  var cards = document.getElementById("cards");
-  function setPeriode(p) {
-    cards.setAttribute("data-periode", p);
-    document.querySelectorAll(".period button").forEach(function (b) { b.setAttribute("aria-checked", String(b.getAttribute("data-periode") === p)); });
-    cards.querySelectorAll(".card[data-m]").forEach(function (c) {
-      c.querySelector(".px").textContent = (p === "annuel" ? c.getAttribute("data-a") : c.getAttribute("data-m")) + " €";
-      c.querySelector(".per").textContent = lucienT(p === "annuel" ? "ta" : "tm");
-      c.querySelector(".eq").textContent = p === "annuel" ? lucienT("peq").replace("{x}", c.getAttribute("data-eq") + " €") : lucienT("peq2");
-    });
-  }
-  document.querySelectorAll(".period button").forEach(function (b) { b.addEventListener("click", function () { setPeriode(b.getAttribute("data-periode")); }); });
-  window.addEventListener("lucien:lang", function () { setPeriode(cards.getAttribute("data-periode")); });
-  setPeriode("annuel");
 })();
-</script>
-<script>
-(function(){var t=document.querySelectorAll('.ordi-onglets button'),i=document.getElementById('ordi-ecran');if(!i)return;
-t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});i.src=b.getAttribute('data-src');});});})();
 </script>
 </body>
 </html>
