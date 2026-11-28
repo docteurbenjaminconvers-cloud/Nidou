@@ -36,21 +36,52 @@
 <link rel="preload" href="../fonts/nunito-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monlucien.fr/#organisation", "name": "Lucien", "url": "https://monlucien.fr/", "logo": "https://monlucien.fr/apple-touch-icon.png", "email": "bonjour@monlucien.fr"}, {"@type": "WebSite", "@id": "https://monlucien.fr/#site", "name": "Lucien", "url": "https://monlucien.fr/", "inLanguage": ["fr", "en", "es", "it", "el", "ar"], "publisher": {"@id": "https://monlucien.fr/#organisation"}}, {"@type": "SoftwareApplication", "name": "Lucien", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, iOS, Android", "description": "Lucien files your family's paperwork, warns you before every deadline and finds the easy savings in your spending. With a connector for your AI assistant.", "url": "https://monlucien.fr/en/", "inLanguage": "en", "image": "https://monlucien.fr/img/partage.png", "publisher": {"@id": "https://monlucien.fr/#organisation"}, "offers": {"@type": "Offer", "price": "6.90", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Do I have to scan everything myself?", "acceptedAnswer": {"@type": "Answer", "text": "No. You add papers as they come: a photo when a letter arrives, a forwarded email for an invoice. Lucien also recognises your contracts from bank debits and offers to add the missing paper."}}, {"@type": "Question", "name": "I live alone: is Lucien for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nothing makes you add anyone: the Solo plan covers one person. Papers, deadlines, budget, the Sunday round-up and the steps to follow when things go wrong all work the same. If one day you handle a relative's papers, you add them in one tap."}}, {"@type": "Question", "name": "Can Lucien prepare my rental application?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For renting, family benefits, school, a loan, a passport or an insurance claim, Lucien gathers the papers asked for, flags those that are too old or missing, says where to get them, and prepares a single file with a cover sheet."}}, {"@type": "Question", "name": "Does Lucien help with a move or a new baby?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In “Life situations”, choose what is happening and when: moving house, a birth, marriage or civil partnership, a separation, the death of a relative, a new car, losing a job, buying a home, getting a mortgage, a child leaving to study, retirement. Each step lands in your calendar on the right date, linked to your contracts, with the letters ready: change of address, notice to the landlord."}}, {"@type": "Question", "name": "How long should I keep my papers?", "acceptedAnswer": {"@type": "Answer", "text": "Each paper says so, based on the periods published by the French administration: 5 years for an energy bill, 3 years for a tax notice, until retirement for payslips. Lucien tells you what can go, never a contract still running."}}, {"@type": "Question", "name": "Can I see my deadlines in my phone's calendar?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: subscribe once from the Agenda screen, in Google Calendar, Apple Calendar or Outlook. Deadlines and the children's activities appear on their own, with a reminder beforehand."}}, {"@type": "Question", "name": "What if the AI gets a date wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Every extracted field is shown with its confidence level. You correct it with one tap and the reminders recalculate. No deadline is created on a date you couldn't see."}}, {"@type": "Question", "name": "Does Lucien have access to my bank account?", "acceptedAnswer": {"@type": "Answer", "text": "You choose: import a statement (CSV or PDF) or connect your bank through a licensed aggregator (Enable Banking). In that case Lucien only receives the list of transactions, read-only. It can neither pay nor transfer, and never knows your credentials."}}, {"@type": "Question", "name": "How does Lucien count savings?", "acceptedAnswer": {"@type": "Answer", "text": "Each action (cancel, renegotiate, drop a duplicate) carries an estimated yearly gain based on your own direct debits. The counter only adds a saving once it is proven: when the direct debit has disappeared from your statements after you cancelled. It never inflates with assumptions."}}, {"@type": "Question", "name": "How is it different from a budgeting app?", "acceptedAnswer": {"@type": "Answer", "text": "A budgeting app tells you how much you spent. Lucien tells you what to cancel, before which date, how much you gain, and writes the letter. It links spending to contracts, which a budgeting app cannot do."}}, {"@type": "Question", "name": "How does the AI connector work?", "acceptedAnswer": {"@type": "Answer", "text": "You add Lucien as a connector in your assistant (Claude, ChatGPT, and any MCP-compatible tool). The assistant can then consult your papers and deadlines to answer you. By default it cannot change anything; if you allow it in Lucien, it can add a document, a deadline or an activity, without ever deleting or sending anything. It cannot reach the folders you excluded. Every access appears in your log."}}, {"@type": "Question", "name": "Can I manage my parents' paperwork?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a paid plan: a space per person you help, rights per folder, and reminders that reach the carer. Two conditions, because the law protects the people being helped: the person must give consent in Lucien (and can withdraw it at any time), and their bank can only be connected by themselves or their legal representative. If they are under guardianship, the guardian authorises access, within the limits of their mandate."}}, {"@type": "Question", "name": "Can I change my mind after paying?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For 14 days after a new subscription, “Withdraw” in Settings stops everything and refunds what you paid, minus the days used. After that, you cancel whenever you like: the subscription ends at the end of the paid period, at no cost."}}, {"@type": "Question", "name": "What if I stop?", "acceptedAnswer": {"@type": "Answer", "text": "You export everything in one file, then delete your account. It is erased at the end of the period already paid, or straight away if you ask. No questions asked."}}, {"@type": "Question", "name": "Is the app available in English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lucien is in French by default; you can switch it to English in Settings. Letters prepared for French organisations stay in French."}}]}]}</script>
 <script>document.documentElement.classList.add("js");</script>
 <script>/* where the forms are sent: monlucien.fr is a static site, so to the Lucien server (same host only on the app or a local server) */var LUCIEN_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /onrender\.com$|^app\./.test(location.hostname) ? "" : "https://nidou.onrender.com";</script>
-<link rel="stylesheet" href="../accueil.css">
 </head>
 <body>
-<header class="barre">
-  <div class="l">
-    <a class="marque" href="#top" aria-label="Lucien, home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="32" fill="#D95F45"/><path d="M12 21.5c0-2.6 2.7-4.3 5-3.2l11.5 6.2v15l-11.5 6.2c-2.3 1.1-5-.6-5-3.2z" fill="#FBF4F0"/><path d="M52 21.5c0-2.6-2.7-4.3-5-3.2l-11.5 6.2v15l11.5 6.2c2.3 1.1 5-.6 5-3.2z" fill="#FBF4F0"/><rect x="26.5" y="24.5" width="11" height="15" rx="4" fill="#E9B23A"/></svg>Lucien</a>
-    <nav aria-label="Sections">
-      <a href="#rubriques" data-i18n="z1">What it does</a>
-      <a href="#economies" data-i18n="t1">Savings</a>
+
+<!-- Ouverture : le nœud papillon de Lucien se déploie, puis le nom apparaît (une fois par visite, ignorée si mouvements réduits). -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <svg class="intro-noeud" viewBox="0 0 64 64">
+      <circle class="intro-rond" cx="32" cy="32" r="32" fill="#D95F45"/>
+      <path class="intro-aile g" d="M12 21.5c0-2.6 2.7-4.3 5-3.2l11.5 6.2v15l-11.5 6.2c-2.3 1.1-5-.6-5-3.2z" fill="#FBF4F0"/>
+      <path class="intro-aile d" d="M52 21.5c0-2.6-2.7-4.3-5-3.2l-11.5 6.2v15l11.5 6.2c2.3 1.1 5-.6 5-3.2z" fill="#FBF4F0"/>
+      <rect class="intro-centre" x="26.5" y="24.5" width="11" height="15" rx="4" fill="#E9B23A"/>
+    </svg>
+    <div class="intro-titre">Lucien</div>
+  </div>
+</div>
+<script>
+(function () {
+  var el = document.getElementById("intro"), vu = false;
+  try { vu = sessionStorage.getItem("lucien.intro") === "1"; sessionStorage.setItem("lucien.intro", "1"); } catch (e) {}
+  if (vu || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); return; }
+  document.documentElement.classList.add("intro-on");
+  var fin = function () { if (!el.isConnected) return; el.classList.add("intro-fin"); document.documentElement.classList.remove("intro-on"); setTimeout(function () { el.remove(); }, 450); };
+  setTimeout(fin, 2100);
+  el.addEventListener("click", fin);
+})();
+</script>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lucien, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="32" fill="#D95F45"/><path d="M12 21.5c0-2.6 2.7-4.3 5-3.2l11.5 6.2v15l-11.5 6.2c-2.3 1.1-5-.6-5-3.2z" fill="#FBF4F0"/><path d="M52 21.5c0-2.6-2.7-4.3-5-3.2l-11.5 6.2v15l11.5 6.2c2.3 1.1 5-.6 5-3.2z" fill="#FBF4F0"/><rect x="26.5" y="24.5" width="11" height="15" rx="4" fill="#E9B23A"/></svg>
+      Lucien
+    </a>
+    <nav>
+      <a class="nav-sec" href="#visite" data-i18n="n1">The tour</a>
+      <a class="nav-sec" href="#economies" data-i18n="t1">Savings</a>
+      <a href="#espaces" data-i18n="n2">Spaces</a>
+      <a href="#ia" data-i18n="t3">AI connector</a>
       <a href="#tarifs" data-i18n="t4">Pricing</a>
-      <a href="#questions" data-i18n="t5">Questions</a>
-      <a class="btn cta-principal" href="#inscription" data-i18n="t6s" data-ouvert="o2">Sign up</a>
+      <a href="#comptables" data-i18n="n3">Accountants</a>
+      <a href="#faq" data-i18n="t5">Questions</a>
+      <a class="btn cta-principal" href="#inscription" data-ouvert-court="o2" data-ouvert-long="o1"><span class="long" data-i18n="t6">Join the waitlist</span><span class="short" data-i18n="t6s">Sign up</span></a>
       <label class="lang" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><select id="lang"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="it">IT</option><option value="el">EL</option><option value="ar">AR</option></select></label>
     </nav>
   </div>
@@ -58,219 +89,494 @@
 
 <main id="top">
 
+<!-- ========== HERO ========== -->
 <section class="hero">
-  <div class="l">
-    <div>
-      <h1 data-i18n="z2">The app that files your paperwork and cuts your spending.</h1>
-      <p class="sous" data-i18n="z3">Take a photo of a letter, forward a bill: Lucien files it, remembers every date and warns you before it is too late. It reads your bank statements and tells you what to stop to pay less.</p>
-      <div class="actions">
-        <a class="btn cta-principal" href="#inscription" data-i18n="t9" data-ouvert="o1">Join the waitlist</a>
-        <a class="btn clair" href="../app/" data-i18n="d1">Try the demo</a>
+  <svg class="blob b1" viewBox="0 0 200 200" aria-hidden="true"><path d="M44.7,-58.6C57.1,-47.4,66.1,-33.2,70.4,-17.2C74.7,-1.2,74.2,16.6,66.5,30.4C58.8,44.2,43.9,54,27.8,61.4C11.7,68.8,-5.6,73.8,-22.6,70.5C-39.6,67.2,-56.3,55.6,-65.9,39.8C-75.5,24,-78,4,-73.2,-13.6C-68.4,-31.2,-56.3,-46.4,-41.6,-57.2C-26.9,-68,-13.4,-74.4,1.5,-76.2C16.5,-78,32.3,-69.8,44.7,-58.6Z" transform="translate(100 100)"/></svg>
+  <svg class="blob b2" viewBox="0 0 200 200" aria-hidden="true"><path d="M38.5,-47.2C50.7,-36.4,61.6,-24.4,65.3,-10.1C69,4.2,65.5,20.8,56.5,33.4C47.5,46,33,54.6,17.1,60.6C1.2,66.6,-16.1,70,-30.4,64.2C-44.7,58.4,-56,43.4,-62.5,27C-69,10.6,-70.7,-7.2,-64.6,-21.8C-58.5,-36.4,-44.6,-47.8,-30.3,-58C-16,-68.2,-1.3,-77.2,11.5,-74.6C24.3,-72,26.3,-58,38.5,-47.2Z" transform="translate(100 100)"/></svg>
+  <div class="wrap">
+    <div class="hero-text">
+      <h1 data-i18n="t7">Lucien, the butler who <b>thinks of everything</b> for you.</h1>
+      <p class="lead" data-i18n="t8"><strong>No more mental load for the household.</strong> Snap a letter, forward an invoice: Lucien files it, remembers every date and warns you in time. It reads your spending, finds ghost subscriptions and hidden price rises, and counts the euros you get back. And your AI assistant can finally answer “when does my car insurance expire?”.</p>
+      <div class="cta">
+        <a class="btn big cta-principal" href="#inscription" data-i18n="t9" data-ouvert="o1">Join the waitlist</a>
+        <a class="btn ghost big" href="../app/" data-i18n="d1">Try the demo</a>
       </div>
-      <ul class="garanties"><li data-i18n="h1">Hosted in Europe</li><li data-i18n="h2">No advertising</li><li data-i18n="h3">Read-only bank access</li></ul>
+      <ul class="pills-trust">
+        <li data-i18n="h1">Hosted in Europe</li>
+        <li data-i18n="h2">No advertising</li>
+        <li data-i18n="h3">Read-only bank access</li>
+      </ul>
     </div>
-    <div class="ecran" role="img" aria-label="Lucien's home screen: a question to ask, then the household's sections">
-      <div class="ecran-tete"><b data-i18n="z4">Hello Camille</b><span data-i18n="z5">The Martin family</span></div>
-      <div class="question"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span data-i18n="z6">Ask Lucien</span><small data-i18n="z7">“When does my car insurance expire?”</small></div>
-      <div class="tuiles">
-        <span class="tuile"><i class="a"><img src="../img/icones/papiers.svg" alt="" width="38" height="38"></i><span data-i18n="zn1">Paperwork</span></span>
-        <span class="tuile"><i class="b"><img src="../img/icones/agenda.svg" alt="" width="38" height="38"></i><span data-i18n="zn2">Calendar</span></span>
-        <span class="tuile"><i class="c"><img src="../img/icones/budget.svg" alt="" width="38" height="38"></i><span data-i18n="zn3">Budget</span></span>
-        <span class="tuile"><i class="d"><img src="../img/icones/famille.svg" alt="" width="38" height="38"></i><span data-i18n="zn4">Family</span></span>
-        <span class="tuile"><i class="a"><img src="../img/icones/courrier.svg" alt="" width="38" height="38"></i><span data-i18n="zn5">Letters</span></span>
-        <span class="tuile"><i class="c"><img src="../img/icones/poche.svg" alt="" width="38" height="38"></i><span data-i18n="zn7">Pocket money</span></span>
-        <span class="tuile"><i class="a"><img src="../img/icones/dossiers.svg" alt="" width="38" height="38"></i><span data-i18n="zn9">Ready files</span></span>
-        <span class="tuile"><i class="a"><img src="../img/icones/urgence.svg" alt="" width="38" height="38"></i><span data-i18n="zn10">Hard times</span></span>
-      </div>
-      <div class="bulle b2"><span class="pt"></span><span data-i18n="z8">Car insurance notice period: 12 days left</span></div>
-      <div class="bulle b1"><b data-i18n="z9">+€419</b><span data-i18n="z10">a year: a forgotten gym membership</span></div>
+
+    <div class="hero-art" aria-label="Preview of the Lucien app">
+      <figure class="device back"><img src="../img/app-reveal.webp" width="300" height="649" alt="Lucien screen: €1,949 of easy savings found per year" loading="eager"></figure>
+      <figure class="device front">
+        <video id="hero-video" src="../video/lucien-visite.mp4" poster="../video/lucien-visite.webp" width="300" height="649" autoplay muted loop playsinline preload="auto" aria-label="Tour of the Lucien app: home, savings found in a statement, the calendar, the paperwork"></video>
+        <button class="vid-toggle" id="vid-toggle" type="button" aria-label="Pause the video">❚❚</button>
+      </figure>
+      <div class="float f1"><span class="dot ember"></span><span data-i18n="b1">Notice period: 12 days left</span></div>
+      <div class="float f2"><span class="dot moss"></span><span data-i18n="b2">Invoice filed by itself</span></div>
+      <div class="float f3"><b>+419 €</b><span data-i18n="b3">a year, one forgotten subscription</span></div>
     </div>
   </div>
 </section>
 
-<section class="constat">
-  <div class="l">
-    <div>
-      <h2 data-i18n="t15">Paperwork is everywhere. Deadlines are nowhere.</h2>
-      <p class="sous" data-i18n="z11">Inbox, drawer, customer account, photo on the phone. Often one person in the household keeps everything in mind, and every slip costs money.</p>
+<!-- ========== PROBLEM ========== -->
+<section class="pain">
+  <svg class="wave top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,0 L0,0 Z"/></svg>
+  <div class="wrap">
+    <h2 class="rv" data-i18n="t15">Paperwork is everywhere. Deadlines are nowhere.</h2>
+    <p class="lead rv" data-i18n="t16">Inbox, drawer, customer portal, a photo on the phone. One person in the household keeping it all in their head. And every slip costing money.</p>
+    <div class="grid3">
+      <div class="item rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="15"/><path d="M24 18v9l6 4M17 7l-6 5M31 7l6 5"/></svg></span><b data-i18n="t17">Forgotten</b><p data-i18n="t18">The cancellation notice period went by: the insurance rolls over for another year, at the new price.</p></div>
+      <div class="item rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 24s7-12 18-12 18 12 18 12-7 12-18 12S6 24 6 24z"/><circle cx="24" cy="24" r="5"/><path d="M9 39 39 9"/></svg></span><b data-i18n="t19">Invisible</b><p data-i18n="t20">A free trial that became paid, two services for the same thing, bank fees every month.</p></div>
+      <div class="item rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="m30 30 11 11M17 17l8 8M25 17l-8 8"/></svg></span><b data-i18n="t21">Unfindable</b><p data-i18n="t22">The contract number, the invoice for the broken washing machine, the school insurance certificate when it's time to enrol.</p></div>
     </div>
-    <ul class="oublis">
-      <li><b data-i18n="z12">1 year</b><strong data-i18n="z13">The notice period has passed.</strong><span data-i18n="z14">The insurance renews for another year, at the new price.</span></li>
-      <li><b>12 ×</b><strong data-i18n="z15">The free trial has become paid.</strong><span data-i18n="z16">And it is charged every month, though nobody uses it.</span></li>
-      <li><b>?</b><strong data-i18n="z17">The washing machine receipt is nowhere to be found.</strong><span data-i18n="z18">On the day it breaks down, still under warranty.</span></li>
-    </ul>
+  </div>
+  <svg class="wave bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,0 480,80 720,50 C960,20 1200,70 1440,40 L1440,80 L0,80 Z"/></svg>
+</section>
+
+<!-- ========== POUR QUI ========== -->
+<section id="pour-qui" class="pourqui">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="q0">Who it's for</p>
+    <h2 class="rv" data-i18n="q1">Alone or a family of six, Lucien adapts.</h2>
+    <div class="pq-grille">
+      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/camille.svg" width="56" height="56" alt="" loading="lazy"></div><span class="tag" data-i18n="q2">Living alone</span><h3 data-i18n="q3">No one to remember the notice period? Lucien does.</h3><p data-i18n="q4">Your papers, your deadlines and your budget, shared with no one. And on the day everything goes wrong, the steps to follow are ready.</p></div>
+      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/moi.svg" width="56" height="56" alt="" loading="lazy"><img src="../img/portraits/camille.svg" width="56" height="56" alt="" loading="lazy"></div><span class="tag" data-i18n="q5">As a couple</span><h3 data-i18n="q6">Two of you, without it all resting on one.</h3><p data-i18n="q7">The same household on two phones: same papers, same reminders, same budget.</p></div>
+      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/moi.svg" width="56" height="56" alt="" loading="lazy"><img src="../img/portraits/jean.svg" width="56" height="56" alt="" loading="lazy"></div><span class="tag" data-i18n="q8">Single parent</span><h3 data-i18n="q9">An ally against the mental load you carry alone.</h3><p data-i18n="q10">School meals, activities, family benefits, ready-made folders: Lucien thinks about the dates while you think about the children.</p></div>
+      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/lea.svg" width="56" height="56" alt="" loading="lazy"><img src="../img/portraits/jean.svg" width="56" height="56" alt="" loading="lazy"><img src="../img/portraits/jeanne.svg" width="56" height="56" alt="" loading="lazy"></div><span class="tag" data-i18n="q11">Families and carers</span><h3 data-i18n="q12">The children, and sometimes the parents.</h3><p data-i18n="q13">Everyone's week in photos, an elderly parent's papers with their consent, the anti-scam watch.</p></div>
+      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/moi.svg" width="56" height="56" alt="" loading="lazy"><span class="pq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 8V5a1 1 0 011-1h6a1 1 0 011 1v3M3 13h18"/></svg></span></div><span class="tag" data-i18n="q14">Self-employed</span><h3 data-i18n="q15">Your business, without the paperwork.</h3><p data-i18n="q16">Micro-entrepreneur or liberal profession: turnover read from your business account, social contributions calculated, deadlines reminded, and read-only access for your accountant.</p></div>
+      <div class="pq rv"><div class="pq-tetes"><img src="../img/portraits/jeanne.svg" width="56" height="56" alt="" loading="lazy"><span class="pq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span></div><span class="tag" data-i18n="q17">Landlord</span><h3 data-i18n="q18">Your rents tracked like an agency would.</h3><p data-i18n="q19">Rents matched with the bank, receipts and reminders ready, rent reviews and energy-rating alerts, for unfurnished, furnished or company-held rentals.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="gestes">
-  <div class="l">
-    <h2 data-i18n="z19">Three steps, then Lucien takes care of the rest.</h2>
-    <ol>
-      <li><h3 data-i18n="t48">You drop it in</h3><p data-i18n="z20">A photo, a PDF, an email forwarded to your Lucien address. Contracts, bills, certificates, warranties.</p></li>
-      <li><h3 data-i18n="t50">Lucien reads and files</h3><p data-i18n="z21">It recognises the document, notes the organisation, the number, the amounts and the dates, and links it to the right person.</p></li>
-      <li><h3 data-i18n="z22">You are warned in time</h3><p data-i18n="z23">Last day to cancel, renewal, passport about to expire: the reminder comes before, not after.</p></li>
+<!-- ========== TOUR ========== -->
+<section id="visite" class="tour">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="v0">The tour</p>
+    <h2 class="rv" data-i18n="v00">The whole household fits in one app.</h2>
+    <p class="lead rv" data-i18n="v000">Twelve screens, and nothing slips through again. Scroll through.</p>
+  </div>
+  <div class="tour-track" id="tour" tabindex="0" aria-label="Screens of the Lucien app">
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-home.webp" width="260" height="562" alt="Lucien home screen" loading="lazy"></div><figcaption><b data-i18n="v1">Today</b><span data-i18n="v2">A question for Lucien, what needs doing, then your sections: everyone builds their own home screen.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-deadlines.webp" width="260" height="562" alt="Lucien calendar" loading="lazy"></div><figcaption><b data-i18n="v3">Agenda</b><span data-i18n="v4">Paperwork deadlines and the children's activities in one place, with the reminder before.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-docs.webp" width="260" height="562" alt="Paperwork filed in Lucien" loading="lazy"></div><figcaption><b data-i18n="v5">Papers</b><span data-i18n="v6">Every contract with its dates, notice period and amount. One search and it's there.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-reclamation.webp" width="260" height="562" alt="Complaint letter written by Lucien" loading="lazy"></div><figcaption><b data-i18n="v17">Complaints</b><span data-i18n="v18">You explain in two sentences: Lucien writes the letter, with the address and email read on the document.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-suivi.webp" width="260" height="562" alt="Following up a letter in Lucien" loading="lazy"></div><figcaption><b data-i18n="v19">Letter follow-up</b><span data-i18n="v20">No answer after 15 days? The reminder is already written. Then, the ombudsman.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-prix.webp" width="260" height="562" alt="Cheaper offers found by Lucien" loading="lazy"></div><figcaption><b data-i18n="v21">The right price</b><span data-i18n="v22">Lucien looks up today's offers for the same service, with the link for every price.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-famille.webp" width="260" height="562" alt="The family in Lucien" loading="lazy"></div><figcaption><b data-i18n="v7">Family</b><span data-i18n="v8">The whole family in photos: who does what today, the week, key dates and benefits.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-membre.webp" width="260" height="562" alt="Léa's page in Lucien" loading="lazy"></div><figcaption><b data-i18n="v15">Everyone's page</b><span data-i18n="v16">Tap a face: their week, their papers, what's coming, what they cost.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-poche.webp" width="260" height="562" alt="A teenager's pocket money in Lucien" loading="lazy"></div><figcaption><b data-i18n="v23">Pocket money</b><span data-i18n="v24">Each child's kitty: the allowance, the spending, the chores and a goal to reach.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-budget.webp" width="260" height="562" alt="Budget and savings in Lucien" loading="lazy"></div><figcaption><b data-i18n="v9">Budget</b><span data-i18n="v10">Your real spending, and the easy savings ranked by gain, with the button to act.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-semaine.webp" width="260" height="562" alt="The week with Lucien" loading="lazy"></div><figcaption><b data-i18n="v11">Your week</b><span data-i18n="v12">The Sunday evening round-up: deadlines, the children's schedule, the move that pays and one tip.</span></figcaption></figure>
+    <figure class="tour-card rv"><div class="device"><img src="../img/app-dossiers.webp" width="260" height="562" alt="Rental application prepared by Lucien" loading="lazy"></div><figcaption><b data-i18n="v13">Ready-made folders</b><span data-i18n="v14">Renting, family benefits, school, loans: the papers gathered, what's missing flagged, all in one file.</span></figcaption></figure>
+  </div>
+  <div class="wrap tour-nav">
+    <button class="round" id="tour-prev" type="button" aria-label="Previous screen">‹</button>
+    <button class="round" id="tour-next" type="button" aria-label="Next screen">›</button>
+  </div>
+</section>
+
+<!-- ========== SUR ORDINATEUR ========== -->
+<section id="ordinateur" class="ordi">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="dk0">On a computer too</p>
+    <h2 class="rv" data-i18n="dk1">The same Lucien, full size on your computer.</h2>
+    <p class="lead rv" data-i18n="dk2">Navigation on the left, your cards in two columns: the whole household at a glance. What you file on your phone is already there.</p>
+    <div class="ordi-onglets rv" role="tablist" aria-label="Computer screens">
+      <button type="button" role="tab" aria-selected="true" data-src="../img/desk-home.webp" data-i18n="dk3">Today</button>
+      <button type="button" role="tab" aria-selected="false" data-src="../img/desk-famille.webp" data-i18n="dk4">Family</button>
+      <button type="button" role="tab" aria-selected="false" data-src="../img/desk-expert.webp" data-i18n="dk5">Expert budget</button>
+    </div>
+    <figure class="navigateur rv">
+      <div class="navigateur-barre" aria-hidden="true"><i></i><i></i><i></i><span>monlucien.fr</span></div>
+      <img id="ordi-ecran" src="../img/desk-home.webp" width="1440" height="900" alt="Lucien on a computer" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ========== RÉSILIER POUR VOUS ========== -->
+<section id="resilier" class="resilier">
+  <div class="wrap">
+    <div class="grid2" style="margin-top:0;align-items:center">
+      <div>
+        <p class="eyebrow rv" data-i18n="rs0">Cancel without writing a line</p>
+        <h2 class="rv" data-i18n="rs1">Lucien writes the letter, finds the address and sends it.</h2>
+        <p class="lead rv" style="margin-top:14px" data-i18n="rs2">You tap “Cancel”. Lucien finds the customer service address and your contract number in your papers, lays out a real letter and sends it in your name. You are copied, and the reply comes straight to you.</p>
+        <ul class="howsave">
+          <li class="rv" data-i18n="rs3"><b>By email, in one click</b><span>the letter attached as a PDF, sent in your name, with you in copy</span></li>
+          <li class="rv"><b><span data-i18n="rs4">By registered mail with acknowledgement of receipt</span> <em class="bientot" data-i18n="rs7">soon</em></b><span data-i18n="rs5">Lucien prints it, posts it the same day and gives you the proof of posting and the acknowledgement of receipt</span></li>
+          <li class="rv" data-i18n="rs6"><b>Or as a PDF</b><span>to print, to upload to the customer area, to send yourself</span></li>
+          <li class="rv" data-i18n="rs8"><b>Then the proof on your statements</b><span>no more direct debit: the saving is proven. If it comes back, the refund request is ready</span></li>
+        </ul>
+      </div>
+      <div class="lettre-demo rv">
+        <div class="lettre-mail" aria-hidden="true">
+          <div><span data-i18n="rs9">To</span> resiliation@keepcool.fr</div>
+          <div><span data-i18n="rs10">Cc</span> claire@exemple.fr</div>
+          <div class="pj">Resiliation-Keepcool.pdf</div>
+        </div>
+        <img src="../img/lettre-resiliation.webp" width="910" height="797" alt="Cancellation letter prepared by Lucien" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LES ESPACES (modules) ========== -->
+<section id="espaces" class="espaces">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="e0">The spaces</p>
+    <h2 class="rv" data-i18n="e1">Three more trades, on the same data.</h2>
+    <p class="lead rv" data-i18n="e2">Add only what you need: each space fills itself from your papers and your bank, with no double entry.</p>
+    <div class="espaces-grille">
+      <figure class="tour-card rv"><div class="device"><img src="../img/app-espace-budget.webp" width="260" height="562" alt="Lucien's expert Budget space" loading="lazy"></div><figcaption><b data-i18n="e3">Expert budget</b><span data-i18n="e4">Household income statement, forecast, net worth and ratios, as an accountant would present them.</span></figcaption></figure>
+      <figure class="tour-card rv"><div class="device"><img src="../img/app-espace-pro.webp" width="260" height="562" alt="Lucien's Work space" loading="lazy"></div><figcaption><b data-i18n="e5">Work life</b><span data-i18n="e6">Payslips checked, social contributions for micro-entrepreneurs, tax-return figures for liberal professions.</span></figcaption></figure>
+      <figure class="tour-card rv"><div class="device"><img src="../img/app-espace-locatif.webp" width="260" height="562" alt="Lucien's Rental property space" loading="lazy"></div><figcaption><b data-i18n="e7">Rental property</b><span data-i18n="e8">Lease and inventory signed online, rents and arrears, receipts, rent reviews, tax for unfurnished, furnished, holiday or company-held lets.</span></figcaption></figure>
+    </div>
+    <p class="espaces-remplir rv" data-i18n="e10">Nothing to copy out: take a photo of a payslip or a lease, Lucien reads it and fills in the space for you.</p>
+    <p class="espaces-lien rv"><a class="btn ghost" href="#tarifs" data-i18n="e9">See the prices</a></p>
+  </div>
+</section>
+
+
+<!-- ========== SAVINGS ========== -->
+<section id="economies" class="savings">
+  <div class="wrap">
+    <div class="grid2" style="margin-top:0;align-items:center">
+      <div>
+        <p class="eyebrow rv" data-i18n="t23">Savings achieved</p>
+        <h2 class="rv" data-i18n="t24">Lucien is measured in euros recovered.</h2>
+        <p class="lead rv" style="margin-top:14px" data-i18n="t25">No pie charts, no “you spent 12% more on restaurants”. A list of actions ranked by gain and effort, a button to act, and a counter of what you really got back.</p>
+        <ul class="howsave">
+          <li class="rv" data-i18n="t26"><b>Ghost subscriptions</b><span>a trial that became paid, a forgotten service, charged every month</span></li>
+          <li class="rv" data-i18n="t27"><b>Silent price rises</b><span>same contract, amount creeping up: often a right to cancel for free</span></li>
+          <li class="rv" data-i18n="t28"><b>Duplicates</b><span>two gyms, four streaming platforms, two policies for the same risk</span></li>
+          <li class="rv" data-i18n="t29"><b>Avoidable fees</b><span>card fee, intervention charges, overdraft interest</span></li>
+          <li class="rv" data-i18n="t30"><b>Contracts never renegotiated</b><span>insurance, broadband, energy: competitors' entry prices are lower</span></li>
+        </ul>
+        <p class="boucle-titre rv" data-i18n="nb0">All the way to proof on your statements</p>
+        <ol class="boucle rv">
+          <li><b data-i18n="nb1">Spotted</b><span data-i18n="nb2">The direct debit is found on your statements, with its cost over a year.</span></li>
+          <li><b data-i18n="nb3">Cancelled</b><span data-i18n="nb4">Lucien sends the letter for you, by email, or soon by registered mail.</span></li>
+          <li><b data-i18n="nb5">Checked</b><span data-i18n="nb6">Lucien watches your next statements: the direct debit must disappear.</span></li>
+          <li><b data-i18n="nb7">Proven</b><span data-i18n="nb8">Only then does the saving go on the counter. If it comes back, the refund request is ready.</span></li>
+        </ol>
+      </div>
+      <div class="ledger rv" aria-label="Example of savings spotted for a family">
+        <div class="ledger-head"><span data-i18n="t32">Martin family · 4 months of statements</span><b data-i18n="t33">€1,949 / year found</b></div>
+        <div class="ledger-row"><div><b>Keepcool</b><span data-i18n="t35">ghost subscription, €34.90 a month</span></div><em>419 €</em></div>
+        <div class="ledger-row"><div><b data-i18n="t36">Two gyms</b><span data-i18n="t37">Keepcool and Basic-Fit at the same time</span></div><em>360 €</em></div>
+        <div class="ledger-row"><div><b data-i18n="t38">Electricity +22%</b><span data-i18n="t39">new payment schedule, right to cancel</span></div><em>252 €</em></div>
+        <div class="ledger-row"><div><b data-i18n="t40">Bank fees</b><span data-i18n="t41">card fee and charges</span></div><em>208 €</em></div>
+        <div class="ledger-row"><div><b data-i18n="t42">Four streaming services</b><span>Netflix, Disney+, Canal+, Prime</span></div><em>84 €</em></div>
+        <div class="ledger-row"><div><b data-i18n="t44">Home insurance</b><span data-i18n="t45">3 years without renegotiation</span></div><em>46 €</em></div>
+        <div class="ledger-foot" data-i18n="t34">Example built from a fictional family. Your figures depend on your contracts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SIMULATEUR ========== -->
+<section id="simulateur" class="simu">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="s0">The forgotten-payments sum</p>
+    <h2 class="rv" data-i18n="s1">How much are you paying for nothing?</h2>
+    <p class="lead rv" data-i18n="s2">For each subscription, say whether you have it and whether you still use it. What no longer serves you is what Lucien would help you stop.</p>
+    <div class="simu-grid rv">
+      <div class="simu-list" id="simu-list">
+        <div class="simu-row" data-prix="13.49"><b>Netflix</b><input class="simu-prix" type="number" min="0" step="0.01" value="13.49" aria-label="Monthly price"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">Not mine</button><button type="button" data-v="oui" data-i18n="s4">I use it</button><button type="button" data-v="plus" data-i18n="s5">I don't use it any more</button></div></div>
+        <div class="simu-row"><b>Disney+</b><input class="simu-prix" type="number" min="0" step="0.01" value="8.99" aria-label="Monthly price"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">Not mine</button><button type="button" data-v="oui" data-i18n="s4">I use it</button><button type="button" data-v="plus" data-i18n="s5">I don't use it any more</button></div></div>
+        <div class="simu-row"><b>Canal+</b><input class="simu-prix" type="number" min="0" step="0.01" value="24.99" aria-label="Monthly price"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">Not mine</button><button type="button" data-v="oui" data-i18n="s4">I use it</button><button type="button" data-v="plus" data-i18n="s5">I don't use it any more</button></div></div>
+        <div class="simu-row"><b>Amazon Prime</b><input class="simu-prix" type="number" min="0" step="0.01" value="6.99" aria-label="Monthly price"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">Not mine</button><button type="button" data-v="oui" data-i18n="s4">I use it</button><button type="button" data-v="plus" data-i18n="s5">I don't use it any more</button></div></div>
+        <div class="simu-row"><b>Spotify, Deezer</b><input class="simu-prix" type="number" min="0" step="0.01" value="11.99" aria-label="Monthly price"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">Not mine</button><button type="button" data-v="oui" data-i18n="s4">I use it</button><button type="button" data-v="plus" data-i18n="s5">I don't use it any more</button></div></div>
+        <div class="simu-row"><b data-i18n="s11">Gym</b><input class="simu-prix" type="number" min="0" step="0.01" value="29.99" aria-label="Monthly price"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">Not mine</button><button type="button" data-v="oui" data-i18n="s4">I use it</button><button type="button" data-v="plus" data-i18n="s5">I don't use it any more</button></div></div>
+        <div class="simu-row"><b data-i18n="s12">Phone insurance</b><input class="simu-prix" type="number" min="0" step="0.01" value="9.99" aria-label="Monthly price"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">Not mine</button><button type="button" data-v="oui" data-i18n="s4">I use it</button><button type="button" data-v="plus" data-i18n="s5">I don't use it any more</button></div></div>
+        <div class="simu-row"><b data-i18n="s13">Internet box options (TV, security)</b><input class="simu-prix" type="number" min="0" step="0.01" value="5" aria-label="Monthly price"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">Not mine</button><button type="button" data-v="oui" data-i18n="s4">I use it</button><button type="button" data-v="plus" data-i18n="s5">I don't use it any more</button></div></div>
+        <div class="simu-row"><b data-i18n="s14">Online press and magazines</b><input class="simu-prix" type="number" min="0" step="0.01" value="9.99" aria-label="Monthly price"><div class="simu-choix" role="radiogroup"><button type="button" data-v="non" aria-pressed="true" data-i18n="s3">Not mine</button><button type="button" data-v="oui" data-i18n="s4">I use it</button><button type="button" data-v="plus" data-i18n="s5">I don't use it any more</button></div></div>
+      </div>
+      <aside class="simu-total" aria-live="polite">
+        <span data-i18n="s6">What you pay for nothing</span>
+        <b id="simu-an">0 €</b>
+        <small data-i18n="s7">a year</small>
+        <p id="simu-mois"></p>
+        <p id="simu-garde" class="simu-garde"></p>
+        <a class="btn" href="#inscription" data-i18n="s10">I want Lucien to look for me</a>
+        <p class="small" data-i18n="s9">Indicative prices, editable. With your bank statements, Lucien does this sum on his own and adds silent price rises, duplicates and bank fees.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW ========== -->
+<section id="fonctionnement">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="t46">How it works</p>
+    <h2 class="rv" data-i18n="t47">Three gestures, then Lucien works for you.</h2>
+    <ol class="steps">
+      <li class="rv"><span class="bubble peach" aria-hidden="true"><img src="../img/icones/papiers.svg" width="52" height="52" alt=""></span><h3 data-i18n="t48">You drop it in</h3><p data-i18n="t49">A photo, a PDF, a forwarded email. Contracts, invoices, certificates, ID documents, warranties.</p></li>
+      <li class="rv"><span class="bubble lilac" aria-hidden="true"><img src="../img/icones/connecteur.svg" width="52" height="52" alt=""></span><h3 data-i18n="t50">Lucien reads and files</h3><p data-i18n="t51">The AI recognises the document, extracts the organisation, number, amounts and dates. You confirm with one tap.</p></li>
+      <li class="rv"><span class="bubble moss" aria-hidden="true"><img src="../img/icones/agenda.svg" width="52" height="52" alt=""></span><h3 data-i18n="t52">You get warned</h3><p data-i18n="t53">Last day to cancel, renewal, passport expiry, end of warranty: the notification arrives before, not after.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="rubriques" id="rubriques">
-  <div class="l">
-    <h2 data-i18n="z24">Every household builds its own Lucien.</h2>
-    <p class="sous" data-i18n="z25">Keep the sections you use on your home screen, add the others the day you need them. Tap one to see it.</p>
-    <div class="explo">
-      <div class="choix" role="tablist" aria-label="Lucien's sections" id="choix">
-        <button type="button" role="tab" data-img="app-docs" id="r-papiers"><i class="a"><img src="../img/icones/papiers.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn1">Paperwork</span><span class="desc" hidden data-i18n="zd1">Each contract with its dates, notice period and amount. Search by organisation, number or any word in the document, and there it is.</span></button>
-        <button type="button" role="tab" data-img="app-deadlines" id="r-agenda"><i class="b"><img src="../img/icones/agenda.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn2">Calendar</span><span class="desc" hidden data-i18n="zd2">Paperwork deadlines and everyone's activities in one place, with the reminder before. Also visible in your phone's calendar.</span></button>
-        <button type="button" role="tab" data-img="app-budget" id="r-budget"><i class="c"><img src="../img/icones/budget.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn3">Budget</span><span class="desc" hidden data-i18n="zd3">Your real spending, and easy savings ranked by gain, with the button to act. The end-of-month balance announced before you go overdrawn.</span></button>
-        <button type="button" role="tab" data-img="app-famille" id="r-famille"><i class="d"><img src="../img/icones/famille.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn4">Family</span><span class="desc" hidden data-i18n="zd4">The whole family in photos: who does what today, everyone's week, key dates and benefits.</span></button>
-        <button type="button" role="tab" data-img="app-reclamation" id="r-courrier"><i class="a"><img src="../img/icones/courrier.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn5">Letters</span><span class="desc" hidden data-i18n="zd5">Cancellation, complaint, refund request: the letter is written with the references read on the document, then followed up until the answer.</span></button>
-        <button type="button" role="tab" data-img="app-prix" id="r-prix"><i class="c"><img src="../img/icones/prix.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn6">The right price</span><span class="desc" hidden data-i18n="zd6">Lucien looks up today's offers for the same service, with the link to the page where each price was read. No partners.</span></button>
-        <button type="button" role="tab" data-img="app-poche" id="r-poche"><i class="c"><img src="../img/icones/poche.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn7">Pocket money</span><span class="desc" hidden data-i18n="zd7">Each child's kitty: the weekly allowance, the spending, chores and a goal to reach.</span></button>
-        <button type="button" role="tab" data-img="app-semaine" id="r-semaine"><i class="b"><img src="../img/icones/semaine.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn8">My week</span><span class="desc" hidden data-i18n="zd8">The Sunday evening round-up: deadlines, the children's schedule, the move that pays and a tip.</span></button>
-        <button type="button" role="tab" data-img="app-dossiers" id="r-dossiers"><i class="a"><img src="../img/icones/dossiers.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn9">Ready files</span><span class="desc" hidden data-i18n="zd9">Renting, family benefits, school, loan, passport: the documents gathered, the missing ones flagged, all in one file.</span></button>
-        <button type="button" role="tab" data-img="app-membre" id="r-urgence"><i class="a"><img src="../img/icones/urgence.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn10">Hard times</span><span class="desc" hidden data-i18n="zd10">Lost wallet, water damage, accident, hospital: what to do, in order, with your contract numbers.</span></button>
-        <button type="button" role="tab" data-img="app-espace-budget" id="r-expert"><i class="c"><img src="../img/icones/budget_expert.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn11">Expert budget</span><span class="desc" hidden data-i18n="zd11">The household accounts kept as an accountant would: income statement, forecast, net worth.</span></button>
-        <button type="button" role="tab" data-img="app-espace-pro" id="r-pro"><i class="b"><img src="../img/icones/pro.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn12">Work</span><span class="desc" hidden data-i18n="zd12">Payslips checked, contributions for the self-employed, figures for the professional tax return.</span></button>
-        <button type="button" role="tab" data-img="app-espace-locatif" id="r-locatif"><i class="d"><img src="../img/icones/locatif.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn13">Rentals</span><span class="desc" hidden data-i18n="zd13">Lease signed online, rent and arrears, receipts, rent reviews and the tax on your properties.</span></button>
-        <button type="button" role="tab" data-img="app-docs" id="r-ia"><i class="b"><img src="../img/icones/connecteur.svg" alt="" width="42" height="42"></i><span class="nom" data-i18n="zn14">My AI</span><span class="desc" hidden data-i18n="zd14">Claude or ChatGPT look at your paperwork to answer you, with your consent and a log of every access.</span></button>
+<!-- ========== FEATURES ========== -->
+<section id="fonctions" style="padding-top:0">
+  <div class="wrap">
+    <div class="features">
+      <div class="feature peach rv"><img class="f-ico" src="../img/icones/papiers.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="t54">Paperwork and deadlines</span><h3 data-i18n="t55">One place for all the household's papers</h3><p data-i18n="t56">Search by organisation, number or any word in the document. Every contract carries its dates and notice period. Cancellation and complaint letters are written, ready to send.</p></div>
+      <div class="feature yolk rv"><img class="f-ico" src="../img/icones/budget.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="t57">Easy savings</span><h3 data-i18n="t58">Euros, not pie charts</h3><p data-i18n="t59">Connect your bank or import a statement: Lucien spots ghost subscriptions, silent price rises, duplicates and avoidable fees. Each alert shows the yearly gain and the button to act.</p></div>
+      <div class="feature moss rv"><img class="f-ico" src="../img/icones/famille.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="t60">Family</span><h3 data-i18n="t61">Shared with the people who matter</h3><p data-i18n="t62">Your partner, your grown-up children, an ageing parent whose paperwork you handle. Everyone sees what they should, and the load no longer rests on one person.</p></div>
+      <div class="feature lilac rv"><img class="f-ico" src="../img/icones/connecteur.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="t63">AI connector</span><h3 data-i18n="t64">Your assistant finally knows your paperwork</h3><p data-i18n="t65">Claude, ChatGPT or any compatible assistant can query your vault with your consent, and a log keeps every access. If you allow it, it can also file a document or note a reminder.</p></div>
+      <div class="feature yolk rv"><img class="f-ico" src="../img/icones/budget_expert.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="nf1">End of the month</span><h3 data-i18n="nf2">Your expected balance, before the overdraft</h3><p data-i18n="nf3">Expected income, upcoming direct debits and everyday spending, day by day: Lucien tells you your end-of-month balance and warns you before an overdraft, with its date.</p></div>
+      <div class="feature moss rv"><img class="f-ico" src="../img/icones/partages.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="nf4">Together</span><h3 data-i18n="nf5">Who paid for what, without a spreadsheet</h3><p data-i18n="nf6">Couple, flatmates, grown-up children: note the shared expenses, Lucien works out who owes how much and the fewest repayments to settle up.</p></div>
+      <div class="feature peach rv"><img class="f-ico" src="../img/icones/courrier.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="nv1">Complaints</span><h3 data-i18n="nv2">A wrong bill? Lucien writes the dispute</h3><p data-i18n="nv3">Tell it what is wrong in two sentences. Lucien writes the letter with the references, the address and the email read on the document, and sends it in your name. The same goes for a refund request.</p></div>
+      <div class="feature lilac rv"><img class="f-ico" src="../img/icones/agenda.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="nv4">Letter follow-up</span><h3 data-i18n="nv5">No answer? Lucien chases</h3><p data-i18n="nv6">Every letter sent is followed up. With no answer after 15 days, the reminder is ready to go. Still nothing: Lucien tells you which ombudsman to turn to, free of charge, and from what date.</p></div>
+      <div class="feature yolk rv"><img class="f-ico" src="../img/icones/prix.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="nv7">The right price</span><h3 data-i18n="nv8">Paying too much? Lucien looks</h3><p data-i18n="nv9">Energy, broadband, mobile, insurance, subscriptions: Lucien looks up today's offers for the same service. Every price comes with the link to the page it was read on. No commission, no partner.</p></div>
+      <div class="feature moss rv"><img class="f-ico" src="../img/icones/dossiers.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="nv10">By email</span><h3 data-i18n="nv11">Forward it, it's filed</h3><p data-i18n="nv12">Every household has its own Lucien address. Forward an invoice or send photos of a letter: the document is read, filed, its reminders created, and Lucien replies when it is done.</p></div>
+      <div class="feature peach rv"><img class="f-ico" src="../img/icones/papiers.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="nv13">Full reading</span><h3 data-i18n="nv14">Everything written on the page</h3><p data-i18n="nv15">The department's contact details, references, IBAN, dates and amounts: Lucien picks it all up as soon as you add the document. Several documents at once, front and back as a single file, and each one attached to the right person in the household.</p></div>
+      <div class="feature lilac rv"><img class="f-ico" src="../img/icones/semaine.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="nv16">Calendar</span><h3 data-i18n="nv17">The day, the week, the month</h3><p data-i18n="nv18">A weekly planner for the whole family, one day hour by hour, the month at a glance. Paperwork deadlines and everyone's activities in the same place.</p></div>
+      <div class="feature yolk rv"><img class="f-ico" src="../img/icones/poche.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="nv19">Pocket money</span><h3 data-i18n="nv20">The teenagers' kitty, kept by itself</h3><p data-i18n="nv21">An amount every week or every month, spending noted, chores that earn a little more, and a goal to learn how to save. You keep the money, Lucien keeps the count.</p></div>
+      <div class="feature lilac rv"><img class="f-ico" src="../img/icones/connecteur.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="w1">Home</span><h3 data-i18n="w2">Your home screen, your way</h3><p data-i18n="w3">A question for Lucien, what needs doing today, then your sections. Keep the ones you use, remove the rest, add one the day you need it. “Ask Lucien” is always within reach.</p></div>
+      <div class="feature peach rv"><img class="f-ico" src="../img/icones/urgence.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="w4">Hard times</span><h3 data-i18n="w5">The day everything goes wrong, the steps to take</h3><p data-i18n="w6">Lost wallet, water damage, accident, hospital stay: what to do, in order, with your contract numbers, the deadlines to meet and the right people to call.</p></div>
+      <div class="feature moss rv"><img class="f-ico" src="../img/icones/situations.svg" width="56" height="56" alt="" loading="lazy"><span class="tag" data-i18n="w7">Big moments</span><h3 data-i18n="w8">Moving house, a birth, a wedding</h3><p data-i18n="w9">Choose what is happening and when: each step lands in your calendar at the right time, linked to your contracts, with the letters ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MAJORDOME ========== -->
+<section id="majordome" class="butler">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="m0">A real butler</p>
+    <h2 class="rv" data-i18n="m1">Always one step ahead, even on Sunday evening.</h2>
+    <p class="lead rv" data-i18n="m2">Lucien doesn't just file. He prepares, warns and gathers: like a butler, he is always one step ahead.</p>
+    <div class="grid2 butler-grid">
+      <div class="rv">
+        <div class="mock-lettre" aria-hidden="true">
+          <div class="mock-tete"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#D95F45"/><path d="M12 21.5c0-2.6 2.7-4.3 5-3.2l11.5 6.2v15l-11.5 6.2c-2.3 1.1-5-.6-5-3.2z" fill="#FBF4F0"/><path d="M52 21.5c0-2.6-2.7-4.3-5-3.2l-11.5 6.2v15l11.5 6.2c2.3 1.1 5-.6 5-3.2z" fill="#FBF4F0"/><rect x="26.5" y="24.5" width="11" height="15" rx="4" fill="#E9B23A"/></svg><span data-i18n="m23">Sunday, 6 pm</span></div>
+          <h3 data-i18n="m7">The Martin family's week</h3>
+          <p data-i18n="m8">Good evening Camille, here is what lies ahead: 2 deadlines, 5 activities and one move worth €419 a year.</p>
+          <ul>
+            <li><i class="d">15</i><span data-i18n="m9">Property tax: last day to pay</span></li>
+            <li><i class="d lil">mer</i><span data-i18n="m10">Jean's judo at 2 pm</span></li>
+            <li><i class="d vert">€</i><span data-i18n="m11">This week's move: cancel Keepcool</span><em>419 €</em></li>
+          </ul>
+          <p class="mock-sign" data-i18n="m12">Lucien, your butler</p>
+        </div>
+        <h3 class="butler-h" data-i18n="m3">Lucien's week</h3>
+        <p data-i18n="m4">Every Sunday evening, a short letter: the deadlines not to miss, the children's schedule day by day, the move that pays most and one tip. You start the week with peace of mind.</p>
       </div>
-      <div class="panneau" id="panneau" role="tabpanel">
-        <div class="tel"><img id="p-img" src="../img/app-docs.webp" alt="Lucien screen" width="600" height="1298" loading="lazy"></div>
-        <div aria-live="polite"><h3 id="p-titre" data-i18n="zn1">Paperwork</h3><p id="p-texte" data-i18n="zd1">Each contract with its dates, notice period and amount. Search by organisation, number or any word in the document, and there it is.</p><a href="../app/" data-i18n="z26">See it in the demo</a></div>
+      <div class="rv">
+        <div class="mock-dossier" aria-hidden="true">
+          <div class="mock-dossier-tete"><span class="mock-jauge">4/5</span><div><h3 data-i18n="m13">Renting a home</h3><span data-i18n="m14">4 papers out of 5 ready</span></div></div>
+          <ul>
+            <li class="ok"><span data-i18n="m15">Identity document</span><b data-i18n="m21">Ready</b></li>
+            <li class="ok"><span data-i18n="m16">Last 3 payslips</span><b data-i18n="m21">Ready</b></li>
+            <li class="ok"><span data-i18n="m17">Latest tax notice</span><b data-i18n="m21">Ready</b></li>
+            <li class="ok"><span data-i18n="m24">Employment contract</span><b data-i18n="m21">Ready</b></li>
+            <li class="warn"><span data-i18n="m18">Proof of address under 3 months old</span><b data-i18n="m22">To renew</b><small data-i18n="m19">Too old: add your latest electricity bill.</small></li>
+          </ul>
+          <span class="mock-btn" data-i18n="m20">Download the folder (.zip)</span>
+        </div>
+        <h3 class="butler-h" data-i18n="m5">Folders ready to send</h3>
+        <p data-i18n="m6">Renting, family benefits, school enrolment, mortgage, passport, insurance claim: Lucien gathers the papers asked for, flags those that are too old or missing, says where to get them, and everything goes out in one file.</p>
+      </div>
+    </div>
+    <div class="aussi">
+      <div class="aussi-item rv"><span class="aussi-ico moss" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM9 7h6M9 11h6M11 18h2"/></svg></span><b data-i18n="m25">In your phone's calendar</b><span data-i18n="m26">Deadlines and the children's activities in Google, Apple or Outlook, updated on their own.</span></div>
+      <div class="aussi-item rv"><span class="aussi-ico peach" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></span><b data-i18n="m27">When things go wrong</b><span data-i18n="m28">Lost wallet, water leak, accident, hospital: what to do, in order, with your contract numbers.</span></div>
+      <div class="aussi-item rv"><span class="aussi-ico lilac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><b data-i18n="m29">The big clear-out</b><span data-i18n="m30">Every paper says how long to keep it. Lucien tells you what can finally go.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== AI ========== -->
+<section id="ia" class="ai">
+  <div class="wrap">
+    <div class="grid2" style="margin-top:0;align-items:center">
+      <div>
+        <p class="eyebrow rv" data-i18n="t66">AI connector</p>
+        <h2 class="rv" data-i18n="t67">Ask your assistant. Lucien has the answer.</h2>
+        <p class="lead rv" style="margin-top:14px" data-i18n="t68">Assistants can write a cancellation letter. They don't know the contract number, the renewal date or the insurer's address. Lucien gives them that information, and nothing else.</p>
+        <ul class="checks">
+          <li class="rv" data-i18n="t69">Read-only by default. With your permission, the assistant can add a document, a deadline or an activity; never delete, change or send.</li>
+          <li class="rv" data-i18n="t70">Controlled scope: your bank transactions are never shared.</li>
+          <li class="rv" data-i18n="t71">Visible log of every consultation by an AI.</li>
+          <li class="rv" data-i18n="t72">Open standard (MCP): works with today's and tomorrow's assistants.</li>
+        </ul>
+      </div>
+      <div class="chat" id="chat" aria-label="Example conversation with an assistant connected to Lucien">
+        <div class="msg u" data-i18n="ch1">When does my car insurance expire, and how much does it cost?</div>
+        <div class="msg a" data-i18n="ch2">Your MAIF policy (Peugeot 3008) renews on 27 November at €612 a year. The notice period is 60 days, so it has already passed for this year.<span class="src">Source: Lucien · Car insurance</span></div>
+        <div class="msg u" data-i18n="ch3">Write the cancellation for next year.</div>
+        <div class="msg a" data-i18n="ch4">Here is the letter, with contract number AUT-4471-8820 and effect on 27 November 2027. Lucien will remind you 14 days before the sending deadline.<span class="src">Letter saved in Lucien</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="eco" id="economies">
-  <div class="l">
-    <div>
-      <h2 data-i18n="t24">Lucien is measured in euros recovered.</h2>
-      <p class="sous" data-i18n="z27">No pie charts, no “you spent 12% more on restaurants”. A list of moves ranked by gain, a button to act, and a counter that only counts what is proven.</p>
-      <ul class="preuve">
-        <li><b data-i18n="z28">Spotted</b><span data-i18n="z29">The direct debit is found in your statements, with its cost over a year.</span></li>
-        <li><b data-i18n="z30">Cancelled</b><span data-i18n="z31">Lucien sends the letter in your name.</span></li>
-        <li><b data-i18n="z32">Checked</b><span data-i18n="z33">It watches the next statements: the direct debit must disappear.</span></li>
-        <li><b data-i18n="z34">Proven</b><span data-i18n="z35">Only then does the saving go into the counter. If it comes back, the refund request is ready.</span></li>
-      </ul>
+<!-- ========== PRICING ========== -->
+<section id="tarifs" class="pricing">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="t75">Pricing</p>
+    <h2 class="rv" data-i18n="t76">15 days to try everything. Paid when it saves you money.</h2>
+    <p class="lead rv" style="margin-top:14px" data-i18n="t86">The price depends on how many people sign in. Children and elderly parents without a login are always included. A single cancelled subscription pays for the year.</p>
+
+    <div class="period rv" role="radiogroup" aria-label="Billing period">
+      <button type="button" role="radio" aria-checked="false" data-periode="mensuel" data-i18n="pm">Monthly</button>
+      <button type="button" role="radio" aria-checked="true" data-periode="annuel"><span data-i18n="pa">Yearly</span> <em data-i18n="pa2">2 months free</em></button>
     </div>
-    <div class="releve" role="img" aria-label="Example of savings spotted for a family">
-      <header><span data-i18n="z36">The Martin family, 4 months of statements</span><b data-i18n="z37">€1,949 / year</b></header>
+
+    <div class="cards" id="cards" data-periode="annuel">
+      <article class="card rv">
+        <h3 data-i18n="t77">Trial</h3>
+        <p class="who" data-i18n="pF">15 days, all included</p>
+        <div class="amount"><b>0 €</b></div>
+        <p class="eq">&nbsp;</p>
+        <p class="for" data-i18n="t78">All of Lucien for 15 days, modules included, up to 6 people, no card needed.</p>
+        <ul>
+          <li data-i18n="t79">Unlimited papers, read by AI</li>
+          <li data-i18n="t80">Expert budget, Work and Rental property open</li>
+          <li data-i18n="t81">Reminders by notification and email</li>
+          <li data-i18n="t83">Afterwards, your papers stay readable and exportable</li>
+        </ul>
+        <a class="btn ghost" href="#inscription" data-i18n="t84">Start the trial</a>
+      </article>
+      <article class="card rv" data-m="6,90" data-a="69" data-eq="5,75">
+        <h3>Solo</h3>
+        <p class="who" data-i18n="pS">Just for you</p>
+        <div class="amount"><b class="px">69 €</b><small class="per" data-i18n-per></small></div>
+        <p class="eq"></p>
+        <p class="people"><span class="ppl" aria-hidden="true">●</span> <span data-i18n="tS">1 person</span></p>
+        <ul><li data-i18n="pr1">All of Lucien, AI reading included</li><li data-i18n="pr2">Bank connection and savings</li><li data-i18n="pr3">Reminders by notification and email</li></ul>
+        <a class="btn ghost" href="#inscription" data-i18n="t122">Sign me up</a>
+      </article>
+      <article class="card star rv" data-m="9,90" data-a="99" data-eq="8,25">
+        <span class="ribbon" data-i18n="pD">Ideal for couples</span>
+        <h3>Duo</h3>
+        <p class="who" data-i18n="pD2">You and your partner</p>
+        <div class="amount"><b class="px">99 €</b><small class="per"></small></div>
+        <p class="eq"></p>
+        <p class="people"><span class="ppl" aria-hidden="true">●●</span> <span data-i18n="tD">2 people</span></p>
+        <ul><li data-i18n="pr4">All of Lucien, for both of you</li><li data-i18n="pr5">Each with their own login, the same papers</li><li data-i18n="pr6">Reminders reach you both</li></ul>
+        <a class="btn" href="#inscription" data-i18n="t122">Sign me up</a>
+      </article>
+      <article class="card rv" data-m="13,90" data-a="139" data-eq="11,58">
+        <h3>Tribu</h3>
+        <p class="who" data-i18n="pT">The whole family, grown-up children included</p>
+        <div class="amount"><b class="px">139 €</b><small class="per"></small></div>
+        <p class="eq"></p>
+        <p class="people"><span class="ppl" aria-hidden="true">●●●●●●</span> <span data-i18n="tT">up to 6 people</span></p>
+        <ul><li data-i18n="pr7">All of Lucien, up to 6 logins</li><li data-i18n="pr8">Grown-up children and grandparents connected</li><li data-i18n="pr9">Everyone sees what they should</li></ul>
+        <a class="btn ghost" href="#inscription" data-i18n="t122">Sign me up</a>
+      </article>
+    </div>
+
+    <div class="included rv">
+      <h3 data-i18n="pinc">Included in Solo, Duo and Tribu</h3>
       <ul>
-        <li><div>Keepcool<span data-i18n="z38">forgotten subscription, €34.90 a month</span></div><em>419 €</em></li>
-        <li><div data-i18n="z39">Two gyms<span>Keepcool and Basic-Fit at the same time</span></div><em>360 €</em></li>
-        <li><div data-i18n="z40">Electricity +22%<span>new payment plan: right to cancel</span></div><em>252 €</em></li>
-        <li><div data-i18n="z41">Bank fees<span>card fee and charges</span></div><em>208 €</em></li>
-        <li><div data-i18n="z42">Four streaming services<span>Netflix, Disney+, Canal+, Prime</span></div><em>84 €</em></li>
-        <li><div data-i18n="z43">Home insurance<span>three years without renegotiation</span></div><em>46 €</em></li>
-      </ul>
-      <small data-i18n="z44">Example based on a fictional family. Your figures depend on your contracts.</small>
-    </div>
-  </div>
-</section>
-
-<section class="courrier">
-  <div class="l">
-    <div class="lettre" role="img" aria-label="Cancellation letter prepared by Lucien">
-      <p class="exp">Claire Martin, 12 rue des Lilas, 34000 Montpellier<br><span data-i18n="z45">Contract no. KC-558213</span></p>
-      <p class="obj" data-i18n="z46">Subject: cancellation of my subscription</p>
-      <p data-i18n="z47">Dear Sir or Madam,<br>I hereby give notice that I am cancelling my subscription, in accordance with article 8 of your terms and conditions. Please stop all direct debits from the effective date and send me written confirmation.</p>
-      <div class="env"><img src="../img/icones/courrier.svg" width="26" height="26" alt=""><span data-i18n="z48">Sent to resiliation@keepcool.fr, you in copy</span></div>
-    </div>
-    <div>
-      <h2 data-i18n="z49">Cancel, complain, chase: Lucien writes.</h2>
-      <p class="sous" data-i18n="z50">It finds the customer service address and your contract number in your paperwork, lays out a proper letter and sends it in your name.</p>
-      <ul class="etapes">
-        <li><img src="../img/icones/courrier.svg" alt="" width="34" height="34"><div><b data-i18n="z51">By email, in one click</b><span data-i18n="z52">The letter attached as a PDF, you in copy, the reply comes to you.</span></div></li>
-        <li><img src="../img/icones/agenda.svg" alt="" width="34" height="34"><div><b data-i18n="z53">Followed until the answer</b><span data-i18n="z54">Nothing after 15 days? The reminder is ready. Still nothing: the ombudsman, and when to contact them.</span></div></li>
-        <li><img src="../img/icones/prix.svg" alt="" width="34" height="34"><div><b data-i18n="z55">And the right price</b><span data-i18n="z56">Energy, broadband, insurance: Lucien looks up today's offers for the same service, with the link for every price.</span></div></li>
+        <li data-i18n="t87">Unlimited documents, each read by the AI, unlimited family profiles</li>
+        <li data-i18n="t87b">Your own Lucien email address: forward a bill, it files itself</li>
+        <li data-i18n="t87c">Family organisation: schools, canteen, activities, weekly agenda, benefits and key dates</li>
+        <li data-i18n="t88">Bank connection and every saving found</li>
+        <li data-i18n="t89">Unlimited letters, written by the AI</li>
+        <li data-i18n="t90">AI connector (Claude, ChatGPT…)</li>
+        <li data-i18n="t91">An ageing parent managed by a carer, with their consent</li>
       </ul>
     </div>
+
+    <div class="modules-site rv">
+      <h3 data-i18n="k0">Modules</h3>
+      <p class="small" data-i18n="k1">Add only what you need. They come on top of Solo, Duo or Tribu.</p>
+      <div class="ms-grille">
+        <div class="ms"><b data-i18n="k2">Expert budget</b><p data-i18n="k3">Household accounts kept like an accountant would: income statement, forecast, balance sheet, ratios, general ledger.</p><span class="ms-prix">3,90 € <em data-i18n="k14">per month</em></span></div>
+        <div class="ms"><b data-i18n="k4">Work · Employee</b><p data-i18n="k5">Contract, amendments, payslips checked every month, year-to-date taxable pay, papers kept until retirement.</p><span class="ms-prix">1,90 € <em data-i18n="k14">per month</em></span></div>
+        <div class="ms"><b data-i18n="km0">Work · Micro-entrepreneur</b><p data-i18n="km1">Turnover from the business account, contributions due at each URSSAF return, deadlines, ceilings and VAT thresholds watched. Employee included.</p><span class="ms-prix">9,90 € <em data-i18n="k14">per month</em></span></div>
+        <div class="ms"><b data-i18n="k6">Work · Self-employed</b><p data-i18n="k7">Self-employed on the actual regime: income and expenses from the business account, 2035 headings, micro or actual, read-only access for your accountant. Micro-entrepreneur and Employee included.</p><span class="ms-prix">19,90 € <em data-i18n="k14">per month</em></span></div>
+        <div class="ms"><b data-i18n="k8">Rental property</b><p data-i18n="k9">Rents matched with the bank, unpaid rent, receipts, reminders, IRL or ILC rent review, energy rating; unfurnished, furnished, holiday lets, commercial leases and property companies (SCI).</p><span class="ms-prix">4,90 € <em data-i18n="k14">per month</em> · <em data-i18n="k15">2 properties included, +€1.50 per property</em></span></div>
+        <div class="ms"><b data-i18n="k10">Ask Lucien</b><p data-i18n="k11">Ask in plain words, get answers drawn from your papers and accounts.</p><span class="ms-prix">2,90 € <em data-i18n="k14">per month</em></span></div>
+        <div class="ms"><b data-i18n="k12">Watch over a relative</b><p data-i18n="k13">An eye on an elderly parent's accounts, with their consent: scams and unusual spending.</p><span class="ms-prix">3,90 € <em data-i18n="k14">per month</em> · <em data-i18n="k16">per relative</em></span></div>
+      </div>
+      <h3 data-i18n="k17">Bundles</h3>
+      <p class="small" data-i18n="k18">Up to 30% off the modules.</p>
+      <div class="ps-grille">
+        <div class="ps"><b data-i18n="k19">Serenity</b><p data-i18n="k20">Expert budget and Ask Lucien</p><span class="ps-prix"><em data-i18n="k27">from</em> <strong>11,90 €</strong> <em data-i18n="k28">per month with Solo, base included</em></span></div>
+        <div class="ps"><b data-i18n="k21">Self-employed</b><p data-i18n="k22">Expert budget, Work self-employed and Ask Lucien</p><span class="ps-prix"><em data-i18n="k27">from</em> <strong>26,90 €</strong> <em data-i18n="k28">per month with Solo, base included</em></span></div>
+        <div class="ps"><b data-i18n="k23">Property</b><p data-i18n="k24">Expert budget, Rental property and Ask Lucien</p><span class="ps-prix"><em data-i18n="k27">from</em> <strong>14,90 €</strong> <em data-i18n="k28">per month with Solo, base included</em></span></div>
+        <div class="ps star"><b data-i18n="k25">Complete</b><p data-i18n="k26">All modules</p><span class="ps-prix"><em data-i18n="k27">from</em> <strong>29,90 €</strong> <em data-i18n="k28">per month with Solo, base included</em></span></div>
+      </div>
+    </div>
+    <p class="small rv" data-i18n="t93">Prices planned for launch. Everyone starts with 15 days of all of Lucien, up to 6 people, no card required. Yearly gives 2 months free. No commitment: switch plan or cancel in one click, export everything.</p>
   </div>
 </section>
 
-<section class="ia" id="ia">
-  <div class="l">
-    <div>
-      <h2 data-i18n="z57">Your AI assistant finally knows your paperwork.</h2>
-      <p class="sous" data-i18n="z58">Claude or ChatGPT can write a letter, but they don't know your contract number or your renewal date. Add Lucien as a connector: your assistant looks at your paperwork to answer you.</p>
-      <ul class="regles">
-        <li data-i18n="z59">Read-only by default. If you allow it, it can add a document or a reminder, never delete or send anything.</li>
-        <li data-i18n="z60">Your bank transactions are never shared with it.</li>
-        <li data-i18n="z61">Every look is recorded in your log.</li>
-      </ul>
-    </div>
-    <div class="chat" role="img" aria-label="Example conversation with an assistant connected to Lucien">
-      <p class="msg moi" data-i18n="z62">When does my car insurance expire, and how much does it cost?</p>
-      <p class="msg lui"><span data-i18n="z63">Your MAIF policy (Peugeot 3008) renews on 27 November, at €612 a year. The notice period is 60 days: it has passed for this year.</span><small><img src="../img/icones/papiers.svg" width="18" height="18" alt=""><span data-i18n="z64">Source: Lucien, car insurance</span></small></p>
-      <p class="msg moi" data-i18n="z65">Prepare the cancellation for next year.</p>
-      <p class="msg lui"><span data-i18n="z66">Done: the letter is ready, with policy number AUT-4471-8820. Lucien will remind you 14 days before the deadline.</span><small><img src="../img/icones/agenda.svg" width="18" height="18" alt=""><span data-i18n="z67">Reminder added in Lucien</span></small></p>
-    </div>
-  </div>
-</section>
-
-<section class="qui">
-  <div class="l">
-    <h2 data-i18n="z68">On your own or six of you, Lucien adapts.</h2>
-    <div class="profils">
-      <div><b data-i18n="z69">On your own</b><p data-i18n="z70">Your paperwork, deadlines and budget, with nothing shared. And the day everything goes wrong, the steps to take are ready.</p></div>
-      <div><b data-i18n="z71">As a couple</b><p data-i18n="z72">The same household on two phones, so that it doesn't all rest on one person.</p></div>
-      <div><b data-i18n="z73">Single parent</b><p data-i18n="z74">Canteen, activities, family benefits: Lucien thinks about the dates while you think about the children.</p></div>
-      <div><b data-i18n="z75">Families and carers</b><p data-i18n="z76">Everyone's week, the teenagers' pocket money, an elderly parent's paperwork with their consent.</p></div>
-      <div><b data-i18n="z77">Self-employed</b><p data-i18n="z78">Turnover read from the business account, social contributions calculated, read-only access for your accountant.</p></div>
-      <div><b data-i18n="z79">Landlord</b><p data-i18n="z80">Rent matched with the bank, receipts and reminders ready, rent reviews, unfurnished, furnished or through a company.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="tarifs" id="tarifs">
-  <div class="l">
-    <h2 data-i18n="z81">15 days to try everything, no card needed.</h2>
-    <p class="sous" data-i18n="z82">After that, the price depends on how many people log in. Children and elderly parents who don't log in are always included. A single cancelled subscription pays for the year.</p>
-    <div class="formules">
-      <div class="formule"><h3 data-i18n="z83">Trial</h3><p class="pour" data-i18n="z84">15 days, everything included</p><p class="prix">0 €</p><ul><li data-i18n="z85">All of Lucien, modules included</li><li data-i18n="z86">Up to 6 people</li><li data-i18n="z87">Your paperwork stays available afterwards</li></ul><a class="btn clair cta-principal" href="#inscription" data-i18n="z88" data-ouvert="o1">Start the trial</a></div>
-      <div class="formule"><h3>Solo</h3><p class="pour" data-i18n="z89">Just for you</p><p class="prix">69 € <small data-i18n="z90">a year</small></p><ul><li data-i18n="z91">Unlimited paperwork, read by AI</li><li data-i18n="z92">Bank and savings</li><li data-i18n="z93">Reminders by notification and email</li></ul><a class="btn clair cta-principal" href="#inscription" data-i18n="t122" data-ouvert="o2">Sign me up</a></div>
-      <div class="formule mise"><h3>Duo</h3><p class="pour" data-i18n="z94">You and your partner</p><p class="prix">99 € <small data-i18n="z90">a year</small></p><ul><li data-i18n="z95">All of Lucien, for both of you</li><li data-i18n="z96">Your own login each, the same paperwork</li><li data-i18n="z97">Reminders reach you both</li></ul><a class="btn cta-principal" href="#inscription" data-i18n="t122" data-ouvert="o2">Sign me up</a></div>
-      <div class="formule"><h3 data-i18n="z98">Tribe</h3><p class="pour" data-i18n="z99">The whole family</p><p class="prix">139 € <small data-i18n="z90">a year</small></p><ul><li data-i18n="z100">Up to 6 logins</li><li data-i18n="z101">Grown-up children and grandparents</li><li data-i18n="z102">Everyone sees what they should see</li></ul><a class="btn clair cta-principal" href="#inscription" data-i18n="t122" data-ouvert="o2">Sign me up</a></div>
-    </div>
-    <details class="modules">
-      <summary data-i18n="z103">The modules, to add only if you need them</summary>
-      <dl>
-        <dt data-i18n="z104">Expert budget<span>Household income statement, forecast, balance sheet, ratios.</span></dt><dd data-i18n="z105">€3.90 / month</dd>
-        <dt data-i18n="z106">Work, employee<span>Payslips checked every month, taxable income to date.</span></dt><dd data-i18n="z107">€1.90 / month</dd>
-        <dt data-i18n="z108">Work, micro-entrepreneur<span>Turnover, social contributions, thresholds and VAT limits.</span></dt><dd data-i18n="z109">€9.90 / month</dd>
-        <dt data-i18n="z110">Work, self-employed<span>Income and expenses, professional tax return headings, accountant access.</span></dt><dd data-i18n="z111">€19.90 / month</dd>
-        <dt data-i18n="z112">Rental property<span>Rent, arrears, receipts, reviews, unfurnished, furnished or company. 2 properties included, €1.50 per extra property.</span></dt><dd data-i18n="z113">€4.90 / month</dd>
-        <dt data-i18n="z114">Ask Lucien<span>Your questions in plain language, answers drawn from your paperwork.</span></dt><dd data-i18n="z115">€2.90 / month</dd>
-        <dt data-i18n="z116">Watching over a relative<span>Scams and unusual spending on a parent's accounts, with their consent.</span></dt><dd data-i18n="z105">€3.90 / month</dd>
-      </dl>
-    </details>
-    <p class="note-prix" data-i18n="z117">Prices planned for launch, on an annual subscription (monthly available). No commitment: change plan or cancel in one click, and export everything.</p>
-  </div>
-</section>
-
-<section class="confiance">
-  <div class="l">
-    <div>
-      <h2 data-i18n="z118">The household's most sensitive paperwork, treated as such.</h2>
-      <a class="lien" href="../ou-vont-vos-donnees.html" data-i18n="z119">Where your data goes, provider by provider</a>
-    </div>
-    <ul class="engag">
-      <li><b data-i18n="z120">A safe for the essentials</b><span data-i18n="z121">Identity, health insurance, tax and bank documents only open after Face ID, your fingerprint or a code sent by email.</span></li>
-      <li><b data-i18n="z122">Hosted in Europe, encrypted</b><span data-i18n="z123">Your paperwork is encrypted on our servers, in the European Union.</span></li>
-      <li><b data-i18n="h3">Read-only bank access</b><span data-i18n="z124">Through an approved provider. Lucien never sees your login details and cannot pay anything.</span></li>
-      <li><b data-i18n="z125">Never sold</b><span data-i18n="z126">Lucien lives on its subscriptions. No advertising, no commission.</span></li>
-      <li><b data-i18n="z127">AI under control</b><span data-i18n="z128">Your identity documents are not read by AI unless you allow it. You can read everything without AI.</span></li>
-      <li><b data-i18n="z129">Your data belongs to you</b><span data-i18n="z130">Full export and deletion in one click, no questions asked.</span></li>
+<!-- ========== TRUST ========== -->
+<section class="trust">
+  <svg class="wave top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,0 L0,0 Z"/></svg>
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="t94">Trust</p>
+    <h2 class="rv" data-i18n="t95">These are a household's most sensitive papers. We treat them that way.</h2>
+    <ul class="trust-grid">
+      <li class="rv trust-coffre" data-i18n="t130"><b>A safe for what matters most</b><span>Your papers are encrypted on our servers. Identity, health insurance, tax and bank papers only open after Face ID, your fingerprint or a code sent by email, and every opening is written in your log.</span></li>
+      <li class="rv" data-i18n="t96"><b>Hosted in Europe</b><span>Servers in the European Union, encrypted in transit and at rest.</span></li>
+      <li class="rv" data-i18n="t97"><b>Your data belongs to you</b><span>Full export and permanent deletion in one click, no delay, no justification.</span></li>
+      <li class="rv" data-i18n="t98"><b>Never sold</b><span>Lucien lives on its subscriptions, not your data. No advertising.</span></li>
+      <li class="rv" data-i18n="t99"><b>Banking through a licensed aggregator</b><span>PSD2 connection supervised by the Banque de France. Lucien never sees your bank credentials.</span></li>
+      <li class="rv" data-i18n="t100"><b>AI under control</b><span>The connector is read-only, limited to the folders you choose, and logged.</span></li>
+      <li class="rv" data-i18n="w10"><b>Your ID documents kept away from AI</b><span>Passport, identity card, driving licence: filed without being read by AI, unless you allow it. You can even read everything without AI. <a href="../ou-vont-vos-donnees.html">Where your data goes</a></span></li>
+      <li class="rv" data-i18n="t101"><b>No medical documents</b><span>Prescriptions, test results, medical reports: Lucien does not keep them. Health insurance contracts, yes.</span></li>
     </ul>
   </div>
+  <svg class="wave bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,0 480,80 720,50 C960,20 1200,70 1440,40 L1440,80 L0,80 Z"/></svg>
 </section>
 
-<section class="faq" id="questions">
-  <div class="l">
-    <h2 data-i18n="t103">What people ask us most</h2>
-    <div class="liste">
-<details><summary data-i18n="t104">Do I have to scan everything myself?</summary><p data-i18n="t105">No. You add papers as they come: a photo when a letter arrives, a forwarded email for an invoice. Lucien also recognises your contracts from bank debits and offers to add the missing paper.</p></details>
+<!-- ========== COMPTABLES ========== -->
+<section id="comptables" class="comptables">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="c0">Accountants</p>
+    <h2 class="rv" data-i18n="c1">Your clients prepare. You sign off.</h2>
+    <p class="lead rv" data-i18n="c2">Your self-employed clients keep their income and expenses in Lucien, sorted into the 2035 form headings. They give you a link: you see their file, no account needed.</p>
+    <ul class="cpt-liste rv">
+      <li data-i18n="c3">Free, read-only access, revocable by the client</li>
+      <li data-i18n="c4">Income and expense ledger to download, heading by heading</li>
+      <li data-i18n="c5">Assets to capitalise and unsorted expenses flagged</li>
+      <li data-i18n="c6">No payslips, no family life: only the business</li>
+    </ul>
+    <p class="cpt-offre rv" data-i18n="c8">Your clients: first month free with your partner code.</p>
+    <p class="rv" style="margin:-6px 0 18px"><a href="../experts-comptables.html" data-i18n="w11">All about access for accounting firms (in French)</a></p>
+    <form class="form cpt-form rv" id="partenaire" novalidate>
+      <input id="p-nom" required autocomplete="organization" placeholder="Firm name" data-i18n-ph="c9">
+      <input id="p-email" type="email" required autocomplete="email" placeholder="Work email" data-i18n-ph="c10">
+      <input id="p-ville" autocomplete="address-level2" placeholder="City" data-i18n-ph="c11">
+      <button class="btn big" type="submit" data-i18n="c7">Become a partner firm</button>
+      <p class="wide small" id="p-msg" hidden></p>
+    </form>
+    <script>
+    (function () {
+      var f = document.getElementById("partenaire"), m = document.getElementById("p-msg");
+      f.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var nom = document.getElementById("p-nom").value.trim(), email = document.getElementById("p-email").value.trim(), ville = document.getElementById("p-ville").value.trim();
+        if (nom.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.textContent = lucienT("bad"); m.hidden = false; return; }
+        try {
+          var r = await fetch(LUCIEN_API + "/api/partenaires", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ nom: nom, email: email, ville: ville || undefined }) });
+          m.textContent = lucienT(r.ok ? "c12" : "c13"); if (r.ok) f.reset();
+        } catch (x) { m.textContent = lucienT("c13"); }
+        m.hidden = false;
+      });
+    })();
+    </script>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow rv" data-i18n="t102">Frequently asked questions</p>
+    <h2 class="rv" style="margin-bottom:28px" data-i18n="t103">What people ask us most</h2>
+    <details><summary data-i18n="t104">Do I have to scan everything myself?</summary><p data-i18n="t105">No. You add papers as they come: a photo when a letter arrives, a forwarded email for an invoice. Lucien also recognises your contracts from bank debits and offers to add the missing paper.</p></details>
     <details><summary data-i18n="f7">I live alone: is Lucien for me?</summary><p data-i18n="f8">Yes. Nothing makes you add anyone: the Solo plan covers one person. Papers, deadlines, budget, the Sunday round-up and the steps to follow when things go wrong all work the same. If one day you handle a relative's papers, you add them in one tap.</p></details>
     <details><summary data-i18n="f1">Can Lucien prepare my rental application?</summary><p data-i18n="f2">Yes. For renting, family benefits, school, a loan, a passport or an insurance claim, Lucien gathers the papers asked for, flags those that are too old or missing, says where to get them, and prepares a single file with a cover sheet.</p></details>
     <details><summary data-i18n="nq7">Does Lucien help with a move or a new baby?</summary><p data-i18n="nq8">Yes. In “Life situations”, choose what is happening and when: moving house, a birth, marriage or civil partnership, a separation, the death of a relative, a new car, losing a job, buying a home, getting a mortgage, a child leaving to study, retirement. Each step lands in your calendar on the right date, linked to your contracts, with the letters ready: change of address, notice to the landlord.</p></details>
@@ -285,45 +591,61 @@
     <details><summary data-i18n="nq5">Can I change my mind after paying?</summary><p data-i18n="nq6">Yes. For 14 days after a new subscription, “Withdraw” in Settings stops everything and refunds what you paid, minus the days used. After that, you cancel whenever you like: the subscription ends at the end of the paid period, at no cost.</p></details>
     <details><summary data-i18n="t118">What if I stop?</summary><p data-i18n="t119">You export everything in one file, then delete your account. It is erased at the end of the period already paid, or straight away if you ask. No questions asked.</p></details>
     <details><summary data-i18n="nq3">Is the app available in English?</summary><p data-i18n="nq4">Yes. Lucien is in French by default; you can switch it to English in Settings. Letters prepared for French organisations stay in French.</p></details>
+    <p class="guides-lien"><a href="/guides/">Practical guides, in French: how long to keep papers, cancelling insurance, rental applications, moving house →</a></p>
+  </div>
+</section>
+
+<!-- ========== WAITLIST ========== -->
+<section id="inscription" style="padding-top:0">
+  <div class="wrap">
+    <div class="join rv">
+      <svg class="lucien-art" viewBox="0 0 220 160" aria-hidden="true">
+        <path d="M58 160c0-38 22-60 52-60s52 22 52 60z" fill="#3b2a3a"/>
+        <path d="M96 101l14 30 14-30z" fill="#fbf4f0"/>
+        <path d="M95 102c0-2 2-3 3.5-2.2l9.5 5v8.4l-9.5 5c-1.5.8-3.5-.2-3.5-2.2zM125 102c0-2-2-3-3.5-2.2l-9.5 5v8.4l9.5 5c1.5.8 3.5-.2 3.5-2.2z" fill="#d95f45"/>
+        <rect x="106" y="104" width="8" height="10" rx="3" fill="#e9b23a"/>
+        <circle cx="110" cy="66" r="28" fill="#f6d5c8"/>
+        <path d="M82 62c2-18 13-28 28-28s26 10 28 28c-7-9-17-13-28-13s-21 4-28 13z" fill="#3b2a3a"/>
+        <circle cx="100" cy="68" r="3" fill="#3b2a3a"/><circle cx="120" cy="68" r="3" fill="#3b2a3a"/>
+        <path d="M110 80c-4-4-11-4-14 1 4-1 8 1 14 2 6-1 10-3 14-2-3-5-10-5-14-1z" fill="#3b2a3a"/>
+        <path d="M100 87q10 6 20 0" stroke="#3b2a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M150 132q8-16 22-30" stroke="#3b2a3a" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <circle cx="173" cy="100" r="7" fill="#f6d5c8"/>
+        <ellipse cx="176" cy="94" rx="30" ry="6" fill="#e9b23a"/>
+        <rect x="160" y="72" width="34" height="22" rx="4" fill="#fbf4f0" stroke="#d95f45" stroke-width="2.5" transform="rotate(-8 177 83)"/>
+        <path d="M162 76l15 10 15-12" stroke="#d95f45" stroke-width="2.5" fill="none" stroke-linejoin="round" transform="rotate(-8 177 83)"/>
+        <path d="M170 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#e9b23a"/><path d="M40 40l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#f6d5c8"/>
+      </svg>
+      <h2 data-i18n="t120">Join the waitlist</h2>
+      <p data-i18n="t121">Lucien opens in France in early 2027. The first to sign up test the app before everyone else and choose with us the features that matter.</p>
+      <form class="form" id="waitlist" novalidate>
+        <input type="email" id="email" name="email" placeholder="you@email.com" data-i18n-ph="ph1" autocomplete="email" required aria-label="Your email address">
+        <button class="btn" type="submit" id="submit" data-i18n="t122">Sign me up</button>
+        <select id="situation" name="situation" class="wide" aria-label="Your situation (optional)">
+          <option value="" data-i18n="t123">Your situation (optional)</option>
+          <option value="enfants" data-i18n="t124">Parent with children at home</option>
+          <option value="aidant" data-i18n="t125">I handle a parent's paperwork</option>
+          <option value="couple" data-i18n="t126">Couple, no children</option>
+          <option value="solo" data-i18n="t127">Single, first home</option>
+        </select>
+      </form>
+      <p class="ok" id="ok" hidden></p>
+      <p class="err" id="err" hidden></p>
+      <p class="alt" id="alt" hidden>You can also write to us: <span id="mail">bonjour@monlucien.fr</span><button class="copy" type="button" id="copy">Copy</button></p>
     </div>
   </div>
 </section>
 
-<section class="fin" id="inscription">
-  <div class="l">
-    <div class="carton">
-      <div>
-        <h2 data-i18n="z131">Lucien opens in France in early 2027.</h2>
-        <p class="sous" data-i18n="z132">The first to sign up try it before everyone else and help us choose the features that matter.</p>
-        <a class="demo" href="../app/" data-i18n="z133">Meanwhile, try the demo</a>
-      </div>
-      <div>
-        <form class="form" id="waitlist" novalidate>
-          <input type="email" id="email" name="email" placeholder="you@email.com" data-i18n-ph="ph1" autocomplete="email" required aria-label="Your email address">
-          <button class="btn" type="submit" id="submit" data-i18n="t122">Sign me up</button>
-          <select id="situation" name="situation" aria-label="Your situation (optional)">
-            <option value="" data-i18n="t123">Your situation (optional)</option>
-            <option value="enfants" data-i18n="t124">Parent with children at home</option>
-            <option value="aidant" data-i18n="t125">I handle a parent's paperwork</option>
-            <option value="couple" data-i18n="t126">Couple, no children</option>
-            <option value="solo" data-i18n="t127">Single, first home</option>
-          </select>
-        </form>
-        <p class="ok" id="ok" hidden></p><p class="err" id="err" hidden></p>
-        <p class="alt" id="alt" hidden>You can also write to us: <span id="mail">bonjour@monlucien.fr</span><button class="copy" type="button" id="copy">Copy</button></p>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
-  <div class="l">
+  <div class="wrap">
     <span data-i18n="t129">© 2026 Lucien · Made in Occitanie</span>
-    <nav aria-label="Footer"><a href="/guides/">Practical guides (in French)</a><a href="../experts-comptables.html" data-i18n="zc1">Accountants</a><a href="../mentions-legales.html">Mentions légales</a><a href="../cgu.html">CGU</a><a href="../cgv.html">CGV</a><a href="../confidentialite.html">Confidentialité</a><a href="../ou-vont-vos-donnees.html" data-i18n="ovd">Where your data goes</a></nav>
+    <span><a href="/guides/">Practical guides (in French)</a> · <a href="../experts-comptables.html" data-i18n="zc1">Accountants</a> · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../cgu.html">CGU</a> · <a href="../cgv.html">CGV</a> · <a href="../confidentialite.html">Confidentialité</a> · <a href="../ou-vont-vos-donnees.html" data-i18n="ovd">Where your data goes</a> · <span id="mail2">bonjour@monlucien.fr</span></span>
   </div>
 </footer>
 
+<a class="cta-colle cta-principal" href="#inscription" data-i18n="t9" data-ouvert="o1" aria-hidden="true" tabindex="-1">Join the waitlist</a>
 <script>
 /* Lancement : <meta name="lucien-lancement" content="ouvert"> (et data-app) fait passer tous les boutons de la liste d'attente à l'essai de 15 jours. */
 (function () {
@@ -333,65 +655,159 @@
   document.querySelectorAll(".cta-principal").forEach(function (a) {
     a.href = app;
     if (a.dataset.ouvert) a.setAttribute("data-i18n", a.dataset.ouvert);
+    var l = a.querySelector(".long"), c = a.querySelector(".short");
+    if (l && a.dataset.ouvertLong) l.setAttribute("data-i18n", a.dataset.ouvertLong);
+    if (c && a.dataset.ouvertCourt) c.setAttribute("data-i18n", a.dataset.ouvertCourt);
   });
   var fr = {"o1": "Essayer 15 jours gratuitement", "o2": "Essayer"};
   document.querySelectorAll('[data-i18n="o1"],[data-i18n="o2"]').forEach(function (el) { el.textContent = fr[el.getAttribute("data-i18n")]; });
+})();
+(function () {
+  var b = document.querySelector(".cta-colle"), hero = document.querySelector(".hero"), fin = document.getElementById("inscription");
+  if (!b || !hero || !("IntersectionObserver" in window)) return;
+  var visHero = true, visFin = false;
+  var maj = function () { var on = !visHero && !visFin; b.classList.toggle("on", on); b.setAttribute("aria-hidden", on ? "false" : "true"); b.tabIndex = on ? 0 : -1; };
+  new IntersectionObserver(function (e) { visHero = e[0].isIntersecting; maj(); }).observe(hero);
+  if (fin) new IntersectionObserver(function (e) { visFin = e[0].isIntersecting; maj(); }).observe(fin);
 })();
 </script>
 <script>window.LUCIEN_LANG_PAGE = "en"; window.LUCIEN_PRERENDU = true;</script>
 <script src="../i18n.js"></script>
 <script>
 (function () {
-  // the sections: a tile shows its screen and its sentence (texts are in the page, so they follow the language)
-  var boutons = Array.prototype.slice.call(document.querySelectorAll("#choix button")), img = document.getElementById("p-img"), titre = document.getElementById("p-titre"), texte = document.getElementById("p-texte"), panneau = document.getElementById("panneau");
-  var actif = 0;
-  function montrer(i, focus) {
-    actif = i; var b = boutons[i];
-    boutons.forEach(function (x, k) { x.setAttribute("aria-selected", k === i ? "true" : "false"); x.tabIndex = k === i ? 0 : -1; });
-    var nom = b.querySelector(".nom").textContent;
-    img.src = img.getAttribute("src").replace(/[^/]+\.webp$/, b.getAttribute("data-img") + ".webp"); img.alt = nom;
-    titre.textContent = nom; texte.textContent = b.querySelector(".desc").textContent;
-    panneau.setAttribute("aria-labelledby", b.id);
-    if (focus) b.focus();
-  }
-  boutons.forEach(function (b, i) {
-    b.addEventListener("click", function () {
-      montrer(i);
-      // on a phone the screen sits above the tiles: bring it into view
-      if (matchMedia("(max-width: 960px)").matches) panneau.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    });
-    b.addEventListener("keydown", function (e) {
-      var rtl = document.documentElement.dir === "rtl";
-      var n = e.key === "ArrowDown" || e.key === (rtl ? "ArrowLeft" : "ArrowRight") ? 1 : e.key === "ArrowUp" || e.key === (rtl ? "ArrowRight" : "ArrowLeft") ? -1 : 0;
-      if (n) { e.preventDefault(); montrer((i + n + boutons.length) % boutons.length, true); }
-    });
-  });
-  montrer(0);
-  window.addEventListener("lucien:lang", function () { montrer(actif); });
-
-  // the waiting list
   var form = document.getElementById("waitlist"), ok = document.getElementById("ok"), err = document.getElementById("err"), alt = document.getElementById("alt"), btn = document.getElementById("submit");
-  function show(el, t) { el.textContent = t; el.hidden = false; }
+  function show(el, text) { el.textContent = text; el.hidden = false; }
   function hide(el) { el.hidden = true; }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+  // 1) Lucien server (monlucien.fr); 2) claude.ai artifact store (signed-in viewers of the demo); 3) show the address.
   async function save(payload) {
-    try { var r = await fetch(LUCIEN_API + "/api/waitlist", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) }); if (r.ok) return true; } catch (e) {}
-    return false;
+    try {
+      var r = await fetch(LUCIEN_API + "/api/waitlist", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      if (r.ok) return "serveur";
+    } catch (e) {}
+    try {
+      if (window.claude && window.claude.use) {
+        var db = await window.claude.use("db"), user = await window.claude.use("user");
+        if (db && user) {
+          var id = await user.id();
+          await db.collection("inscriptions").doc(id).set({ email: payload.email, situation: payload.situation || null, source: payload.source, quand: new Date().toISOString() });
+          return "demo";
+        }
+      }
+    } catch (e) {}
+    return null;
   }
+
   form.addEventListener("submit", async function (e) {
-    e.preventDefault(); hide(ok); hide(err); hide(alt);
+    e.preventDefault();
+    hide(ok); hide(err); hide(alt);
     var email = document.getElementById("email").value.trim();
     if (!validEmail(email)) { show(err, lucienT("bad")); return; }
     btn.disabled = true; btn.textContent = lucienT("wait");
-    var bon = await save({ email: email, situation: document.getElementById("situation").value, source: "site-" + window.LUCIEN_LANG });
+    var where = await save({ email: email, situation: document.getElementById("situation").value, source: "site-" + window.LUCIEN_LANG });
     btn.disabled = false; btn.textContent = lucienT("t122");
-    if (bon) { show(ok, lucienT("ok")); form.reset(); } else { show(err, lucienT("fail")); alt.hidden = false; }
+    if (where) { show(ok, lucienT("ok")); form.reset(); }
+    else { show(err, lucienT("fail")); alt.hidden = false; }
   });
+
   document.getElementById("copy").addEventListener("click", function () {
     var t = document.getElementById("mail").textContent;
-    try { navigator.clipboard.writeText(t).then(function () { show(ok, lucienT("copied")); }); } catch (e) {}
+    try { navigator.clipboard.writeText(t).then(function () { show(ok, lucienT("copied")); }, function () { selectText(); }); } catch (e) { selectText(); }
+    function selectText() { var r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
   });
+
+  // ---- reveal on scroll (content stays visible without JS or with reduced motion) ----
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var els = [].slice.call(document.querySelectorAll(".rv"));
+  if (reduce || !("IntersectionObserver" in window)) els.forEach(function (el) { el.classList.add("in"); });
+  else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el, i) { el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) % 6) * 70 + "ms"; io.observe(el); });
+  }
+
+  // ---- chat appears message by message ----
+  var chat = document.getElementById("chat");
+  if (chat && !reduce && "IntersectionObserver" in window) {
+    chat.classList.add("typing");
+    new IntersectionObserver(function (en, o) {
+      if (!en[0].isIntersecting) return; o.disconnect();
+      [].slice.call(chat.children).forEach(function (m, i) { setTimeout(function () { m.classList.add("shown"); }, 350 + i * 900); });
+    }, { threshold: 0.4 }).observe(chat);
+  }
+
+  // ---- hero video: no autoplay for reduced motion; pause button; pause when off-screen ----
+  var vid = document.getElementById("hero-video"), vbtn = document.getElementById("vid-toggle");
+  if (vid) {
+    var userPaused = false;
+    function setBtn() { vbtn.textContent = vid.paused ? "▶" : "❚❚"; vbtn.setAttribute("aria-label", lucienT(vid.paused ? "vplay" : "vpause")); }
+    if (reduce) { vid.removeAttribute("autoplay"); vid.pause(); }
+    vbtn.addEventListener("click", function () { if (vid.paused) { userPaused = false; vid.play().catch(function () {}); } else { userPaused = true; vid.pause(); } });
+    vid.addEventListener("play", setBtn); vid.addEventListener("pause", setBtn); setBtn(); window.addEventListener("lucien:lang", setBtn);
+    // iPhone : la lecture automatique peut être bloquée (mode économie d'énergie…) : on relance au premier geste.
+    vid.muted = true; vid.defaultMuted = true; vid.playsInline = true;
+    function lancer() { if (!reduce && !userPaused && vid.paused) vid.play().catch(attendreGeste); }
+    function attendreGeste() {
+      var go = function () { ["touchstart", "pointerdown", "scroll", "keydown"].forEach(function (e) { removeEventListener(e, go, true); }); lancer(); };
+      ["touchstart", "pointerdown", "scroll", "keydown"].forEach(function (e) { addEventListener(e, go, { capture: true, passive: true, once: true }); });
+    }
+    vid.addEventListener("canplay", lancer, { once: true });
+    if ("IntersectionObserver" in window && !reduce) new IntersectionObserver(function (en) { if (en[0].isIntersecting) lancer(); else vid.pause(); }, { threshold: 0.2 }).observe(vid);
+  }
+
+  // ---- calcul des oublis ----
+  var simu = document.getElementById("simu-list");
+  if (simu) {
+    var eur = function (n) { return Math.round(n).toLocaleString(document.documentElement.lang || "fr") + " €"; };
+    var calc = function () {
+      var perdu = 0, garde = 0;
+      simu.querySelectorAll(".simu-row").forEach(function (row) {
+        var prix = Math.max(0, parseFloat(String(row.querySelector(".simu-prix").value).replace(",", ".")) || 0);
+        var v = (row.querySelector("[aria-pressed=true]") || {}).getAttribute ? row.querySelector("[aria-pressed=true]").getAttribute("data-v") : "non";
+        row.classList.toggle("perdu", v === "plus"); row.classList.toggle("garde", v === "oui");
+        if (v === "plus") perdu += prix * 12; if (v === "oui") garde += prix * 12;
+      });
+      document.getElementById("simu-an").textContent = eur(perdu);
+      document.getElementById("simu-mois").textContent = perdu ? lucienT("s8").replace("{x}", eur(perdu / 12)) : lucienT("s15");
+      document.getElementById("simu-garde").textContent = garde ? lucienT("s16").replace("{x}", eur(garde)) : "";
+    };
+    simu.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".simu-choix button"); if (!b) return;
+      b.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      calc();
+    });
+    simu.addEventListener("input", calc);
+    window.addEventListener("lucien:lang", calc);
+    calc();
+  }
+
+  // ---- tour: arrows scroll one card ----
+  var track = document.getElementById("tour");
+  function step(dir) { var c = track.querySelector(".tour-card"); track.scrollBy({ left: dir * (c ? c.getBoundingClientRect().width + 24 : 300), behavior: reduce ? "auto" : "smooth" }); }
+  document.getElementById("tour-prev").addEventListener("click", function () { step(document.documentElement.dir === "rtl" ? 1 : -1); });
+  document.getElementById("tour-next").addEventListener("click", function () { step(document.documentElement.dir === "rtl" ? -1 : 1); });
+
+  // ---- pricing: monthly / yearly ----
+  var cards = document.getElementById("cards");
+  function setPeriode(p) {
+    cards.setAttribute("data-periode", p);
+    document.querySelectorAll(".period button").forEach(function (b) { b.setAttribute("aria-checked", String(b.getAttribute("data-periode") === p)); });
+    cards.querySelectorAll(".card[data-m]").forEach(function (c) {
+      c.querySelector(".px").textContent = (p === "annuel" ? c.getAttribute("data-a") : c.getAttribute("data-m")) + " €";
+      c.querySelector(".per").textContent = lucienT(p === "annuel" ? "ta" : "tm");
+      c.querySelector(".eq").textContent = p === "annuel" ? lucienT("peq").replace("{x}", c.getAttribute("data-eq") + " €") : lucienT("peq2");
+    });
+  }
+  document.querySelectorAll(".period button").forEach(function (b) { b.addEventListener("click", function () { setPeriode(b.getAttribute("data-periode")); }); });
+  window.addEventListener("lucien:lang", function () { setPeriode(cards.getAttribute("data-periode")); });
+  setPeriode("annuel");
 })();
+</script>
+<script>
+(function(){var t=document.querySelectorAll('.ordi-onglets button'),i=document.getElementById('ordi-ecran');if(!i)return;
+t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});i.src=b.getAttribute('data-src');});});})();
 </script>
 </body>
 </html>

@@ -507,3 +507,7 @@ html[dir="rtl"] .legal .tableau th, html[dir="rtl"] .legal .tableau td { text-al
   .legal .tableau.empile td[data-l]::before { content: attr(data-l); display: block; margin-top: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mist); }
 }
 .legal ol { padding-left: 22px; } .legal ol li { margin-bottom: 8px; }
+
+/* illustrated icons (same set as the app's home sections) */
+.feature .f-ico { display: block; width: 56px; height: 56px; padding: 6px; margin-bottom: 14px; background: var(--white); border-radius: 18px; box-shadow: 0 8px 20px -12px rgba(59,42,58,.35); }
+.bubble img { width: 52px; height: 52px; }
