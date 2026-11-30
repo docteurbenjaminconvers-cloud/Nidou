@@ -51,7 +51,7 @@ export const MODULES = {
     },
     locatif: {
         id: "locatif", nom: "Patrimoine locatif", mensuel: 4.9, par: "bien", teinte: "yolk", route: "module/locatif",
-        accroche: "Vos biens loués suivis comme par une agence, sans les frais d'agence.",
+        accroche: "Gérer vos locations avec nos outils n'a jamais été aussi facile.",
         pour: "Propriétaires bailleurs, location nue ou meublée.",
         inclut: ["Loyers rapprochés de la banque, impayés repérés", "Quittances et relances en un geste", "Révision IRL calculée à la date anniversaire", "Rentabilité de chaque bien, charges et taxe foncière", "Micro ou réel : le régime le plus favorable, cases à remplir", "Bail et état des lieux préparés et signés en ligne"],
     },

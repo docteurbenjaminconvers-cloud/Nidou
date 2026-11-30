@@ -106,7 +106,7 @@ export function EspaceLocatif({ api, go, onBack, toast }: { api: Api; go: (s: st
 
   return (
     <div className="screen espace">
-      <EnTete titre="Patrimoine locatif" sous="Vos biens loués suivis comme par une agence, sans les frais d'agence" espace="locatif" onBack={onBack} />
+      <EnTete titre="Patrimoine locatif" sous="Gérer vos locations avec nos outils n'a jamais été aussi facile" espace="locatif" onBack={onBack} />
       <Alertes alertes={r.alertes} />
       <Chiffres items={[
         { label: "loyers par an", valeur: eur(r.totaux.loyers_annuels), detail: "hors charges" },
