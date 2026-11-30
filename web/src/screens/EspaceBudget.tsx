@@ -40,7 +40,7 @@ export function EspaceBudget({ api, go, onBack, toast }: { api: Api; go: (s: str
 
   return (
     <div className="screen espace">
-      <EnTete titre="Budget expert" sous="Les comptes du foyer, tenus comme par un expert-comptable" espace="budget" onBack={onBack} />
+      <EnTete titre="Budget expert" sous="Les comptes du foyer, présentés comme ceux d'une entreprise" espace="budget" onBack={onBack} />
       <Alertes alertes={r.alertes} />
       <Chiffres items={[
         { label: "reste chaque mois", valeur: eur(r.moyenne.resultat), ton: r.moyenne.resultat >= 0 ? "ok" : "alerte", detail: "moyenne sur 3 mois" },

@@ -27,7 +27,7 @@ export const LOCATIF_BIEN_SUPP = 1.5;
 export const MODULES = {
     budget_expert: {
         id: "budget_expert", nom: "Budget expert", mensuel: 3.9, teinte: "moss", route: "module/budget",
-        accroche: "Les comptes du foyer tenus comme par un expert-comptable.",
+        accroche: "Les comptes du foyer, présentés comme ceux d'une entreprise.",
         pour: "Ceux qui veulent savoir où va chaque euro, et ce qu'ils possèdent vraiment.",
         inclut: ["Compte de résultat du foyer, mois par mois", "Budget prévisionnel et écarts poste par poste", "Bilan patrimonial : ce que vous possédez, ce que vous devez", "Ratios : endettement, épargne, épargne de précaution", "Clôture du mois et grand livre exportable"],
     },

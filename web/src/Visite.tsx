@@ -34,7 +34,7 @@ const ETAPES: Etape[] = [
   { ecran: "famille", titre: "Famille", texte: "Chaque personne du foyer a sa page : sa semaine, ses papiers, ce qui arrive, ce qu'elle coûte.", essayer: "Touchez un visage." },
   { ecran: "poche", membre: true, titre: "Argent de poche", texte: "La cagnotte de l'ado se tient toute seule : l'argent de poche s'ajoute chaque semaine, les dépenses se notent, les missions rapportent un peu plus, et un objectif montre le chemin parcouru.", essayer: "Touchez « + 5 € » sur l'objectif, ou « C'est fait » sur une mission." },
   { ecran: "budget", titre: "Budget", texte: "Vos vraies dépenses, et les économies faciles classées par gain : abonnements oubliés, hausses silencieuses, doublons, frais évitables. Chaque alerte a son bouton pour agir." },
-  { ecran: "espace/budget", titre: "Budget expert", texte: "Les comptes du foyer tenus comme par un expert-comptable : compte de résultat, prévisionnel, patrimoine net, ratios." },
+  { ecran: "espace/budget", titre: "Budget expert", texte: "Les comptes du foyer, présentés comme ceux d'une entreprise : compte de résultat, prévisionnel, patrimoine net, ratios." },
   { ecran: "espace/pro", titre: "Vie pro", texte: "Bulletins de salaire contrôlés, cumul imposable, et pour les indépendants les cotisations et les éléments de la déclaration." },
   { ecran: "espace/locatif", titre: "Patrimoine locatif", texte: "Loyers rapprochés de la banque, impayés, quittances, révision du loyer, rentabilité de chaque bien." },
   { ecran: "dossiers", titre: "Dossiers prêts", texte: "Location, CAF, école, prêt, passeport : Lucien rassemble les pièces, signale celles qui manquent et en fait un seul fichier." },

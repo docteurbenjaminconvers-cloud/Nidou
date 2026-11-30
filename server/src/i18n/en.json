@@ -417,7 +417,6 @@
   "Montant invalide": "Invalid amount",
   "Prévisionnel enregistré": "Forecast saved",
   "Libellé et montant, s'il vous plaît": "Label and amount, please",
-  "Les comptes du foyer, tenus comme par un expert-comptable": "The household accounts, kept as if by a chartered accountant",
   "reste chaque mois": "left over each month",
   "moyenne sur 3 mois": "3-month average",
   "taux d'épargne": "savings rate",
@@ -1326,7 +1325,6 @@
   "Budget simple : dépenses, abonnements, économies faciles": "Simple budget: spending, subscriptions, easy savings",
   "Le point du dimanche, les dossiers prêts, le coup dur": "The Sunday round-up, ready-to-send files, when things go wrong",
   "Connecteur IA (Claude, ChatGPT…)": "AI connector (Claude, ChatGPT…)",
-  "Les comptes du foyer tenus comme par un expert-comptable.": "The household accounts kept as if by a chartered accountant.",
   "Ceux qui veulent savoir où va chaque euro, et ce qu'ils possèdent vraiment.": "For those who want to know where every euro goes, and what they really own.",
   "Compte de résultat du foyer, mois par mois": "Household income statement, month by month",
   "Budget prévisionnel et écarts poste par poste": "Budget forecast and variances item by item",
@@ -2454,7 +2452,6 @@
   "La cagnotte de l'ado se tient toute seule : l'argent de poche s'ajoute chaque semaine, les dépenses se notent, les missions rapportent un peu plus, et un objectif montre le chemin parcouru.": "The teenager's kitty keeps itself: pocket money is added every week, spending is noted, chores earn a little extra, and a goal shows how far they've come.",
   "Touchez « + 5 € » sur l'objectif, ou « C'est fait » sur une mission.": "Tap “+ €5” on the goal, or “Done” on a chore.",
   "Vos vraies dépenses, et les économies faciles classées par gain : abonnements oubliés, hausses silencieuses, doublons, frais évitables. Chaque alerte a son bouton pour agir.": "Your real spending, and easy savings ranked by what they're worth: forgotten subscriptions, silent price rises, duplicates, avoidable fees. Every alert has a button to act on it.",
-  "Les comptes du foyer tenus comme par un expert-comptable : compte de résultat, prévisionnel, patrimoine net, ratios.": "The household accounts as a chartered accountant would keep them: income statement, forecast, net worth, ratios.",
   "Bulletins de salaire contrôlés, cumul imposable, et pour les indépendants les cotisations et les éléments de la déclaration.": "Payslips checked, taxable year-to-date, and for the self-employed, contributions and the figures for the tax return.",
   "Loyers rapprochés de la banque, impayés, quittances, révision du loyer, rentabilité de chaque bien.": "Rents matched with the bank, arrears, rent receipts, rent reviews, the return on each property.",
   "Location, CAF, école, prêt, passeport : Lucien rassemble les pièces, signale celles qui manquent et en fait un seul fichier.": "Renting, family benefits, school, a loan, a passport: Lucien gathers the documents, flags the missing ones and makes a single file.",
@@ -2790,7 +2787,10 @@
   "Tu as déjà beaucoup de demandes en attente : attends la réponse de tes parents.": "You already have lots of requests waiting: wait for your parents' answer.",
   "Une mission et un montant entre 0 et 200 €.": "A chore and an amount between €0 and €200.",
   "un lien vers sa cagnotte, à garder sur son téléphone : il ou elle voit ce qui est disponible, met de côté pour ses objectifs, signale une mission finie et en propose de nouvelles, avec leur prix : vous validez. Sans compte ni mot de passe, et sans rien voir d'autre du foyer.": "a link to their kitty, to keep on their phone: they see what's available, set money aside for their goals, report a finished chore and suggest new ones with their price: you confirm. No account or password, and nothing else of the household is visible.",
-  "à gagner": "to save"
+  "à gagner": "to save",
+  "Les comptes du foyer, présentés comme ceux d'une entreprise": "The household accounts, laid out like a company's",
+  "Les comptes du foyer, présentés comme ceux d'une entreprise.": "The household accounts, laid out like a company's.",
+  "Les comptes du foyer, présentés comme ceux d'une entreprise : compte de résultat, prévisionnel, patrimoine net, ratios.": "The household accounts, laid out like a company's: income statement, forecast, net worth, ratios."
  },
  "motifs": [
   [

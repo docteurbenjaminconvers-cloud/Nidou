@@ -1,5 +1,5 @@
 /**
- * Module « Budget expert » : les comptes du foyer tenus comme par un expert-comptable.
+ * Module « Budget expert » : les comptes du foyer, présentés comme ceux d'une entreprise.
  * Plan de comptes du foyer (numéros inspirés du plan comptable général, pour le repère, pas une obligation),
  * compte de résultat mensuel, prévisionnel et écarts, bilan patrimonial, ratios, clôture du mois, grand livre.
  * Fonction pure : le serveur l'applique aux opérations bancaires du foyer, l'appli de démo aussi.
