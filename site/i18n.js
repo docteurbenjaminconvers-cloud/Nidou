@@ -1,6 +1,12 @@
 /* Lucien — traductions du site. Le français est dans le HTML ; chaque clé data-i18n reçoit ici sa version EN / ES / IT / EL / AR. */
 window.LUCIEN_I18N = {
   en: {
+    w12: "Shopping",
+    w13: "One shopping list for the whole household",
+    w14: "Everyone adds what's missing, several items at once. In the shop, tick them off, and the list updates for the others within seconds.",
+    w15: "My calendar",
+    w16: "Your Google, Apple or Outlook calendar in Lucien",
+    w17: "Your appointments appear next to the children's activities and the deadlines. Lucien reads your calendar without ever writing to it, and you choose whether the rest of the household sees them.",
     w1: "Home", w2: "Your home screen, your way", w3: "A question for Lucien, what needs doing today, then your sections. Keep the ones you use, remove the rest, add one the day you need it. “Ask Lucien” is always within reach.", w4: "Hard times", w5: "The day everything goes wrong, the steps to take", w6: "Lost wallet, water damage, accident, hospital stay: what to do, in order, with your contract numbers, the deadlines to meet and the right people to call.", w7: "Big moments", w8: "Moving house, a birth, a wedding", w9: "Choose what is happening and when: each step lands in your calendar at the right time, linked to your contracts, with the letters ready.", w10: "<b>Your ID documents kept away from AI</b><span>Passport, identity card, driving licence: filed without being read by AI, unless you allow it. You can even read everything without AI. <a href=\"ou-vont-vos-donnees.html\">Where your data goes</a></span>", w11: "All about access for accounting firms (in French)",
     zc1: "Accountants",
     ovd: "Where your data goes",
@@ -88,6 +94,12 @@ window.LUCIEN_I18N = {
     nq7: "Does Lucien help with a move or a new baby?", nq8: "Yes. In “Life situations”, choose what is happening and when: moving house, a birth, marriage or civil partnership, a separation, the death of a relative, a new car, losing a job, buying a home, getting a mortgage, a child leaving to study, retirement. Each step lands in your calendar on the right date, linked to your contracts, with the letters ready: change of address, notice to the landlord.",
   },
   es: {
+    w12: "Compras",
+    w13: "Una lista de la compra para todo el hogar",
+    w14: "Cada uno añade lo que falta, varios artículos a la vez. En la tienda se marcan, y la lista se actualiza para los demás en unos segundos.",
+    w15: "Mi agenda",
+    w16: "Tu agenda de Google, Apple u Outlook en Lucien",
+    w17: "Tus citas aparecen junto a las actividades de los niños y los vencimientos. Lucien lee tu agenda sin escribir nunca en ella, y tú eliges si el resto del hogar las ve.",
     w1: "Inicio", w2: "Su inicio, a la carta", w3: "Una pregunta a Lucien, lo que hay que hacer hoy y luego sus secciones. Conserve las que usa, quite las demás, añada una el día que la necesite. «Preguntar a Lucien» siempre está a mano.", w4: "Imprevistos", w5: "El día que todo va mal, los pasos a seguir", w6: "Cartera perdida, daños por agua, accidente, hospitalización: qué hacer, en orden, con sus números de contrato, los plazos que respetar y a quién llamar.", w7: "Grandes momentos", w8: "Mudanza, nacimiento, boda", w9: "Elija lo que ocurre y su fecha: cada trámite llega a su agenda en el momento justo, vinculado a sus contratos, con las cartas listas.", w10: "<b>Sus documentos de identidad, fuera de la IA</b><span>Pasaporte, DNI, permiso de conducir: archivados sin que los lea la IA, salvo que usted lo autorice. Incluso puede leerlo todo sin IA. <a href=\"ou-vont-vos-donnees.html\">Adónde van sus datos</a></span>", w11: "Todo sobre el acceso de los despachos (en francés)",
     zc1: "Asesores contables",
     ovd: "Adónde van sus datos",
@@ -175,6 +187,12 @@ window.LUCIEN_I18N = {
     nq7: "¿Lucien me ayuda con una mudanza o un nacimiento?", nq8: "Sí. En «Situaciones de la vida», elige lo que ocurre y su fecha: mudanza, nacimiento, boda o pareja de hecho, separación, fallecimiento de un familiar, coche nuevo, pérdida de empleo, compra de una vivienda, préstamo hipotecario, un hijo que se va a estudiar, jubilación. Cada trámite llega a tu agenda en la fecha adecuada, vinculado a tus contratos, con las cartas listas: cambio de dirección, preaviso al arrendador.",
   },
   it: {
+    w12: "Spesa",
+    w13: "Una lista della spesa per tutta la famiglia",
+    w14: "Ognuno aggiunge ciò che manca, più articoli alla volta. Al negozio si spuntano, e la lista si aggiorna per gli altri in pochi secondi.",
+    w15: "La mia agenda",
+    w16: "La tua agenda Google, Apple o Outlook in Lucien",
+    w17: "I tuoi appuntamenti compaiono accanto alle attività dei figli e alle scadenze. Lucien legge la tua agenda senza mai scriverci, e sei tu a scegliere se il resto della famiglia li vede.",
     w1: "Home", w2: "La tua home, à la carte", w3: "Una domanda a Lucien, le cose da fare oggi, poi le tue sezioni. Tieni quelle che ti servono, togli le altre, aggiungine una il giorno in cui ti serve. «Chiedi a Lucien» è sempre a portata di mano.", w4: "Imprevisti", w5: "Il giorno in cui va tutto storto, i passi da seguire", w6: "Portafoglio perso, danni da acqua, incidente, ricovero: cosa fare, in ordine, con i tuoi numeri di contratto, le scadenze da rispettare e chi chiamare.", w7: "Grandi momenti", w8: "Trasloco, nascita, matrimonio", w9: "Scegli cosa succede e quando: ogni pratica arriva nella tua agenda al momento giusto, collegata ai tuoi contratti, con le lettere pronte.", w10: "<b>I tuoi documenti d'identità lontani dall'IA</b><span>Passaporto, carta d'identità, patente: archiviati senza essere letti dall'IA, salvo tua autorizzazione. Puoi persino leggere tutto senza IA. <a href=\"ou-vont-vos-donnees.html\">Dove vanno i tuoi dati</a></span>", w11: "Tutto sull'accesso per gli studi contabili (in francese)",
     zc1: "Commercialisti",
     ovd: "Dove vanno i tuoi dati",
@@ -262,6 +280,12 @@ window.LUCIEN_I18N = {
     nq7: "Lucien mi aiuta con un trasloco o una nascita?", nq8: "Sì. In «Situazioni di vita», scegli cosa succede e la data: trasloco, nascita, matrimonio o unione civile, separazione, lutto in famiglia, auto nuova, perdita del lavoro, acquisto di una casa, mutuo, un figlio che parte per studiare, pensione. Ogni pratica arriva nella tua agenda alla data giusta, collegata ai tuoi contratti, con le lettere pronte: cambio di indirizzo, disdetta al proprietario.",
   },
   el: {
+    w12: "Ψώνια",
+    w13: "Μία λίστα για τα ψώνια όλου του σπιτιού",
+    w14: "Ο καθένας προσθέτει ό,τι λείπει, πολλά είδη μαζί. Στο κατάστημα τα τσεκάρετε, και η λίστα ενημερώνεται για τους άλλους σε λίγα δευτερόλεπτα.",
+    w15: "Το ημερολόγιό μου",
+    w16: "Το ημερολόγιό σας Google, Apple ή Outlook στο Lucien",
+    w17: "Τα ραντεβού σας εμφανίζονται δίπλα στις δραστηριότητες των παιδιών και τις προθεσμίες. Το Lucien διαβάζει το ημερολόγιό σας χωρίς ποτέ να γράφει σε αυτό, και εσείς επιλέγετε αν τα βλέπει το υπόλοιπο σπίτι.",
     w1: "Αρχική", w2: "Η αρχική σας οθόνη, όπως τη θέλετε", w3: "Μια ερώτηση στον Lucien, ό,τι πρέπει να γίνει σήμερα και μετά οι ενότητές σας. Κρατήστε όσες χρησιμοποιείτε, αφαιρέστε τις άλλες, προσθέστε μία όταν τη χρειαστείτε. Το «Ρωτήστε τον Lucien» είναι πάντα δίπλα σας.", w4: "Δύσκολες στιγμές", w5: "Τη μέρα που όλα πάνε στραβά, τα βήματα", w6: "Χαμένο πορτοφόλι, ζημιά από νερό, ατύχημα, νοσηλεία: τι να κάνετε, με τη σειρά, με τους αριθμούς των συμβολαίων σας, τις προθεσμίες και ποιον να καλέσετε.", w7: "Μεγάλες στιγμές", w8: "Μετακόμιση, γέννηση, γάμος", w9: "Επιλέξτε τι συμβαίνει και πότε: κάθε διαδικασία μπαίνει στο ημερολόγιό σας την κατάλληλη στιγμή, συνδεδεμένη με τα συμβόλαιά σας, με τις επιστολές έτοιμες.", w10: "<b>Τα έγγραφα ταυτότητας μακριά από την ΤΝ</b><span>Διαβατήριο, ταυτότητα, δίπλωμα: αρχειοθετούνται χωρίς να τα διαβάσει η ΤΝ, εκτός αν το επιτρέψετε. Μπορείτε ακόμη να τα διαβάζετε όλα χωρίς ΤΝ. <a href=\"ou-vont-vos-donnees.html\">Πού πηγαίνουν τα δεδομένα σας</a></span>", w11: "Όλα για την πρόσβαση των λογιστικών γραφείων (στα γαλλικά)",
     zc1: "Λογιστές",
     ovd: "Πού πηγαίνουν τα δεδομένα σας",
@@ -636,6 +660,12 @@ window.LUCIEN_I18N = {
     nq8: "Ναι. Στις «Καταστάσεις ζωής», επιλέξτε τι συμβαίνει και πότε: μετακόμιση, γέννηση, γάμος ή σύμφωνο συμβίωσης, χωρισμός, απώλεια συγγενή, νέο αυτοκίνητο, απώλεια εργασίας, αγορά κατοικίας, στεγαστικό δάνειο, παιδί που φεύγει για σπουδές, σύνταξη. Κάθε βήμα μπαίνει στο ημερολόγιό σας την κατάλληλη ημερομηνία, συνδεδεμένο με τις συμβάσεις σας, με τις επιστολές έτοιμες: αλλαγή διεύθυνσης, καταγγελία μίσθωσης στον ιδιοκτήτη."
   },
   ar: {
+    w12: "التسوّق",
+    w13: "قائمة تسوّق واحدة للعائلة كلها",
+    w14: "يضيف كل فرد ما ينقص، عدة أصناف دفعة واحدة. في المتجر تُؤشَّر الأصناف، وتتحدّث القائمة عند الآخرين خلال ثوانٍ.",
+    w15: "تقويمي",
+    w16: "تقويمك على Google أو Apple أو Outlook داخل Lucien",
+    w17: "تظهر مواعيدك بجانب أنشطة الأطفال والمواعيد النهائية. يقرأ Lucien تقويمك دون أن يكتب فيه أبداً، وأنت تختار إن كان باقي أفراد العائلة يرونها.",
     w1: "الرئيسية", w2: "شاشتك الرئيسية كما تريدها", w3: "سؤال إلى لوسيان، وما يجب فعله اليوم، ثم أقسامك. احتفظ بما تستعمله، واحذف الباقي، وأضف قسمًا يوم تحتاجه. «اسأل لوسيان» في متناول يدك دائمًا.", w4: "الطوارئ", w5: "يوم تسوء الأمور، الخطوات اللازمة", w6: "محفظة ضائعة، تسرّب مياه، حادث، دخول المستشفى: ماذا تفعل بالترتيب، مع أرقام عقودك والمهل الواجب احترامها ومن تتصل به.", w7: "اللحظات الكبرى", w8: "انتقال، ولادة، زواج", w9: "اختر ما سيحدث وتاريخه: تصل كل خطوة إلى أجندتك في الوقت المناسب، مرتبطة بعقودك، مع الرسائل جاهزة.", w10: "<b>وثائق هويتك بعيدًا عن الذكاء الاصطناعي</b><span>جواز السفر، بطاقة الهوية، رخصة القيادة: تُحفظ دون أن يقرأها الذكاء الاصطناعي، إلا إذا سمحت بذلك. ويمكنك قراءة كل شيء دون ذكاء اصطناعي. <a href=\"ou-vont-vos-donnees.html\">أين تذهب بياناتك</a></span>", w11: "كل شيء عن وصول مكاتب المحاسبة (بالفرنسية)",
     zc1: "المحاسبون",
     ovd: "أين تذهب بياناتك",
