@@ -2423,7 +2423,374 @@
   "Ranger l'offre et le tableau d'amortissement": "File the offer and the repayment schedule",
   "Lucien suit alors les mensualités dans le budget, le capital restant dû dans le bilan, et la date anniversaire de l'assurance.": "Lucien then follows the repayments in the budget, the outstanding capital in the balance sheet, and the insurance anniversary.",
   "Revoir l'assurance du prêt": "Review the loan insurance",
-  "L'assurance emprunteur peut être changée à tout moment, sans frais : faites jouer la concurrence chaque année.": "Loan insurance can be switched at any time, free of charge: shop around every year."
+  "L'assurance emprunteur peut être changée à tout moment, sans frais : faites jouer la concurrence chaque année.": "Loan insurance can be switched at any time, free of charge: shop around every year.",
+  "Bienvenue chez Lucien": "Welcome to Lucien",
+  "Voici la famille Martin, une famille de démonstration. Je vous fais visiter en deux minutes. Tout se manipule, et rien n'est enregistré.": "Meet the Martins, a demonstration family. I'll show you around in two minutes. You can try everything, and nothing is saved.",
+  "Touchez cette bulle pour avancer.": "Tap this bubble to move on.",
+  "L'accueil va à l'essentiel : une question à Lucien, ce qu'il y a à faire, puis vos rubriques.": "The home screen keeps to the essentials: a question for Lucien, what needs doing, then your sections.",
+  "Vos rubriques, à la carte": "Your sections, your choice",
+  "Chaque foyer compose son accueil : gardez ce qui vous sert, retirez le reste, ajoutez une rubrique quand vous en avez besoin.": "Each household builds its own home screen: keep what you use, remove the rest, add a section when you need it.",
+  "Touchez « Personnaliser ».": "Tap “Customise”.",
+  "Une photo, un PDF, ou plusieurs d'un coup. Un recto verso devient un seul document. Lucien lit tout : dates, montants, coordonnées, références.": "A photo, a PDF, or several at once. Front and back become a single document. Lucien reads everything: dates, amounts, contact details, references.",
+  "Collez le texte d'une facture plus bas, puis « Lire et ranger ».": "Paste the text of a bill below, then “Read and file”.",
+  "Ou par email": "Or by email",
+  "Chaque foyer a son adresse Lucien. Transférez-y une facture ou les photos d'un courrier : le papier est rangé et Lucien vous répond quand c'est fait.": "Each household has its own Lucien address. Forward a bill or photos of a letter to it: the paper is filed and Lucien replies when it's done.",
+  "Tout est classé et se retrouve par organisme, par numéro ou par un mot du document. Les papiers d'identité vont au coffre, chiffrés.": "Everything is sorted and can be found by organisation, by number or by a word in the document. Identity papers go into the vault, encrypted.",
+  "Touchez un papier pour l'ouvrir.": "Tap a paper to open it.",
+  "Payez-vous le bon prix ?": "Are you paying the right price?",
+  "Lucien cherche les offres du moment pour le même service. Chaque prix porte le lien de la page où il a été lu, et Lucien ne touche aucune commission.": "Lucien looks for today's offers for the same service. Every price carries a link to the page it was read on, and Lucien takes no commission.",
+  "Ouvrez un autre contrat et touchez « Chercher moins cher » (fournisseurs inventés dans la démo).": "Open another contract and tap “Find it cheaper” (suppliers are made up in the demo).",
+  "Résilier sans écrire une ligne": "Cancel without writing a line",
+  "La lettre est rédigée avec votre numéro de contrat et l'adresse du service client, puis envoyée en votre nom.": "The letter is written with your contract number and the customer service address, then sent in your name.",
+  "Touchez « Résiliation ».": "Tap “Cancellation”.",
+  "Réclamation, relance, médiateur": "Complaint, reminder, ombudsman",
+  "Ce courrier est resté 16 jours sans réponse : la relance est déjà rédigée. Sans réponse à la relance, Lucien indique le médiateur à saisir.": "This letter has gone unanswered for 16 days: the reminder is already written. If the reminder gets no answer, Lucien tells you which ombudsman to contact.",
+  "Touchez « Relire la relance », ou « Réclamation » pour contester autre chose.": "Tap “Review the reminder”, or “Complaint” to dispute something else.",
+  "Les échéances des papiers et les activités de chacun au même endroit, avec le rappel avant la date limite.": "Deadlines from your papers and everyone's activities in one place, with a reminder before the due date.",
+  "Passez de la journée à la semaine, puis au mois.": "Switch from the day to the week, then to the month.",
+  "Chaque personne du foyer a sa page : sa semaine, ses papiers, ce qui arrive, ce qu'elle coûte.": "Everyone in the household has a page: their week, their papers, what's coming up, what they cost.",
+  "Touchez un visage.": "Tap a face.",
+  "Argent de poche": "Pocket money",
+  "La cagnotte de l'ado se tient toute seule : l'argent de poche s'ajoute chaque semaine, les dépenses se notent, les missions rapportent un peu plus, et un objectif montre le chemin parcouru.": "The teenager's kitty keeps itself: pocket money is added every week, spending is noted, chores earn a little extra, and a goal shows how far they've come.",
+  "Touchez « + 5 € » sur l'objectif, ou « C'est fait » sur une mission.": "Tap “+ €5” on the goal, or “Done” on a chore.",
+  "Vos vraies dépenses, et les économies faciles classées par gain : abonnements oubliés, hausses silencieuses, doublons, frais évitables. Chaque alerte a son bouton pour agir.": "Your real spending, and easy savings ranked by what they're worth: forgotten subscriptions, silent price rises, duplicates, avoidable fees. Every alert has a button to act on it.",
+  "Les comptes du foyer tenus comme par un expert-comptable : compte de résultat, prévisionnel, patrimoine net, ratios.": "The household accounts as a chartered accountant would keep them: income statement, forecast, net worth, ratios.",
+  "Bulletins de salaire contrôlés, cumul imposable, et pour les indépendants les cotisations et les éléments de la déclaration.": "Payslips checked, taxable year-to-date, and for the self-employed, contributions and the figures for the tax return.",
+  "Loyers rapprochés de la banque, impayés, quittances, révision du loyer, rentabilité de chaque bien.": "Rents matched with the bank, arrears, rent receipts, rent reviews, the return on each property.",
+  "Location, CAF, école, prêt, passeport : Lucien rassemble les pièces, signale celles qui manquent et en fait un seul fichier.": "Renting, family benefits, school, a loan, a passport: Lucien gathers the documents, flags the missing ones and makes a single file.",
+  "Déménagement, naissance, mariage, séparation, décès d'un proche : la liste des démarches, dans l'ordre, avec les papiers déjà rangés.": "Moving house, a birth, a wedding, a separation, a bereavement: the list of steps, in order, with the papers already filed.",
+  "Le point du dimanche soir : les échéances, l'agenda de la famille, le geste qui rapporte et un conseil.": "The Sunday evening round-up: deadlines, the family calendar, the move that pays off and a tip.",
+  "Claude ou ChatGPT peuvent consulter vos papiers pour vous répondre. Si vous l'autorisez, ils peuvent aussi ranger un papier ou noter un rappel ; jamais supprimer ni envoyer.": "Claude or ChatGPT can look at your papers to answer you. If you allow it, they can also file a paper or note a reminder; never delete or send anything.",
+  "Et maintenant, avec vos papiers ?": "Now, with your own papers?",
+  "Vous avez fait le tour. Continuez à explorer librement la démonstration, ou rejoignez la liste d'attente pour essayer Lucien avec vos vrais papiers.": "That's the tour. Keep exploring the demonstration freely, or join the waiting list to try Lucien with your real papers.",
+  "Visite guidée": "Guided tour",
+  "Visite guidée de la démonstration": "Guided tour of the demonstration",
+  "Quitter la visite": "Leave the tour",
+  "‹ Précédent": "‹ Back",
+  "Suivant ›": "Next ›",
+  "Rejoindre la liste d'attente": "Join the waiting list",
+  "Démonstration": "Demonstration",
+  ": famille fictive, rien n'est enregistré.": ": a fictional family, nothing is saved.",
+  "Essayer avec mes papiers": "Try it with my papers",
+  "« Où est mon contrat d'assurance ? »": "“Where's my insurance contract?”",
+  "À faire": "To do",
+  "Rien à l'horizon. Ajoutez un papier : Lucien repère les dates et crée les rappels.": "Nothing on the horizon. Add a paper: Lucien spots the dates and creates the reminders.",
+  "Lecture incertaine : confirmez les dates et le montant": "Uncertain reading: confirm the dates and the amount",
+  "La journée de la famille": "The family's day",
+  "Lucien a remarqué": "Lucien noticed",
+  "Mettre de côté": "Set aside",
+  "Voir le papier": "See the paper",
+  "Vérifier": "Check",
+  "Voir la fin de mois": "See the end of the month",
+  "Personnaliser": "Customise",
+  "Chercher moins cher": "Find it cheaper",
+  "Relire la relance": "Review the reminder",
+  "Tout ce que vous avez rangé, à retrouver d'un mot": "Everything you've filed, found with a word",
+  "rangé": "filed",
+  "rangés": "filed",
+  "Ajoutez le premier": "Add the first one",
+  "Les échéances et les activités de chacun": "Deadlines and everyone's activities",
+  "Rien à venir": "Nothing coming up",
+  "Vos dépenses et les économies faciles": "Your spending and easy savings",
+  "La page de chaque personne du foyer": "A page for each person in the household",
+  "Le point de la semaine : échéances, agenda, le geste qui rapporte": "The week's round-up: deadlines, calendar, the move that pays off",
+  "La cagnotte des enfants, leurs objectifs et leurs missions": "The children's kitties, their goals and their chores",
+  "Location, prêt, passeport : les pièces rassemblées": "Renting, a loan, a passport: the documents gathered",
+  "Portefeuille perdu, dégât des eaux, accident : quoi faire, dans l'ordre": "Lost wallet, water damage, an accident: what to do, in order",
+  "Déménagement, naissance, mariage : chaque démarche à la bonne date": "Moving house, a birth, a wedding: every step on the right date",
+  "Qui a payé quoi, et qui doit combien": "Who paid for what, and who owes how much",
+  "Résultat, bilan, prévisionnel, ratios": "Income statement, balance sheet, forecast, ratios",
+  "Bulletins de salaire, revenus d'activité, 2035": "Payslips, business income, form 2035",
+  "Loyers, quittances, révision, impôts": "Rents, receipts, reviews, taxes",
+  "Claude ou ChatGPT consultent vos papiers, si vous l'autorisez": "Claude or ChatGPT look at your papers, if you allow it",
+  "Liste de courses": "Shopping list",
+  "Une liste pour tout le foyer, cochée en magasin": "One list for the whole household, ticked off in the shop",
+  "Mon agenda perso": "My own calendar",
+  "Google, Apple ou Outlook dans l'agenda de Lucien": "Google, Apple or Outlook in Lucien's calendar",
+  "Terminé": "Done",
+  "Toutes les rubriques sont déjà sur votre accueil.": "All the sections are already on your home screen.",
+  "Gardez ce qui vous sert. Une rubrique retirée n'efface rien : elle revient par « Ajouter ».": "Keep what you use. Removing a section deletes nothing: it comes back with “Add”.",
+  "Ajouter une rubrique": "Add a section",
+  "Offres trouvées": "Offers found",
+  "Recherche terminée": "Search finished",
+  ". Je peux chercher sur le web les offres du moment pour le même service, et vous dire s'il y a mieux.": ". I can search the web for today's offers for the same service, and tell you if there's something better.",
+  "La recherche fait partie de la formule complète.": "Searching is part of the full plan.",
+  "Je cherche les offres du moment…": "Looking for today's offers…",
+  "Je lis les sites des fournisseurs et les références officielles. Comptez une minute, vous pouvez rester sur cette page.": "I'm reading suppliers' websites and the official references. Allow a minute; you can stay on this page.",
+  "Jusqu'à": "Up to",
+  "Rien de nettement moins cher trouvé": "Nothing clearly cheaper found",
+  "Référence officielle :": "Official reference:",
+  "Voir l'offre sur": "See the offer on",
+  "Recherche du": "Search of",
+  "par mois payés aujourd'hui. Prix lus sur les pages citées : vérifiez-les avant de vous engager. Lucien ne touche aucune commission.": "a month paid today. Prices read on the pages cited: check them before you commit. Lucien takes no commission.",
+  "Pages consultées (": "Pages read (",
+  "Pour changer : la lettre de résiliation est prête juste en dessous, dans « Courrier prêt à envoyer ».": "To switch: the cancellation letter is ready just below, in “Letter ready to send”.",
+  "Chercher à nouveau": "Search again",
+  "Une seule liste pour tout le foyer : ce que l'un ajoute, l'autre le voit en magasin.": "A single list for the whole household: what one adds, the other sees in the shop.",
+  "La liste est vide. Écrivez ce qui manque : plusieurs articles d'un coup, séparés par des virgules.": "The list is empty. Write what's missing: several items at once, separated by commas.",
+  "À acheter": "To buy",
+  "Tout est dans le panier.": "Everything is in the trolley.",
+  "Dans le panier": "In the trolley",
+  "Tous ceux qui ont accès au foyer voient et modifient la même liste.": "Everyone with access to the household sees and edits the same list.",
+  "Ajouter à la liste": "Add to the list",
+  "Lait, pain, 2 avocats…": "Milk, bread, 2 avocados…",
+  "Sur un ordinateur, ouvrez Google Agenda.": "On a computer, open Google Calendar.",
+  "À gauche, sous « Mes agendas », passez sur votre agenda, puis ⋮ et « Paramètres et partage ».": "On the left, under “My calendars”, hover over your calendar, then ⋮ and “Settings and sharing”.",
+  "Dans « Intégrer l'agenda », copiez l'« Adresse secrète au format iCal ».": "Under “Integrate calendar”, copy the “Secret address in iCal format”.",
+  "Avec un compte Google d'entreprise, l'administrateur a pu désactiver cette adresse.": "With a work Google account, the administrator may have turned this address off.",
+  "Sur l'iPhone, ouvrez Calendrier et touchez « Calendriers » en bas.": "On the iPhone, open Calendar and tap “Calendars” at the bottom.",
+  "Touchez ⓘ à côté de votre calendrier iCloud.": "Tap ⓘ next to your iCloud calendar.",
+  "Activez « Calendrier public », puis « Envoyer le lien » et copiez-le.": "Turn on “Public Calendar”, then “Share Link” and copy it.",
+  "Un calendrier public peut être lu par toute personne qui a le lien : ne le donnez qu'à Lucien.": "A public calendar can be read by anyone who has the link: give it to Lucien only.",
+  "Ouvrez Outlook sur le web (outlook.com ou Microsoft 365).": "Open Outlook on the web (outlook.com or Microsoft 365).",
+  "Paramètres ⚙, « Calendrier », puis « Calendriers partagés ».": "Settings ⚙, “Calendar”, then “Shared calendars”.",
+  "Sous « Publier un calendrier », choisissez votre calendrier et « Peut afficher tous les détails », touchez « Publier », puis copiez le lien ICS.": "Under “Publish a calendar”, choose your calendar and “Can view all details”, tap “Publish”, then copy the ICS link.",
+  "Agenda relié": "Calendar linked",
+  "Votre agenda Google, Apple ou Outlook dans l'agenda de Lucien, à côté des activités des enfants et des échéances.": "Your Google, Apple or Outlook calendar in Lucien's calendar, next to the children's activities and the deadlines.",
+  "Vos agendas reliés": "Your linked calendars",
+  "Voir l'agenda": "See the calendar",
+  "C'est l'agenda de": "This is the calendar of",
+  "Personne en particulier": "No one in particular",
+  "Montrer ces rendez-vous au reste du foyer": "Show these appointments to the rest of the household",
+  "Relire maintenant": "Read it again now",
+  "Agenda relu": "Calendar read again",
+  "Agenda retiré": "Calendar removed",
+  "Partagé par une autre personne du foyer.": "Shared by someone else in the household.",
+  "Relier un autre agenda": "Link another calendar",
+  "Relier votre agenda": "Link your calendar",
+  "Le lien de votre agenda": "Your calendar's link",
+  "https://… ou webcal://…": "https://… or webcal://…",
+  "Lecture de l'agenda…": "Reading the calendar…",
+  "Relier cet agenda": "Link this calendar",
+  "Ce que fait Lucien": "What Lucien does",
+  "Il lit votre agenda, sans jamais y écrire ni vous demander de mot de passe.": "It reads your calendar, without ever writing to it or asking for a password.",
+  "Il le relit toutes les 30 minutes environ, quand vous ouvrez l'agenda.": "It reads it again about every 30 minutes, when you open the calendar.",
+  "Par défaut, vous seul voyez vos rendez-vous. Cochez « Montrer au reste du foyer » pour les partager.": "By default, only you see your appointments. Tick “Show to the rest of the household” to share them.",
+  "Le lien est gardé chiffré et ne vous est jamais réaffiché. Rien n'est envoyé à une IA.": "The link is stored encrypted and never shown again. Nothing is sent to an AI.",
+  "Votre agenda": "Your calendar",
+  "Votre agenda perso dans Lucien": "Your own calendar in Lucien",
+  "Vos rendez-vous Google, Apple ou Outlook à côté des activités des enfants.": "Your Google, Apple or Outlook appointments next to the children's activities.",
+  "Apple Calendrier": "Apple Calendar",
+  "jamais": "never",
+  "à l'instant": "just now",
+  "Avance à rembourser": "Advance to pay back",
+  "Disponible": "Available",
+  "mis de côté ·": "set aside ·",
+  "en tout": "in all",
+  "Pas d'argent de poche régulier pour l'instant": "No regular pocket money for now",
+  "a fini une mission": "finished a chore",
+  "Mission non validée": "Chore not confirmed",
+  "Pas cette fois": "Not this time",
+  "− Une dépense": "− Spending",
+  "+ Un bonus": "+ A bonus",
+  "Une retenue": "A deduction",
+  "Un montant et un mot d'explication, s'il vous plaît": "An amount and a word of explanation, please",
+  "C'est noté": "Noted",
+  "Le rythme": "How often",
+  "Montant en € (0 pour arrêter)": "Amount in € (0 to stop)",
+  "Montant en €": "Amount in €",
+  "Indiquez un montant": "Enter an amount",
+  "Argent de poche réglé": "Pocket money set",
+  "Argent de poche arrêté": "Pocket money stopped",
+  "Chaque semaine": "Every week",
+  "Chaque mois": "Every month",
+  "Objectifs": "Goals",
+  "Un casque, un concert, un vélo :": "Headphones, a concert, a bike:",
+  "met de côté petit à petit et voit le chemin parcouru.": "sets money aside little by little and sees how far they've come.",
+  "C'est acheté": "It's bought",
+  "Compléter": "Top up",
+  "Tout le disponible": "Everything available",
+  "Rien de disponible à mettre de côté pour l'instant.": "Nothing available to set aside for now.",
+  "Tout reprendre": "Take it all back",
+  "Objectif retiré": "Goal removed",
+  "Pour quoi ? (casque, concert…)": "What for? (headphones, a concert…)",
+  "Prix en €": "Price in €",
+  "Un nom et un prix, s'il vous plaît": "A name and a price, please",
+  "Objectif ajouté": "Goal added",
+  "Missions payées": "Paid chores",
+  "Tondre la pelouse, laver la voiture, garder le petit frère : un coup de main qui rapporte un peu plus.": "Mowing the lawn, washing the car, babysitting a little brother: a helping hand that earns a little extra.",
+  "Quelle mission ?": "Which chore?",
+  "Payée combien, en € ?": "Paid how much, in €?",
+  "Un nom et un montant, s'il vous plaît": "A name and an amount, please",
+  "Mission ajoutée": "Chore added",
+  "Le carnet": "The record",
+  "ce mois : +": "this month: +",
+  "Rien pour l'instant. Les lignes apparaîtront ici, la plus récente en haut.": "Nothing yet. Lines will appear here, the most recent at the top.",
+  "Ligne effacée": "Line deleted",
+  "Lucien ne déplace pas d'argent : il tient le compte de ce que vous gardez pour": "Lucien doesn't move any money: it keeps count of what you hold for",
+  ". Quand vous lui donnez de l'argent ou qu'il paie avec, notez une dépense.": ". When you hand over money or they pay with it, note a spending.",
+  "Lien copié : envoyez-le à": "Link copied: send it to",
+  "Donnez à": "Give",
+  "un lien vers sa cagnotte, à garder sur son téléphone : il ou elle voit ce qui est disponible, met de côté pour ses objectifs et signale une mission finie, que vous validez. Sans compte ni mot de passe, et sans rien voir d'autre du foyer.": "a link to their kitty, to keep on their phone: they see what's available, set money aside for their goals and report a finished chore, which you confirm. No account or password, and nothing else of the household is visible.",
+  "a son lien. Il ne donne accès qu'à sa cagnotte. Si le téléphone est perdu ou le lien partagé, faites-en un nouveau : l'ancien cesse de marcher.": "has their link. It only opens their kitty. If the phone is lost or the link is shared, make a new one: the old one stops working.",
+  "Envoyer le lien à": "Send the link to",
+  "Nouveau lien : l'ancien ne marche plus": "New link: the old one no longer works",
+  "Nouveau lien": "New link",
+  "Lien retiré": "Link removed",
+  "d'avance à rembourser": "advance to pay back",
+  "disponibles": "available",
+  "1 mission à valider": "1 chore to confirm",
+  "Mettre en place": "Set up",
+  "Tu peux dépenser": "You can spend",
+  "Mes objectifs": "My goals",
+  "Mes missions": "My chores",
+  "Mon carnet": "My record",
+  "Pas encore d'objectif. Demande à tes parents d'en ajouter un : un casque, un concert, un vélo…": "No goal yet. Ask your parents to add one: headphones, a concert, a bike…",
+  "Objectif atteint ! Montre-le à tes parents.": "Goal reached! Show your parents.",
+  "Plus rien de disponible à mettre de côté.": "Nothing left to set aside.",
+  "Pas de mission pour l'instant.": "No chores for now.",
+  "En attente de tes parents": "Waiting for your parents",
+  "J'ai fini": "I've finished",
+  "Envoyé à tes parents": "Sent to your parents",
+  "Rien pour l'instant.": "Nothing yet.",
+  "Repris": "Taken back",
+  "Ce sont tes parents qui gardent l'argent : Lucien tient le compte. Garde ce lien pour toi, et ajoute la page à ton écran d'accueil pour la retrouver.": "Your parents hold the money: Lucien keeps the count. Keep this link to yourself, and add the page to your home screen to find it again.",
+  "Oups": "Oops",
+  "Ce lien ne marche plus : demande un nouveau lien à tes parents.": "This link no longer works: ask your parents for a new one.",
+  "Tu n'as plus rien de disponible à mettre de côté.": "You have nothing left to set aside.",
+  "Mission": "Chore",
+  "Bonus": "Bonus",
+  "Retenue": "Deduction",
+  "Dépense": "Spending",
+  "Versement": "Payment",
+  "Argent de poche de la semaine": "This week's pocket money",
+  "Argent de poche du mois": "This month's pocket money",
+  "Texte collé": "Pasted text",
+  "Lecture impossible : réessayez ce papier seul.": "Couldn't read it: try this paper on its own.",
+  "1 papier prêt": "1 paper ready",
+  "Ce fichier est une page du papier au-dessus": "This file is a page of the paper above",
+  "Recto verso ou plusieurs pages ? « + verso » ajoute une photo au même papier.": "Two-sided or several pages? “+ back” adds a photo to the same paper.",
+  "Photos, PDF ou captures d'écran": "Photos, PDFs or screenshots",
+  "Un ou plusieurs à la fois : courriers, factures, contrats, carte d'identité… Pas de document médical : Lucien ne les garde pas.": "One or several at a time: letters, bills, contracts, ID card… No medical documents: Lucien doesn't keep them.",
+  "Choisir des fichiers": "Choose files",
+  "Ajouter des fichiers": "Add files",
+  "Type de papier": "Type of paper",
+  "Facultatif. Si vous savez déjà, dites-le : Lucien range le papier au bon endroit du premier coup.": "Optional. If you already know, say so: Lucien files the paper in the right place first time.",
+  "Ce choix s'applique à tous les papiers de cet envoi.": "This choice applies to every paper in this upload.",
+  "Transférez une facture, ou envoyez les photos d'un courrier, à votre adresse Lucien. Il range le papier et vous répond quand c'est fait.": "Forward a bill, or send photos of a letter, to your Lucien address. It files the paper and replies when it's done.",
+  "Rangé": "Filed",
+  "Voir mes papiers": "See my papers",
+  "Vous pourrez corriger chaque champ extrait avant de le valider.": "You'll be able to correct every field read before confirming it.",
+  "Votre foyer lit ses papiers sans IA : ils ne quittent pas Lucien.": "Your household reads its papers without AI: they don't leave Lucien.",
+  "Pour lire un papier, Lucien l'envoie à un modèle d'IA (Anthropic), qui ne s'en sert pas pour s'entraîner.": "To read a paper, Lucien sends it to an AI model (Anthropic), which doesn't use it for training.",
+  "Pour lire un papier, Lucien l'envoie à un modèle d'IA (Anthropic), qui ne s'en sert pas pour s'entraîner. Une pièce d'identité ? Choisissez « Identité » : elle est rangée sans passer par l'IA.": "To read a paper, Lucien sends it to an AI model (Anthropic), which doesn't use it for training. An identity document? Choose “Identity”: it's filed without going through the AI.",
+  "Où vont vos données": "Where your data goes",
+  "Ex. : MAIF — Avis d'échéance": "E.g.: MAIF — Renewal notice",
+  "Comptes connectés": "Connected accounts",
+  "Chacun ouvre le même foyer sur son téléphone : mêmes papiers, mêmes rappels, même budget.": "Everyone opens the same household on their phone: same papers, same reminders, same budget.",
+  "Vos papiers sont lus avec l'IA": "Your papers are read with AI",
+  "Vos papiers sont lus sans IA": "Your papers are read without AI",
+  "Pièces d'identité lues avec l'IA": "Identity documents read with AI",
+  "Pièces d'identité rangées sans IA": "Identity documents filed without AI",
+  "Le paiement n'est pas passé : rien n'a changé. Vérifiez votre carte dans « Gérer mon abonnement ».": "The payment didn't go through: nothing has changed. Check your card in “Manage my subscription”.",
+  "Accès offert": "Free access",
+  "Tout Lucien et tous les modules pendant l'avant-première, sans carte bancaire.": "All of Lucien and every module during the preview, no card needed.",
+  "s'arrête le": "stops on",
+  "prochaine échéance le": "next payment on",
+  "· paiement en attente : mettez à jour votre carte": "· payment pending: update your card",
+  "Tout Lucien, jusqu'à 6 personnes, sans carte bancaire. Ensuite, choisissez une formule.": "All of Lucien, up to 6 people, no card needed. Then choose a plan.",
+  "Vos papiers et vos échéances restent consultables et exportables. Lucien ne range plus rien de nouveau.": "Your papers and deadlines can still be viewed and exported. Lucien files nothing new.",
+  "mode démo": "demo mode",
+  "Foyer «": "Household “",
+  "résilié": "cancelled",
+  "Passage à Lucien": "Switch to Lucien",
+  ", prévu le": ", planned for",
+  "Changement annulé": "Change cancelled",
+  "Annuler ce changement": "Cancel this change",
+  "Changer de formule": "Change plan",
+  "Choisir une formule": "Choose a plan",
+  "Carte et factures": "Card and invoices",
+  "Chaque formule comprend tout Lucien ; elles diffèrent par le nombre de personnes qui se connectent. Les enfants et parents sans connexion sont illimités.": "Every plan includes all of Lucien; they differ in how many people sign in. Children and relatives who don't sign in are unlimited.",
+  "Une formule plus grande est payée tout de suite, au prorata ; une plus petite ou un autre rythme commence à votre échéance, sans remboursement.": "A bigger plan is paid straight away, pro rata; a smaller one or another billing period starts at your renewal date, without refund.",
+  "Et sans abonnement, après l'essai ?": "And without a subscription, after the trial?",
+  "Les rappels d'échéances continuent (notifications)": "Deadline reminders continue (notifications)",
+  "Gérer la famille": "Manage the family",
+  "Lucien au quotidien": "Lucien day to day",
+  "Transférez une facture ou envoyez les photos d'un courrier à votre adresse Lucien : il range le papier, crée ses rappels et vous répond quand c'est fait.": "Forward a bill or send photos of a letter to your Lucien address: it files the paper, creates its reminders and replies when it's done.",
+  "Votre adresse personnelle arrive bientôt. En attendant, ajoutez vos papiers avec le bouton +.": "Your personal address is coming soon. Meanwhile, add your papers with the + button.",
+  "Une adresse personnelle pour transférer vos papiers, avec une formule.": "A personal address to forward your papers to, with a plan.",
+  "Retirer l'option assistant ? Elle reste ouverte jusqu'à votre échéance, sans remboursement.": "Remove the assistant option? It stays open until your renewal date, without refund.",
+  "Connecteur Claude ou ChatGPT": "Claude or ChatGPT connector",
+  "Votre assistant IA consulte vos papiers et peut en ajouter": "Your AI assistant looks at your papers and can add some",
+  "Votre assistant IA consulte vos papiers en lecture seule": "Your AI assistant looks at your papers, read-only",
+  "; la banque n'est jamais lue, chaque accès est journalisé.": "; the bank is never read, every access is logged.",
+  "À coller dans Claude ou ChatGPT. Gardez-la pour vous : elle ouvre vos papiers. Pour un outil avec en-tête d'autorisation (Claude Desktop, Cursor) :": "To paste into Claude or ChatGPT. Keep it to yourself: it opens your papers. For a tool with an authorization header (Claude Desktop, Cursor):",
+  "Le tuto": "The tutorial",
+  "Sécurité": "Security",
+  "Papiers chiffrés": "Encrypted papers",
+  "Vos fichiers sont chiffrés sur nos serveurs, en Europe (AES-256).": "Your files are encrypted on our servers, in Europe (AES-256).",
+  "Identité, santé, impôts et banque s'ouvrent après une vérification. L'assistant IA connecté n'en voit jamais les numéros.": "Identity, health, tax and bank papers open after a check. The connected AI assistant never sees their numbers.",
+  "Journal des accès": "Access log",
+  "Qui a ouvert quel papier du coffre, et quand. Les accès de l'assistant IA connecté y sont aussi notés côté connecteur.": "Who opened which paper in the vault, and when. The connected AI assistant's access is logged too, on the connector side.",
+  "Vos données et l'IA": "Your data and AI",
+  "Lire mes papiers avec l'IA": "Read my papers with AI",
+  "Pour lire un papier, Lucien l'envoie à un modèle d'IA (Anthropic), qui n'a pas le droit de s'en servir pour s'entraîner et l'efface sous 30 jours. Désactivé, vos papiers ne quittent plus Lucien : ils sont lus sur place, moins bien, et vous complétez les champs.": "To read a paper, Lucien sends it to an AI model (Anthropic), which isn't allowed to train on it and deletes it within 30 days. Turned off, your papers no longer leave Lucien: they're read on the spot, less well, and you fill in the fields.",
+  "Lire aussi mes pièces d'identité avec l'IA": "Also read my identity documents with AI",
+  "Désactivé par défaut : passeport, carte d'identité, permis sont rangés sans passer par l'IA, et vous indiquez la date d'expiration. Pour qu'un papier soit reconnu à coup sûr, choisissez « Identité » en l'ajoutant.": "Off by default: passports, ID cards and driving licences are filed without going through the AI, and you enter the expiry date. To make sure a paper is recognised, choose “Identity” when you add it.",
+  ": qui héberge, qui lit, combien de temps.": ": who hosts, who reads, for how long.",
+  "Aide et données": "Help and data",
+  "Une question, un souci, une idée": "A question, a problem, an idea",
+  "Réponse par email sous 48 h ouvrées": "Answer by email within 2 working days",
+  ", ou tout de suite avec « Demander à Lucien »": ", or right away with “Ask Lucien”",
+  "Écrire": "Write",
+  "Hébergé en Europe · connexion chiffrée · vos données ne sont jamais revendues.": "Hosted in Europe · encrypted connection · your data is never sold.",
+  "Quelque chose ne marche pas": "Something isn't working",
+  "Connexion à ma banque": "Connection to my bank",
+  "Abonnement, facture, résiliation": "Subscription, invoice, cancellation",
+  "Une idée, une suggestion": "An idea, a suggestion",
+  "appli installée": "installed app",
+  "dans le navigateur": "in the browser",
+  "Écrivez quelques mots, s'il vous plaît": "Write a few words, please",
+  "Écrire à l'équipe Lucien": "Write to the Lucien team",
+  "Message bien reçu, merci.": "Message received, thank you.",
+  "Démonstration : le message n'est pas envoyé. Dans l'appli, il arrive directement à l'équipe.": "Demonstration: the message isn't sent. In the app, it goes straight to the team.",
+  "C'est à propos de": "It's about",
+  "Astuce : la plupart des soucis de connexion se règlent en reconnectant la banque (Budget, puis votre banque). Dites-nous quelle banque et ce qui s'affiche.": "Tip: most connection problems are solved by reconnecting the bank (Budget, then your bank). Tell us which bank and what you see.",
+  "Vous pouvez résilier vous-même dans « Votre formule », plus haut. Pour une facture, « Gérer mon abonnement ».": "You can cancel yourself in “Your plan”, above. For an invoice, “Manage my subscription”.",
+  "Ce que vous faisiez, ce qui s'est passé, ce que vous attendiez": "What you were doing, what happened, what you expected",
+  "Écrivez-nous ici": "Write to us here",
+  "Joindre les infos techniques pour aller plus vite": "Attach technical details to speed things up",
+  "Vos papiers et vos opérations ne sont jamais joints. Nous répondons à votre adresse email": "Your papers and transactions are never attached. We reply to your email address",
+  "Mettre à jour l'application": "Update the app",
+  ", la plus récente": ", the latest",
+  "Rechargement de la dernière version…": "Loading the latest version…",
+  "Mois précédent": "Previous month",
+  "Mois suivant": "Next month",
+  "Rien de prévu ce jour-là.": "Nothing planned that day.",
+  "Ouvrir la journée": "Open the day",
+  "Toute la semaine de la famille": "The family's whole week",
+  "La journée": "The day",
+  "Jour précédent": "Previous day",
+  "Jour suivant": "Next day",
+  "Semaine précédente": "Previous week",
+  "Semaine suivante": "Next week",
+  "Afficher l'agenda de": "Show the calendar of",
+  "Jour de la semaine": "Day of the week",
+  "À ne pas oublier": "Don't forget",
+  "Journée": "Day",
+  "Rien de prévu": "Nothing planned",
+  "Ajoutez les activités de chacun (sport, musique, garde, cantine) avec le jour et l'heure : elles se placent ici toutes seules.": "Add everyone's activities (sport, music, childcare, canteen) with the day and time: they fall into place here by themselves.",
+  "dans la semaine": "in the week",
+  "cette semaine": "this week",
+  "Journée libre : rien de prévu.": "A free day: nothing planned.",
+  "Proposer": "Suggest",
+  "Proposée à tes parents": "Suggested to your parents",
+  "Proposé à tes parents": "Suggested to your parents",
+  "Pas de mission pour l'instant. Propose à tes parents un coup de main, avec ce que tu demandes pour le faire.": "No chores for now. Suggest a helping hand to your parents, with what you'd ask for doing it.",
+  "Quelle mission ? (laver la voiture…)": "Which chore? (washing the car…)",
+  "Combien tu demandes, en € ?": "How much do you ask, in €?",
+  "Une mission et un montant, s'il te plaît": "A chore and an amount, please",
+  "Accepter": "Accept",
+  "Refuser": "Refuse",
+  "Payée": "Paid",
+  "Montant de la mission en €": "Chore amount in €",
+  "Mission ajoutée à sa liste": "Chore added to their list",
+  "Proposition refusée": "Suggestion declined",
+  "1 demande à voir": "1 request to see",
+  "Tu as déjà beaucoup de demandes en attente : attends la réponse de tes parents.": "You already have lots of requests waiting: wait for your parents' answer.",
+  "Une mission et un montant entre 0 et 200 €.": "A chore and an amount between €0 and €200.",
+  "un lien vers sa cagnotte, à garder sur son téléphone : il ou elle voit ce qui est disponible, met de côté pour ses objectifs, signale une mission finie et en propose de nouvelles, avec leur prix : vous validez. Sans compte ni mot de passe, et sans rien voir d'autre du foyer.": "a link to their kitty, to keep on their phone: they see what's available, set money aside for their goals, report a finished chore and suggest new ones with their price: you confirm. No account or password, and nothing else of the household is visible.",
+  "à gagner": "to save"
  },
  "motifs": [
   [
@@ -4317,6 +4684,294 @@
   [
    "· {0}",
    "· {0}"
+  ],
+  [
+   "{0} : c'est fait",
+   "{0}: done"
+  ],
+  [
+   "{0} papiers à vérifier",
+   "{0} papers to check"
+  ],
+  [
+   "Rien avant 45 jours. Prochaine échéance : {0}, {1}.",
+   "Nothing for 45 days. Next deadline: {0}, {1}."
+  ],
+  [
+   " : {0} par an d'économies repérées",
+   ": {0} a year of savings spotted"
+  ],
+  [
+   "{0} à venir",
+   "{0} coming up"
+  ],
+  [
+   "{0} / mois",
+   "{0} / month"
+  ],
+  [
+   "Vos {0} recherches du mois sont utilisées : elles reviennent le 1er.",
+   "Your {0} searches this month are used: they come back on the 1st."
+  ],
+  [
+   " · {0}/mois",
+   " · {0}/month"
+  ],
+  [
+   "il y a {0} min",
+   "{0} min ago"
+  ],
+  [
+   "il y a {0} h",
+   "{0} h ago"
+  ],
+  [
+   "Ne plus afficher « {0} » dans Lucien ? Votre agenda lui-même n'est pas touché.",
+   "Stop showing “{0}” in Lucien? Your calendar itself isn't touched."
+  ],
+  [
+   "{0} à venir · lu {1}",
+   "{0} coming up · read {1}"
+  ],
+  [
+   "{0} agenda{1} relié{2} : vos rendez-vous s'affichent ici, avec l'icône 🗓️.",
+   "{0} calendar{1} linked: your appointments appear here, with the 🗓️ icon."
+  ],
+  [
+   "le {0} du mois",
+   "on the {0} of the month"
+  ],
+  [
+   "le {0} de chaque mois",
+   "on the {0} of every month"
+  ],
+  [
+   "La cagnotte de {0}. Vous gardez l'argent, Lucien tient le compte.",
+   "{0}'s kitty. You keep the money, Lucien keeps the count."
+  ],
+  [
+   "Prochain argent de poche : {0} {1}",
+   "Next pocket money: {0} {1}"
+  ],
+  [
+   "{0} a fini une mission",
+   "{0} finished a chore"
+  ],
+  [
+   "{0} ajoutés à la cagnotte",
+   "{0} added to the kitty"
+  ],
+  [
+   "{0} a dépensé",
+   "{0} spent"
+  ],
+  [
+   "Un bonus pour {0}",
+   "A bonus for {0}"
+  ],
+  [
+   "{0}. Il s'ajoute tout seul à la cagnotte ce jour-là.",
+   "{0}. It's added to the kitty by itself on that day."
+  ],
+  [
+   "Choisissez un montant et un jour : l'argent de poche de {0} s'ajoutera tout seul à sa cagnotte.",
+   "Choose an amount and a day: {0}'s pocket money will be added to their kitty by itself."
+  ],
+  [
+   "Retirer la mission {0}",
+   "Remove the chore {0}"
+  ],
+  [
+   "Effacer la ligne {0}",
+   "Delete the line {0}"
+  ],
+  [
+   "Ta cagnotte d'argent de poche dans Lucien : {0}",
+   "Your pocket money kitty in Lucien: {0}"
+  ],
+  [
+   "La page de {0}",
+   "{0}'s page"
+  ],
+  [
+   "Créer le lien de {0}",
+   "Create {0}'s link"
+  ],
+  [
+   " · {0} mis de côté",
+   " · {0} set aside"
+  ],
+  [
+   "{0} missions à valider",
+   "{0} chores to confirm"
+  ],
+  [
+   "Un montant, un jour : la cagnotte de {0} se tient toute seule, avec ses dépenses, ses missions et ses objectifs.",
+   "An amount, a day: {0}'s kitty keeps itself, with spending, chores and goals."
+  ],
+  [
+   "Salut {0}",
+   "Hi {0}"
+  ],
+  [
+   "{0} de côté pour {1}",
+   "{0} set aside for {1}"
+  ],
+  [
+   "Encore {0}",
+   "{0} to go"
+  ],
+  [
+   "Reprendre {0}",
+   "Take back {0}"
+  ],
+  [
+   "Retirer les cochés ({0})",
+   "Remove ticked items ({0})"
+  ],
+  [
+   "{0} échéance{1} créée{2}",
+   "{0} deadline{1} created"
+  ],
+  [
+   "{0} papiers prêts",
+   "{0} papers ready"
+  ],
+  [
+   "Lecture {0} sur {1}…",
+   "Reading {0} of {1}…"
+  ],
+  [
+   "Lire et ranger les {0} papiers",
+   "Read and file the {0} papers"
+  ],
+  [
+   "Plan gratuit : {0} lecture{1} par l'IA ce mois-ci. Ensuite, la lecture se fait sans IA et vous complétez les champs.",
+   "Free plan: {0} AI reading{1} this month. After that, papers are read without AI and you fill in the fields."
+  ],
+  [
+   "Votre formule accepte {0} personne{1} connectée{2} ; Tribu va jusqu'à 6.",
+   "Your plan allows {0} signed-in person{1}; Tribe goes up to 6."
+  ],
+  [
+   "C'est noté : Lucien {0} à partir du {1}",
+   "Noted: Lucien {0} from {1}"
+  ],
+  [
+   "C'est fait : Lucien {0}",
+   "Done: Lucien {0}"
+  ],
+  [
+   "Essai gratuit · {0} jour{1}",
+   "Free trial · {0} day{1}"
+  ],
+  [
+   "Passer au paiement {0}",
+   "Switch to {0} billing"
+  ],
+  [
+   "Lucien {0}, paiement {1},",
+   "Lucien {0}, billed {1},"
+  ],
+  [
+   "{0} par mois : vos questions, directement dans Lucien",
+   "{0} a month: your questions, right inside Lucien"
+  ],
+  [
+   "Nous vous répondons par email{0}, sous 48 h ouvrées.",
+   "We'll reply by email{0}, within 2 working days."
+  ],
+  [
+   "Version du {0} disponible. Vos données ne bougent pas.",
+   "Version of {0} available. Your data stays as it is."
+  ],
+  [
+   "Version du {0}{1}.",
+   "Version of {0}{1}."
+  ],
+  [
+   ", {0} échéance{1}",
+   ", {0} deadline{1}"
+  ],
+  [
+   "{0} et {1} autre{2}",
+   "{0} and {1} other{2}"
+  ],
+  [
+   "Environ une minute. {0} recherche{1} sur {2} ce mois-ci. Je ne touche aucune commission.",
+   "About a minute. Search {0} of {2} this month. I take no commission."
+  ],
+  [
+   "{0} demandes à voir",
+   "{0} requests to see"
+  ],
+  [
+   "{0} propose une mission",
+   "{0} suggests a chore"
+  ],
+  [
+   "{0} € sur {1} €",
+   "{0} € of {1} €"
+  ],
+  [
+   "{0} chaque lundi",
+   "{0} every Monday"
+  ],
+  [
+   "{0} chaque lundi. Il s'ajoute tout seul à la cagnotte ce jour-là.",
+   "{0} every Monday. It's added to the kitty by itself on that day."
+  ],
+  [
+   "{0} chaque mardi",
+   "{0} every Tuesday"
+  ],
+  [
+   "{0} chaque mardi. Il s'ajoute tout seul à la cagnotte ce jour-là.",
+   "{0} every Tuesday. It's added to the kitty by itself on that day."
+  ],
+  [
+   "{0} chaque mercredi",
+   "{0} every Wednesday"
+  ],
+  [
+   "{0} chaque mercredi. Il s'ajoute tout seul à la cagnotte ce jour-là.",
+   "{0} every Wednesday. It's added to the kitty by itself on that day."
+  ],
+  [
+   "{0} chaque jeudi",
+   "{0} every Thursday"
+  ],
+  [
+   "{0} chaque jeudi. Il s'ajoute tout seul à la cagnotte ce jour-là.",
+   "{0} every Thursday. It's added to the kitty by itself on that day."
+  ],
+  [
+   "{0} chaque vendredi",
+   "{0} every Friday"
+  ],
+  [
+   "{0} chaque vendredi. Il s'ajoute tout seul à la cagnotte ce jour-là.",
+   "{0} every Friday. It's added to the kitty by itself on that day."
+  ],
+  [
+   "{0} chaque samedi",
+   "{0} every Saturday"
+  ],
+  [
+   "{0} chaque samedi. Il s'ajoute tout seul à la cagnotte ce jour-là.",
+   "{0} every Saturday. It's added to the kitty by itself on that day."
+  ],
+  [
+   "{0} chaque dimanche",
+   "{0} every Sunday"
+  ],
+  [
+   "{0} chaque dimanche. Il s'ajoute tout seul à la cagnotte ce jour-là.",
+   "{0} every Sunday. It's added to the kitty by itself on that day."
+  ],
+  [
+   "{0} le {1} de chaque mois",
+   "{0} on the {1} of every month"
   ]
  ]
 }

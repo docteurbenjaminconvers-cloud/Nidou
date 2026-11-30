@@ -9,6 +9,9 @@ export type TypeMouvement = "versement" | "depense" | "bonus" | "retenue" | "mis
 export interface MouvementPoche { id: string; member_id: string; date: string; type: TypeMouvement; montant: number; libelle: string; auto: boolean }
 export interface ObjectifPoche { id: string; member_id: string; titre: string; cible: number; mis_de_cote: number; cree_le: string }
 export interface MissionPoche { id: string; member_id: string; titre: string; montant: number; cree_le: string }
+/** A chore the child says is done, waiting for a parent to say yes (from the child's own link). */
+/** « faite »: a chore the child says is done; « proposee »: a new chore the child suggests, with the pay they ask. */
+export interface DemandePoche { id: string; member_id: string; type: "faite" | "proposee"; mission_id: string | null; titre: string; montant: number; cree_le: string }
 export interface EtatPoche {
   member_id: string; prenom: string;
   reglage: ReglagePoche | null;
@@ -20,6 +23,7 @@ export interface EtatPoche {
   mouvements: MouvementPoche[];  // most recent first
   objectifs: ObjectifPoche[];
   missions: MissionPoche[];
+  demandes?: DemandePoche[];     // chores to confirm (only when the child has a link)
 }
 
 const c2 = (n: number) => Math.round(n * 100) / 100;
@@ -63,3 +67,14 @@ export function etatPoche(o: { member_id: string; prenom: string; reglage: Regla
 export const LIBELLE_VERSEMENT = (f: Frequence) => (f === "semaine" ? "Argent de poche de la semaine" : "Argent de poche du mois");
 /** The sign each kind of line carries. */
 export const signe = (t: TypeMouvement) => (t === "depense" || t === "retenue" ? -1 : 1);
+
+/** What the child sees on their own link: their kitty, goals and chores. Never the parents' notes beyond the lines of the kitty. */
+export type VueAdo = ReturnType<typeof vueAdo>;
+export const vueAdo = (e: EtatPoche) => ({
+  prenom: e.prenom, solde: e.solde, disponible: e.disponible, mis_de_cote: e.mis_de_cote, prochain: e.prochain,
+  rythme: e.reglage && e.reglage.actif ? { montant: e.reglage.montant, frequence: e.reglage.frequence, jour: e.reglage.jour } : null,
+  objectifs: e.objectifs.map(({ id, titre, cible, mis_de_cote }) => ({ id, titre, cible, mis_de_cote })),
+  missions: e.missions.map(({ id, titre, montant }) => ({ id, titre, montant, en_attente: !!e.demandes?.some((d) => d.type === "faite" && d.mission_id === id) })),
+  propositions: (e.demandes ?? []).filter((d) => d.type === "proposee").map(({ id, titre, montant }) => ({ id, titre, montant })),
+  mouvements: e.mouvements.slice(0, 40).map(({ id, date, type, montant, libelle }) => ({ id, date, type, montant, libelle })),
+});

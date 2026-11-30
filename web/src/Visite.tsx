@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Doc } from "./types";
+import { enAnglais } from "./i18n/traduction";
 
 /**
  * The guided tour of the demonstration: one bubble per screen says what Lucien does there and what to try; a touch on
@@ -26,7 +27,7 @@ const ETAPES: Etape[] = [
   { ecran: "add", cible: ".dropzone", titre: "Ajouter un papier", texte: "Une photo, un PDF, ou plusieurs d'un coup. Un recto verso devient un seul document. Lucien lit tout : dates, montants, coordonnées, références.", essayer: "Collez le texte d'une facture plus bas, puis « Lire et ranger »." },
   { ecran: "add", cible: ".depot-email", titre: "Ou par email", texte: "Chaque foyer a son adresse Lucien. Transférez-y une facture ou les photos d'un courrier : le papier est rangé et Lucien vous répond quand c'est fait." },
   { ecran: "docs", titre: "Papiers", texte: "Tout est classé et se retrouve par organisme, par numéro ou par un mot du document. Les papiers d'identité vont au coffre, chiffrés.", essayer: "Touchez un papier pour l'ouvrir." },
-  { ecran: "doc", papier: (d) => d.find((x) => x.category === "telecom" && !!x.montant), cible: "h2:Payez-vous le bon prix", titre: "Payez-vous le bon prix ?", texte: "Lucien cherche les offres du moment pour le même service. Chaque prix porte le lien de la page où il a été lu, et Lucien ne touche aucune commission.", essayer: "Ouvrez un autre contrat et touchez « Chercher moins cher » (fournisseurs inventés dans la démo)." },
+  { ecran: "doc", papier: (d) => d.find((x) => x.category === "telecom" && !!x.montant), cible: "h2:Payez-vous le bon prix ?", titre: "Payez-vous le bon prix ?", texte: "Lucien cherche les offres du moment pour le même service. Chaque prix porte le lien de la page où il a été lu, et Lucien ne touche aucune commission.", essayer: "Ouvrez un autre contrat et touchez « Chercher moins cher » (fournisseurs inventés dans la démo)." },
   { ecran: "doc", papier: (d) => d.find((x) => x.category === "abonnement"), cible: "h2:Courrier prêt à envoyer", titre: "Résilier sans écrire une ligne", texte: "La lettre est rédigée avec votre numéro de contrat et l'adresse du service client, puis envoyée en votre nom.", essayer: "Touchez « Résiliation »." },
   { ecran: "doc", papier: facture, cible: "h2:Courrier prêt à envoyer", titre: "Réclamation, relance, médiateur", texte: "Ce courrier est resté 16 jours sans réponse : la relance est déjà rédigée. Sans réponse à la relance, Lucien indique le médiateur à saisir.", essayer: "Touchez « Relire la relance », ou « Réclamation » pour contester autre chose." },
   { ecran: "deadlines", titre: "Agenda", texte: "Les échéances des papiers et les activités de chacun au même endroit, avec le rappel avant la date limite.", essayer: "Passez de la journée à la semaine, puis au mois." },
@@ -49,8 +50,8 @@ const garder = (n: number | null) => { try { sessionStorage.setItem(CLE, n === n
 
 function trouver(cible: string): HTMLElement | null {
   if (cible.startsWith("h2:")) {
-    const t = cible.slice(3);
-    const h = [...document.querySelectorAll<HTMLElement>("h2")].find((x) => x.textContent?.includes(t));
+    const t = cible.slice(3), en = enAnglais(t);
+    const h = [...document.querySelectorAll<HTMLElement>("h2")].find((x) => x.textContent?.includes(t) || x.textContent?.includes(en));
     return h ? (h.closest("section") as HTMLElement | null) ?? h : null;
   }
   return document.querySelector<HTMLElement>(cible);

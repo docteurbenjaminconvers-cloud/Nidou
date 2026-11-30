@@ -71,3 +71,65 @@ test("argent de poche : la cagnotte d'un enfant, du réglage à l'objectif achet
     assert.equal((await api.request("/poche/objectifs/autre/acheter", { method: "POST" })).status, 404);
   } finally { process.env.LUCIEN_AUTH = avant; }
 });
+
+test("argent de poche : le lien de l'ado (sans compte), mission à valider par un parent, lien révocable", async () => {
+  const avant = process.env.LUCIEN_AUTH; process.env.LUCIEN_AUTH = "0";
+  try {
+    const db = new Db(":memory:");
+    const api = createApi(db, { uploadDir: "/tmp/lucien-test-uploads" });
+    const j = (b: unknown, method = "POST") => ({ method, headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
+    const h = (await (await api.request("/household")).json()) as any;
+    const lea = db.addMember(h.id, "Léa", "enfant");
+    await api.request(`/poche/${lea.id}/mouvements`, j({ type: "bonus", montant: 20, libelle: "Anniversaire" }));
+    let e = await (await api.request(`/poche/${lea.id}/missions`, j({ titre: "Laver la voiture", montant: 5 }))).json() as any;
+    const mission = e.missions[0].id;
+    e = await (await api.request(`/poche/${lea.id}/objectifs`, j({ titre: "Casque", cible: 60 }))).json() as any;
+    const objectif = e.objectifs[0].id;
+    assert.deepEqual(await (await api.request(`/poche/${lea.id}/lien`)).json(), { token: null, cree_le: null });
+    const { token } = await (await api.request(`/poche/${lea.id}/lien`, { method: "POST" })).json() as any;
+    assert.match(token, /^[0-9a-f]{48}$/);
+
+    // the child's side, with the session switched on: the link alone opens it
+    process.env.LUCIEN_AUTH = "1";
+    assert.equal((await api.request(`/poche/${lea.id}`)).status, 401, "the parents' side still needs a session");
+    let v = await (await api.request(`/poche-ado/${token}`)).json() as any;
+    assert.equal(v.prenom, "Léa"); assert.equal(v.disponible, 20); assert.equal(v.missions[0].en_attente, false);
+    assert.equal(v.demandes, undefined); assert.equal(v.reglage, undefined);
+    v = await (await api.request(`/poche-ado/${token}/missions/${mission}`, { method: "POST" })).json() as any;
+    v = await (await api.request(`/poche-ado/${token}/missions/${mission}`, { method: "POST" })).json() as any;
+    assert.equal(v.missions[0].en_attente, true); assert.equal(v.disponible, 20, "nothing paid before a parent says yes");
+    v = await (await api.request(`/poche-ado/${token}/objectifs/${objectif}/mettre`, j({ montant: 15 }))).json() as any;
+    assert.equal(v.objectifs[0].mis_de_cote, 15); assert.equal(v.disponible, 5);
+    assert.equal((await api.request(`/poche-ado/${token}/objectifs/${objectif}/mettre`, j({ montant: 10 }))).status, 200, "only what is available");
+    assert.equal((await api.request(`/poche-ado/${token}/objectifs/${objectif}/mettre`, j({ montant: 10 }))).status, 400);
+    assert.equal((await api.request(`/poche-ado/${"0".repeat(48)}`)).status, 404);
+    // the child suggests a chore and its pay
+    v = await (await api.request(`/poche-ado/${token}/propositions`, j({ titre: "Promener le chien", montant: 3 }))).json() as any;
+    assert.deepEqual(v.propositions.map((p: any) => [p.titre, p.montant]), [["Promener le chien", 3]]);
+    assert.equal((await api.request(`/poche-ado/${token}/propositions`, j({ titre: "Tout", montant: 5000 }))).status, 400);
+    process.env.LUCIEN_AUTH = "0";
+
+    // the parents confirm the chore once
+    e = await (await api.request(`/poche/${lea.id}`)).json() as any;
+    const faite = e.demandes.filter((d: any) => d.type === "faite"), prop = e.demandes.find((d: any) => d.type === "proposee");
+    assert.equal(faite.length, 1, "asked twice, counted once");
+    e = await (await api.request(`/poche/demandes/${faite[0].id}/valider`, { method: "POST" })).json() as any;
+    assert.equal(e.solde, 25); assert.equal(e.mouvements[0].type, "mission");
+    // the parents accept the suggested chore at 4 € instead of 3: it joins the list, nothing is paid yet
+    e = await (await api.request(`/poche/demandes/${prop.id}/valider`, j({ montant: 4 }))).json() as any;
+    assert.equal(e.demandes.length, 0); assert.equal(e.solde, 25);
+    assert.deepEqual(e.missions.map((m: any) => [m.titre, m.montant]).at(-1), ["Promener le chien", 4]);
+
+    // a new link replaces the old one; removing it closes the child's page
+    const { token: t2 } = await (await api.request(`/poche/${lea.id}/lien`, { method: "POST" })).json() as any;
+    assert.equal((await api.request(`/poche-ado/${token}`)).status, 404);
+    assert.equal((await api.request(`/poche-ado/${t2}`)).status, 200);
+    await api.request(`/poche/${lea.id}/lien`, { method: "DELETE" });
+    assert.equal((await api.request(`/poche-ado/${t2}`)).status, 404);
+    // another child's goal cannot be reached from this link
+    const autre = db.addMember(h.id, "Tom", "enfant");
+    const o2 = (await (await api.request(`/poche/${autre.id}/objectifs`, j({ titre: "Vélo", cible: 100 }))).json() as any).objectifs[0].id;
+    const { token: t3 } = await (await api.request(`/poche/${lea.id}/lien`, { method: "POST" })).json() as any;
+    assert.equal((await api.request(`/poche-ado/${t3}/objectifs/${o2}/mettre`, j({ montant: 1 }))).status, 404);
+  } finally { if (avant === undefined) delete process.env.LUCIEN_AUTH; else process.env.LUCIEN_AUTH = avant; }
+});

@@ -53,3 +53,27 @@ test("la personne inscrite sans prénom (« Moi ») : « votre anniversaire », 
   const e = echeancesFamille({ situation: "couple" } as never, [m("a", "Moi", "1984-11-05", "adulte")] as never, [], new Date("2026-11-02T12:00:00Z"));
   assert.ok(e.some((x) => x.titre === "Votre anniversaire (42 ans)"));
 });
+
+test("Lucien a remarqué : offres moins chères trouvées, et la comparaison une fois par an (sans IA)", () => {
+  const base = { aujourdhui: "2026-11-30", membres: [], echeances: [], budget: null, prevision: null, etapes: [], pro_a_verifier: 0, aSituation: false };
+  const documents = [
+    doc("box", "Box internet", "telecom", null, { montant: 45, periodicite: "mensuel", cree_le: "2026-01-10T00:00:00Z" }),
+    doc("mrh", "Assurance habitation", "assurance", null, { montant: 240, periodicite: "annuel", cree_le: "2026-01-10T00:00:00Z" }),
+    doc("netflix", "Netflix", "abonnement", null, { montant: 8, periodicite: "mensuel", cree_le: "2026-01-10T00:00:00Z" }),
+    doc("neuf", "Électricité", "energie", null, { montant: 90, periodicite: "mensuel", cree_le: "2026-11-20T00:00:00Z" }),
+  ] as never;
+  // nothing searched yet: the biggest contract known for a month (the box, 45 €), not the small one nor the one just added
+  let r = remarquer({ ...base, documents, prix: { possible: true, recherches: [] } });
+  assert.deepEqual(r.filter((x) => x.cle.startsWith("prix")).map((x) => x.cle), ["prix_annuel:box:2026"]);
+  assert.equal(r[0].action?.libelle, "Chercher moins cher");
+  // the box was compared this month and something cheaper was found: say so, then propose the insurance
+  r = remarquer({ ...base, documents, prix: { possible: true, recherches: [{ document_id: "box", cherche_le: "2026-11-25T10:00:00Z", paye_mensuel: 45, meilleure_economie: 216 }] } });
+  assert.deepEqual(r.filter((x) => x.cle.startsWith("prix")).map((x) => x.cle), ["prix_trouve:box:2026-11-25", "prix_annuel:mrh:2026"]);
+  assert.match(r.find((x) => x.cle.startsWith("prix_trouve"))!.titre, /216 € de moins par an/);
+  // searching not open to this household (free plan): no yearly suggestion
+  r = remarquer({ ...base, documents, prix: { possible: false, recherches: [] } });
+  assert.equal(r.filter((x) => x.cle.startsWith("prix")).length, 0);
+  // a small saving is not worth a remark; a search older than two months neither
+  r = remarquer({ ...base, documents, prix: { possible: false, recherches: [{ document_id: "box", cherche_le: "2026-11-25T10:00:00Z", paye_mensuel: 45, meilleure_economie: 30 }, { document_id: "mrh", cherche_le: "2026-08-01T10:00:00Z", paye_mensuel: 20, meilleure_economie: 90 }] } });
+  assert.equal(r.filter((x) => x.cle.startsWith("prix")).length, 0);
+});

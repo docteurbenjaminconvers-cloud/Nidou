@@ -1,7 +1,7 @@
 import type { SuiviCourrier } from "../../server/src/suiviCourriers";
 export type { SuiviCourrier };
-import { LIBELLE_VERSEMENT, etatPoche, signe as signePoche, versementsDus, type EtatPoche, type MissionPoche, type MouvementPoche, type ObjectifPoche, type ReglagePoche } from "../../server/src/pocheCalcul";
-export type { EtatPoche };
+import { LIBELLE_VERSEMENT, etatPoche, signe as signePoche, versementsDus, vueAdo, type DemandePoche, type EtatPoche, type VueAdo, type MissionPoche, type MouvementPoche, type ObjectifPoche, type ReglagePoche } from "../../server/src/pocheCalcul";
+export type { EtatPoche, VueAdo };
 import type { RecherchePrix } from "../../server/src/observatoire";
 export interface EtatPrix { comparable: boolean; paye_mensuel: number; recherche: RecherchePrix | null; valable: boolean; restantes: number; par_mois: number; disponible: boolean }
 import { langueChoisie } from "./i18n/traduction";
@@ -109,6 +109,17 @@ export interface Api {
   pocheMission(membre: string, m: { titre: string; montant: number }): Promise<EtatPoche>;
   pocheMissionPayer(id: string): Promise<EtatPoche>;
   pocheMissionSupprimer(id: string): Promise<EtatPoche>;
+  /** The child's own link (no account): read it, make a new one (the old one stops), remove it. */
+  pocheLien(membre: string): Promise<{ token: string | null; cree_le: string | null }>;
+  pocheLienNouveau(membre: string): Promise<{ token: string | null; cree_le: string | null }>;
+  pocheLienRetirer(membre: string): Promise<{ token: string | null; cree_le: string | null }>;
+  pocheDemandeValider(id: string, montant?: number): Promise<EtatPoche>;
+  pocheDemandeRefuser(id: string): Promise<EtatPoche>;
+  /** The child's page, from their link. */
+  ado(token: string): Promise<VueAdo>;
+  adoMission(token: string, mission: string): Promise<VueAdo>;
+  adoMettre(token: string, objectif: string, montant: number): Promise<VueAdo>;
+  adoProposer(token: string, p: { titre: string; montant: number }): Promise<VueAdo>;
   /** « Chercher moins cher »: the last search for this contract, and a new one (about a minute). */
   prixDocument(documentId: string): Promise<EtatPrix>;
   chercherPrix(documentId: string): Promise<EtatPrix>;
@@ -371,6 +382,15 @@ const serverApi: Api = {
   pocheMission: (m, x) => call(`/poche/${encodeURIComponent(m)}/missions`, json(x)),
   pocheMissionPayer: (id) => call(`/poche/missions/${encodeURIComponent(id)}/payer`, { method: "POST" }),
   pocheMissionSupprimer: (id) => call(`/poche/missions/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  pocheLien: (m) => call(`/poche/${encodeURIComponent(m)}/lien`),
+  pocheLienNouveau: (m) => call(`/poche/${encodeURIComponent(m)}/lien`, { method: "POST" }),
+  pocheLienRetirer: (m) => call(`/poche/${encodeURIComponent(m)}/lien`, { method: "DELETE" }),
+  pocheDemandeValider: (id, montant) => call(`/poche/demandes/${encodeURIComponent(id)}/valider`, json(montant ? { montant } : {})),
+  pocheDemandeRefuser: (id) => call(`/poche/demandes/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  ado: (t) => call(`/poche-ado/${encodeURIComponent(t)}`),
+  adoMission: (t, m) => call(`/poche-ado/${encodeURIComponent(t)}/missions/${encodeURIComponent(m)}`, { method: "POST" }),
+  adoMettre: (t, o, montant) => call(`/poche-ado/${encodeURIComponent(t)}/objectifs/${encodeURIComponent(o)}/mettre`, json({ montant })),
+  adoProposer: (t, p) => call(`/poche-ado/${encodeURIComponent(t)}/propositions`, json(p)),
   prixDocument: (id) => call(`/documents/${encodeURIComponent(id)}/prix`),
   chercherPrix: (id) => call(`/documents/${encodeURIComponent(id)}/prix/chercher`, { method: "POST" }),
   suiviCourriers: () => call("/courriers/suivi"),
@@ -513,7 +533,7 @@ const serverApi: Api = {
 
 // ---------- demo adapter ----------
 /** Demo of the pocket money: the same count as the server (pocheCalcul), kept in memory, with a teenager already set up. */
-function pocheDemo(membres: () => Member[]): Pick<Api, "poche" | "pocheReglage" | "pocheMouvement" | "pocheEffacer" | "pocheObjectif" | "pocheObjectifMettre" | "pocheObjectifAcheter" | "pocheObjectifSupprimer" | "pocheMission" | "pocheMissionPayer" | "pocheMissionSupprimer"> {
+function pocheDemo(membres: () => Member[]): Pick<Api, "poche" | "pocheReglage" | "pocheMouvement" | "pocheEffacer" | "pocheObjectif" | "pocheObjectifMettre" | "pocheObjectifAcheter" | "pocheObjectifSupprimer" | "pocheMission" | "pocheMissionPayer" | "pocheMissionSupprimer" | "pocheLien" | "pocheLienNouveau" | "pocheLienRetirer" | "pocheDemandeValider" | "pocheDemandeRefuser" | "ado" | "adoMission" | "adoMettre" | "adoProposer"> {
   const auj = () => new Date().toISOString().slice(0, 10);
   const il = (n: number) => new Date(Date.now() - n * 86400_000).toISOString().slice(0, 10);
   const id = () => crypto.randomUUID();
@@ -522,6 +542,8 @@ function pocheDemo(membres: () => Member[]): Pick<Api, "poche" | "pocheReglage" 
   let mouvements: MouvementPoche[] = []; // newest first
   let objectifs: ObjectifPoche[] = [];
   let missions: MissionPoche[] = [];
+  let demandes: DemandePoche[] = [];
+  const liens = new Map<string, string>(); // child → token
   const ado = membres().filter((m) => m.role === "enfant").sort((a, b) => (a.date_naissance ?? "9").localeCompare(b.date_naissance ?? "9"))[0];
   if (ado) {
     reglages.set(ado.id, { member_id: ado.id, montant: 12, frequence: "semaine", jour: 6, depuis: il(45), actif: true });
@@ -533,6 +555,7 @@ function pocheDemo(membres: () => Member[]): Pick<Api, "poche" | "pocheReglage" 
     ];
     objectifs = [{ id: id(), member_id: ado.id, titre: "Billet de concert", cible: 65, mis_de_cote: 40, cree_le: il(40) }];
     missions = [{ id: id(), member_id: ado.id, titre: "Garder Jean un soir", montant: 10, cree_le: il(40) }, { id: id(), member_id: ado.id, titre: "Laver la voiture", montant: 8, cree_le: il(20) }];
+    demandes = [{ id: id(), member_id: ado.id, type: "proposee", mission_id: null, titre: "Sortir les poubelles toute la semaine", montant: 4, cree_le: new Date(Date.now() - 26 * 3600_000).toISOString() }, { id: id(), member_id: ado.id, type: "faite", mission_id: missions[1].id, titre: "Laver la voiture", montant: 8, cree_le: new Date(Date.now() - 3 * 3600_000).toISOString() }];
   }
   const lire = (mid: string): EtatPoche => {
     const m = membres().find((x) => x.id === mid && x.role === "enfant");
@@ -542,22 +565,40 @@ function pocheDemo(membres: () => Member[]): Pick<Api, "poche" | "pocheReglage" 
       const dernier = mouvements.filter((x) => x.member_id === mid && x.auto).map((x) => x.date).sort().pop() ?? null;
       for (const d of versementsDus(r, dernier, auj())) mouvements.push({ id: id(), member_id: mid, date: d, type: "versement", montant: r.montant, libelle: LIBELLE_VERSEMENT(r.frequence), auto: true });
     }
-    return etatPoche({ member_id: mid, prenom: m.prenom, reglage: r, mouvements: mouvements.filter((x) => x.member_id === mid), objectifs: objectifs.filter((x) => x.member_id === mid), missions: missions.filter((x) => x.member_id === mid), aujourdhui: auj() });
+    return { ...etatPoche({ member_id: mid, prenom: m.prenom, reglage: r, mouvements: mouvements.filter((x) => x.member_id === mid), objectifs: objectifs.filter((x) => x.member_id === mid), missions: missions.filter((x) => x.member_id === mid), aujourdhui: auj() }), demandes: demandes.filter((x) => x.member_id === mid) };
   };
   const obj = (oid: string) => { const o = objectifs.find((x) => x.id === oid); if (!o) throw new ApiError(404, "introuvable", "Objectif introuvable."); return o; };
+  const mettre = (o: ObjectifPoche, montant: number, qui: string) => {
+    const e = lire(o.member_id);
+    const voulu = c2(Math.max(0, Math.min(o.cible, o.mis_de_cote + montant)));
+    const possible = c2(Math.min(voulu, o.mis_de_cote + Math.max(0, e.disponible)));
+    if (montant > 0 && possible <= o.mis_de_cote) throw new ApiError(400, "disponible", qui === "ado" ? "Tu n'as plus rien de disponible à mettre de côté." : `${e.prenom} n'a plus rien de disponible à mettre de côté.`);
+    o.mis_de_cote = montant > 0 ? possible : voulu;
+  };
+  const parLien = (t: string) => { const m = [...liens].find(([, v]) => v === t)?.[0]; if (!m) throw new ApiError(404, "introuvable", "Ce lien ne marche plus : demande un nouveau lien à tes parents."); return m; };
+  const lien = (m: string) => ({ token: liens.get(m) ?? null, cree_le: liens.has(m) ? new Date().toISOString() : null });
   return {
+    pocheLien: async (m) => lien(m),
+    pocheLienNouveau: async (m) => { liens.set(m, Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("")); return lien(m); },
+    pocheLienRetirer: async (m) => { liens.delete(m); return lien(m); },
+    pocheDemandeValider: async (i, montant) => {
+      const d = demandes.find((x) => x.id === i); if (!d) throw new ApiError(404, "introuvable", "Demande introuvable.");
+      demandes = demandes.filter((x) => x.id !== i);
+      if (d.type === "proposee") missions.push({ id: id(), member_id: d.member_id, titre: d.titre, montant: c2(montant ?? d.montant), cree_le: auj() });
+      else mouvements.unshift({ id: id(), member_id: d.member_id, date: auj(), type: "mission", montant: d.montant, libelle: d.titre, auto: false });
+      return lire(d.member_id);
+    },
+    pocheDemandeRefuser: async (i) => { const d = demandes.find((x) => x.id === i); demandes = demandes.filter((x) => x.id !== i); return lire(d?.member_id ?? ""); },
+    ado: async (t) => vueAdo(lire(parLien(t))),
+    adoMission: async (t, mi) => { const m = parLien(t); const x = missions.find((y) => y.id === mi && y.member_id === m); if (x && !demandes.some((d) => d.mission_id === mi)) demandes.push({ id: id(), member_id: m, type: "faite", mission_id: mi, titre: x.titre, montant: x.montant, cree_le: new Date().toISOString() }); return vueAdo(lire(m)); },
+    adoProposer: async (t, p) => { const m = parLien(t); if (p.montant <= 0 || p.montant > 200 || p.titre.trim().length < 2) throw new ApiError(400, "saisie", "Une mission et un montant entre 0 et 200 €."); demandes.push({ id: id(), member_id: m, type: "proposee", mission_id: null, titre: p.titre.trim(), montant: c2(p.montant), cree_le: new Date().toISOString() }); return vueAdo(lire(m)); },
+    adoMettre: async (t, oi, montant) => { const m = parLien(t); const o = obj(oi); if (o.member_id !== m) throw new ApiError(404, "introuvable", "Cet objectif n'existe plus."); mettre(o, montant, "ado"); return vueAdo(lire(m)); },
     poche: async (m) => lire(m),
     pocheReglage: async (m, r) => { reglages.set(m, { member_id: m, montant: c2(r.montant), frequence: r.frequence, jour: r.jour, depuis: auj(), actif: r.actif && r.montant > 0 }); return lire(m); },
     pocheMouvement: async (m, x) => { mouvements.unshift({ id: id(), member_id: m, date: auj(), type: x.type, montant: c2(signePoche(x.type) * x.montant), libelle: x.libelle, auto: false }); return lire(m); },
     pocheEffacer: async (i) => { const x = mouvements.find((y) => y.id === i); mouvements = mouvements.filter((y) => y.id !== i); return lire(x?.member_id ?? ""); },
     pocheObjectif: async (m, o) => { objectifs.push({ id: id(), member_id: m, titre: o.titre, cible: c2(o.cible), mis_de_cote: 0, cree_le: auj() }); return lire(m); },
-    pocheObjectifMettre: async (i, montant) => {
-      const o = obj(i); const e = lire(o.member_id);
-      const voulu = c2(Math.max(0, Math.min(o.cible, o.mis_de_cote + montant)));
-      const possible = c2(Math.min(voulu, o.mis_de_cote + Math.max(0, e.disponible)));
-      if (montant > 0 && possible <= o.mis_de_cote) throw new ApiError(400, "disponible", `${e.prenom} n'a plus rien de disponible à mettre de côté.`);
-      o.mis_de_cote = montant > 0 ? possible : voulu; return lire(o.member_id);
-    },
+    pocheObjectifMettre: async (i, montant) => { const o = obj(i); mettre(o, montant, "parent"); return lire(o.member_id); },
     pocheObjectifAcheter: async (i) => { const o = obj(i); if (o.mis_de_cote > 0) mouvements.unshift({ id: id(), member_id: o.member_id, date: auj(), type: "depense", montant: -o.mis_de_cote, libelle: o.titre, auto: false }); objectifs = objectifs.filter((x) => x.id !== i); return lire(o.member_id); },
     pocheObjectifSupprimer: async (i) => { const o = obj(i); objectifs = objectifs.filter((x) => x.id !== i); return lire(o.member_id); },
     pocheMission: async (m, x) => { missions.push({ id: id(), member_id: m, titre: x.titre, montant: c2(x.montant), cree_le: auj() }); return lire(m); },

@@ -1,3 +1,5 @@
+const COMPARABLES = ["energie", "telecom", "assurance", "abonnement"];
+const mensuel = (d) => (d.montant ?? 0) * { mensuel: 1, trimestriel: 1 / 3, annuel: 1 / 12, unique: 0 }[d.periodicite ?? "mensuel"];
 const jours = (a, b) => Math.round((new Date(`${a}T12:00:00Z`).getTime() - new Date(`${b}T12:00:00Z`).getTime()) / 864e5);
 const ajout = (iso, n) => new Date(new Date(`${iso}T12:00:00Z`).getTime() + n * 864e5).toISOString().slice(0, 10);
 const dateFr = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
@@ -42,12 +44,37 @@ export function remarquer(c) {
             if (avant >= 0 && avant <= 45) {
                 out.push({ cle: `preavis:${d.id}:${limite}`, niveau: "conseil", titre: `${d.title} : dernier jour pour changer le ${dateFr(limite)}`,
                     detail: `Après cette date, le contrat est reconduit pour une nouvelle période. C'est le bon moment pour demander un devis concurrent${d.montant ? ` (vous payez ${euros(d.montant)} ${d.periodicite === "mensuel" ? "par mois" : d.periodicite === "annuel" ? "par an" : "par trimestre"})` : ""}.${d.category === "assurance" ? " Bon à savoir : après un an de contrat, une assurance auto, moto ou habitation se résilie aussi à tout moment (loi Hamon), le nouvel assureur s'occupe des démarches." : ""}`,
-                    action: { libelle: "Voir le contrat", route: `doc/${d.id}` } });
+                    action: { libelle: c.prix?.possible && d.montant ? "Chercher moins cher" : "Voir le contrat", route: `doc/${d.id}` } });
             }
         }
         if (d.category === "garantie" && reste >= 0 && reste <= 30) {
             out.push({ cle: `garantie:${d.id}:${d.date_fin}`, niveau: "info", titre: `La garantie de « ${d.title} » se termine le ${dateFr(d.date_fin)}`,
                 detail: "Si l'appareil a un défaut, même léger, faites-le constater avant cette date.", action: { libelle: "Voir le papier", route: `doc/${d.id}` } });
+        }
+    }
+    // --- prices (observatoire, second step): a search that found less, then once a year the biggest contract not checked
+    if (c.prix) {
+        const docs = new Map(c.documents.map((d) => [d.id, d]));
+        const trouvees = c.prix.recherches
+            .filter((r) => docs.has(r.document_id) && (r.meilleure_economie ?? 0) >= 60 && jours(t, r.cherche_le.slice(0, 10)) <= 60)
+            .sort((a, b) => (b.meilleure_economie ?? 0) - (a.meilleure_economie ?? 0));
+        for (const r of trouvees.slice(0, 2)) {
+            const d = docs.get(r.document_id);
+            out.push({ cle: `prix_trouve:${r.document_id}:${r.cherche_le.slice(0, 10)}`, niveau: "conseil", titre: `${d.title} : une offre à ${euros(r.meilleure_economie)} de moins par an`,
+                detail: `Trouvée le ${dateFr(r.cherche_le.slice(0, 10))} pour le même service. Vérifiez les conditions sur la page de l'offre avant de changer : ${d.category === "energie" ? "le nouveau fournisseur s'occupe de résilier l'ancien contrat." : "Lucien peut rédiger la résiliation de l'ancien contrat."}`,
+                action: { libelle: "Voir les offres", route: `doc/${d.id}` } });
+        }
+        if (c.prix.possible) {
+            const derniere = new Map(c.prix.recherches.map((r) => [r.document_id, r.cherche_le.slice(0, 10)]));
+            const a_verifier = c.documents
+                .filter((d) => COMPARABLES.includes(d.category) && d.periodicite !== "unique" && mensuel(d) >= 15 && (!d.date_fin || d.date_fin >= t))
+                .filter((d) => { const x = derniere.get(d.id); return x ? jours(t, x) >= 365 : jours(t, d.cree_le.slice(0, 10)) >= 30; })
+                .sort((a, b) => mensuel(b) - mensuel(a))[0];
+            if (a_verifier && !out.some((r) => r.cle.includes(a_verifier.id))) {
+                out.push({ cle: `prix_annuel:${a_verifier.id}:${t.slice(0, 4)}`, niveau: "info", titre: `${a_verifier.title} : toujours au bon prix ?`,
+                    detail: `Vous payez ${euros(mensuel(a_verifier))} par mois. ${derniere.has(a_verifier.id) ? "La dernière comparaison date de plus d'un an" : "Ce contrat n'a jamais été comparé"} : Lucien cherche les offres du moment pour le même service, chaque prix avec sa source.`,
+                    action: { libelle: "Chercher moins cher", route: `doc/${a_verifier.id}` } });
+            }
         }
     }
     // --- people: milestones that come with a step to take

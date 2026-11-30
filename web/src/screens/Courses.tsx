@@ -66,7 +66,7 @@ export function Courses({ api, onBack, toast }: { api: Api; onBack: () => void; 
           {!reste.length && <p className="confidence ok" style={{ display: "flex" }}>Tout est dans le panier.</p>}
           {panier.length > 0 && (
             <section className="section">
-              <div className="section-head"><h2>Dans le panier</h2><button className="link" onClick={() => faire(() => api.coursesVider())}>Retirer les cochés ({panier.length})</button></div>
+              <div className="section-head"><h2>Dans le panier</h2><button className="link" onClick={() => faire(() => api.coursesVider())}>{`Retirer les cochés (${panier.length})`}</button></div>
               <ul className="crs-liste fait" aria-label="Dans le panier">
                 {panier.map((a) => <Ligne key={a.id} a={a} cocher={cocher} retirer={() => faire(() => api.coursesRetirer(a.id))} />)}
               </ul>

@@ -30,7 +30,7 @@ export function Poche({ api, membre, onBack, toast }: { api: Api; membre: string
   return (
     <div className="screen poche">
       <Back onClick={onBack} />
-      <div className="top"><div><h1>Argent de poche</h1><p className="sub">La cagnotte de {e.prenom}. Vous gardez l'argent, Lucien tient le compte.</p></div></div>
+      <div className="top"><div><h1>Argent de poche</h1><p className="sub">{`La cagnotte de ${e.prenom}. Vous gardez l'argent, Lucien tient le compte.`}</p></div></div>
 
       <div className={`poche-solde ${e.disponible < 0 ? "avance" : ""}`}>
         <span>{e.disponible < 0 ? "Avance à rembourser" : "Disponible"}</span>
@@ -38,6 +38,16 @@ export function Poche({ api, membre, onBack, toast }: { api: Api; membre: string
         {e.mis_de_cote > 0 && <span>+ {fmtEuro(e.mis_de_cote, 2)} mis de côté · {fmtEuro(e.solde, 2)} en tout</span>}
         <span>{e.prochain ? `Prochain argent de poche : ${fmtEuro(e.prochain.montant, e.prochain.montant % 1 ? 2 : 0)} ${dateFr(e.prochain.date)}` : "Pas d'argent de poche régulier pour l'instant"}</span>
       </div>
+
+      {(e.demandes ?? []).map((d) => d.type === "proposee" ? <Proposition key={d.id} d={d} prenom={e.prenom} valider={(m) => faire(api.pocheDemandeValider(d.id, m), "Mission ajoutée à sa liste")} refuser={() => faire(api.pocheDemandeRefuser(d.id), "Proposition refusée")} /> : (
+        <div key={d.id} className="poche-demande" role="status">
+          <span><b>{`${e.prenom} a fini une mission`}</b>{d.titre} · {fmtEuro(d.montant, d.montant % 1 ? 2 : 0)}</span>
+          <span className="poche-demande-actions">
+            <button className="btn" onClick={() => faire(api.pocheDemandeValider(d.id), `${fmtEuro(d.montant, d.montant % 1 ? 2 : 0)} ajoutés à la cagnotte`)}>Valider</button>
+            <button className="btn ghost" onClick={() => faire(api.pocheDemandeRefuser(d.id), "Mission non validée")}>Pas cette fois</button>
+          </span>
+        </div>
+      ))}
 
       {!saisie && <div className="pills poche-actions">
         <button className="pill" onClick={() => setSaisie({ type: "depense", montant: "", libelle: "" })}>− Une dépense</button>
@@ -151,8 +161,59 @@ export function Poche({ api, membre, onBack, toast }: { api: Api; membre: string
           </ul>
         )}
       </section>
+      <LienAdo api={api} membre={membre} prenom={e.prenom} toast={toast} />
       <p className="note">Lucien ne déplace pas d'argent : il tient le compte de ce que vous gardez pour {e.prenom}. Quand vous lui donnez de l'argent ou qu'il paie avec, notez une dépense.</p>
     </div>
+  );
+}
+
+/** A chore the child suggests: the parents accept it (possibly at another price) and it joins the child's list. */
+function Proposition({ d, prenom, valider, refuser }: { d: { titre: string; montant: number }; prenom: string; valider: (montant: number) => void; refuser: () => void }) {
+  const [prix, setPrix] = useState(String(d.montant).replace(".", ","));
+  return (
+    <div className="poche-demande proposition" role="status">
+      <span><b>{`${prenom} propose une mission`}</b>{d.titre}</span>
+      <label className="poche-prix">Payée <input className="in" inputMode="decimal" value={prix} onChange={(x) => setPrix(x.target.value)} aria-label="Montant de la mission en €" /> €</label>
+      <span className="poche-demande-actions">
+        <button className="btn" onClick={() => { const m = nombre(prix); if (m > 0) valider(m); }}>Accepter</button>
+        <button className="btn ghost" onClick={refuser}>Refuser</button>
+      </span>
+    </div>
+  );
+}
+
+/** The child's own page, opened by a link: no account, the parents can make a new one or remove it at any time. */
+function LienAdo({ api, membre, prenom, toast }: { api: Api; membre: string; prenom: string; toast: (m: string) => void }) {
+  const [lien, setLien] = useState<{ token: string | null } | null>(null);
+  useEffect(() => { api.pocheLien(membre).then(setLien).catch(() => setLien({ token: null })); }, [membre]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!lien) return null;
+  const url = lien.token ? `${location.origin}${location.pathname}#/ado/${lien.token}` : "";
+  const envoyer = async () => {
+    const texte = `Ta cagnotte d'argent de poche dans Lucien : ${url}`;
+    try {
+      if (navigator.share) { await navigator.share({ title: "Ma cagnotte", text: texte }); return; }
+      await navigator.clipboard.writeText(url); toast("Lien copié : envoyez-le à " + prenom);
+    } catch { /* closed by the person */ }
+  };
+  return (
+    <section className="section">
+      <div className="section-head"><h2>{`La page de ${prenom}`}</h2></div>
+      {!lien.token ? (
+        <>
+          <p className="note">Donnez à {prenom} un lien vers sa cagnotte, à garder sur son téléphone : il ou elle voit ce qui est disponible, met de côté pour ses objectifs, signale une mission finie et en propose de nouvelles, avec leur prix : vous validez. Sans compte ni mot de passe, et sans rien voir d'autre du foyer.</p>
+          <button className="btn" onClick={async () => setLien(await api.pocheLienNouveau(membre))}>{`Créer le lien de ${prenom}`}</button>
+        </>
+      ) : (
+        <>
+          <p className="note">{prenom} a son lien. Il ne donne accès qu'à sa cagnotte. Si le téléphone est perdu ou le lien partagé, faites-en un nouveau : l'ancien cesse de marcher.</p>
+          <div className="pills">
+            <button className="btn" onClick={envoyer}>Envoyer le lien à {prenom}</button>
+            <button className="link" onClick={async () => { setLien(await api.pocheLienNouveau(membre)); toast("Nouveau lien : l'ancien ne marche plus"); }}>Nouveau lien</button>
+            <button className="link discret" onClick={async () => { setLien(await api.pocheLienRetirer(membre)); toast("Lien retiré"); }}>Retirer</button>
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 
@@ -168,8 +229,9 @@ export function PocheCarte({ api, membre, prenom, go, version = 0 }: { api: Api;
         <button className="poche-carte" onClick={() => go("poche", membre)}>
           <b>{fmtEuro(e.disponible, 2)}</b>
           <span>{e.disponible < 0 ? "d'avance à rembourser" : "disponibles"}{e.mis_de_cote > 0 ? ` · ${fmtEuro(e.mis_de_cote, 2)} mis de côté` : ""}{e.prochain ? ` · prochain versement ${court(e.prochain.date)}` : ""}</span>
+          {!!e.demandes?.length && <span className="poche-a-valider">{e.demandes.length === 1 ? "1 demande à voir" : `${e.demandes.length} demandes à voir`}</span>}
         </button>
-      ) : <p className="note">Un montant, un jour : la cagnotte de {prenom} se tient toute seule, avec ses dépenses, ses missions et ses objectifs.</p>}
+      ) : <p className="note">{`Un montant, un jour : la cagnotte de ${prenom} se tient toute seule, avec ses dépenses, ses missions et ses objectifs.`}</p>}
     </section>
   );
 }

@@ -40,3 +40,11 @@ export function etatPoche(o) {
 export const LIBELLE_VERSEMENT = (f) => (f === "semaine" ? "Argent de poche de la semaine" : "Argent de poche du mois");
 /** The sign each kind of line carries. */
 export const signe = (t) => (t === "depense" || t === "retenue" ? -1 : 1);
+export const vueAdo = (e) => ({
+    prenom: e.prenom, solde: e.solde, disponible: e.disponible, mis_de_cote: e.mis_de_cote, prochain: e.prochain,
+    rythme: e.reglage && e.reglage.actif ? { montant: e.reglage.montant, frequence: e.reglage.frequence, jour: e.reglage.jour } : null,
+    objectifs: e.objectifs.map(({ id, titre, cible, mis_de_cote }) => ({ id, titre, cible, mis_de_cote })),
+    missions: e.missions.map(({ id, titre, montant }) => ({ id, titre, montant, en_attente: !!e.demandes?.some((d) => d.type === "faite" && d.mission_id === id) })),
+    propositions: (e.demandes ?? []).filter((d) => d.type === "proposee").map(({ id, titre, montant }) => ({ id, titre, montant })),
+    mouvements: e.mouvements.slice(0, 40).map(({ id, date, type, montant, libelle }) => ({ id, date, type, montant, libelle })),
+});

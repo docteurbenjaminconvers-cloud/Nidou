@@ -1,6 +1,6 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { z } from "zod";
-import { LIBELLE_VERSEMENT, etatPoche, signe, versementsDus } from "./pocheCalcul.js";
+import { LIBELLE_VERSEMENT, etatPoche, vueAdo, signe, versementsDus } from "./pocheCalcul.js";
 export * from "./pocheCalcul.js";
 export function ensurePocheSchema(db) {
     db.raw.exec(`CREATE TABLE IF NOT EXISTS poche_reglages (
@@ -13,7 +13,9 @@ export function ensurePocheSchema(db) {
   CREATE UNIQUE INDEX IF NOT EXISTS poche_versement_unique ON poche_mouvements (household_id, member_id, date) WHERE auto = 1;
   CREATE INDEX IF NOT EXISTS poche_mouvements_membre ON poche_mouvements (household_id, member_id, date);
   CREATE TABLE IF NOT EXISTS poche_objectifs (id TEXT PRIMARY KEY, household_id TEXT NOT NULL, member_id TEXT NOT NULL, titre TEXT NOT NULL, cible REAL NOT NULL, mis_de_cote REAL NOT NULL DEFAULT 0, cree_le TEXT NOT NULL);
-  CREATE TABLE IF NOT EXISTS poche_missions (id TEXT PRIMARY KEY, household_id TEXT NOT NULL, member_id TEXT NOT NULL, titre TEXT NOT NULL, montant REAL NOT NULL, cree_le TEXT NOT NULL);`);
+  CREATE TABLE IF NOT EXISTS poche_missions (id TEXT PRIMARY KEY, household_id TEXT NOT NULL, member_id TEXT NOT NULL, titre TEXT NOT NULL, montant REAL NOT NULL, cree_le TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS poche_liens (token TEXT PRIMARY KEY, household_id TEXT NOT NULL, member_id TEXT NOT NULL, cree_le TEXT NOT NULL, revoque INTEGER NOT NULL DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS poche_demandes (id TEXT PRIMARY KEY, household_id TEXT NOT NULL, member_id TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'faite', mission_id TEXT, titre TEXT NOT NULL, montant REAL NOT NULL, cree_le TEXT NOT NULL);`);
 }
 const c2 = (n) => Math.round(n * 100) / 100;
 const montant = z.number().positive().max(10_000);
@@ -30,8 +32,10 @@ export function lirePoche(db, hid, m, aujourdhui = new Date().toISOString().slic
     const mouvements = db.raw.prepare("SELECT id, member_id, date, type, montant, libelle, auto FROM poche_mouvements WHERE household_id = ? AND member_id = ? ORDER BY date DESC, cree_le DESC, rowid DESC").all(hid, m.id).map((x) => ({ ...x, auto: !!x.auto }));
     const objectifs = db.raw.prepare("SELECT id, member_id, titre, cible, mis_de_cote, cree_le FROM poche_objectifs WHERE household_id = ? AND member_id = ? ORDER BY cree_le").all(hid, m.id);
     const missions = db.raw.prepare("SELECT id, member_id, titre, montant, cree_le FROM poche_missions WHERE household_id = ? AND member_id = ? ORDER BY cree_le").all(hid, m.id);
-    return etatPoche({ member_id: m.id, prenom: m.prenom, reglage, mouvements, objectifs, missions, aujourdhui });
+    const demandes = db.raw.prepare("SELECT id, member_id, type, mission_id, titre, montant, cree_le FROM poche_demandes WHERE household_id = ? AND member_id = ? ORDER BY cree_le").all(hid, m.id);
+    return { ...etatPoche({ member_id: m.id, prenom: m.prenom, reglage, mouvements, objectifs, missions, aujourdhui }), demandes };
 }
+const MAX_DEMANDES = 20;
 export function monterPoche(api, db, ctx) {
     ensurePocheSchema(db);
     const enfants = (hid) => db.listMembers(hid).filter((m) => m.role === "enfant");
@@ -92,19 +96,25 @@ export function monterPoche(api, db, ctx) {
         return c.json(lirePoche(db, hid, m), 201);
     });
     /** Puts money aside for the goal (or takes some back, with a negative amount): only what is available. */
+    const mettre = (hid, p, montantVoulu) => {
+        const e = lirePoche(db, hid, p.membre);
+        const o = p.ligne;
+        const voulu = c2(Math.max(0, Math.min(o.cible, o.mis_de_cote + montantVoulu)));
+        const possible = c2(Math.min(voulu, o.mis_de_cote + Math.max(0, e.disponible)));
+        if (montantVoulu > 0 && possible <= o.mis_de_cote)
+            return { erreur: `${p.membre.prenom} n'a plus rien de disponible à mettre de côté.` };
+        db.raw.prepare("UPDATE poche_objectifs SET mis_de_cote = ? WHERE id = ?").run(montantVoulu > 0 ? possible : voulu, o.id);
+        return null;
+    };
     api.post("/poche/objectifs/:id/mettre", async (c) => {
         const hid = ctx.household(c).id;
         const p = proprietaire(hid, "poche_objectifs", c.req.param("id"));
         if (!p)
             return c.json({ error: "introuvable" }, 404);
         const b = z.object({ montant: z.number().min(-10_000).max(10_000) }).parse(await c.req.json());
-        const e = lirePoche(db, hid, p.membre);
-        const o = p.ligne;
-        const voulu = c2(Math.max(0, Math.min(o.cible, o.mis_de_cote + b.montant)));
-        const possible = c2(Math.min(voulu, o.mis_de_cote + Math.max(0, e.disponible)));
-        if (b.montant > 0 && possible <= o.mis_de_cote)
-            return c.json({ error: "disponible", message: `${p.membre.prenom} n'a plus rien de disponible à mettre de côté.` }, 400);
-        db.raw.prepare("UPDATE poche_objectifs SET mis_de_cote = ? WHERE id = ?").run(b.montant > 0 ? possible : voulu, o.id);
+        const r = mettre(hid, p, b.montant);
+        if (r)
+            return c.json({ error: "disponible", message: r.erreur }, 400);
         return c.json(lirePoche(db, hid, p.membre));
     });
     /** The goal is bought: what was set aside becomes a spending, the goal is closed. */
@@ -154,5 +164,106 @@ export function monterPoche(api, db, ctx) {
             return c.json({ error: "introuvable" }, 404);
         db.raw.prepare("DELETE FROM poche_missions WHERE id = ?").run(c.req.param("id"));
         return c.json(lirePoche(db, hid, p.membre));
+    });
+    // ----- the child's own link: no account, revocable, one per child -----
+    const lienActif = (hid, mid) => db.raw.prepare("SELECT token, cree_le FROM poche_liens WHERE household_id = ? AND member_id = ? AND revoque = 0 ORDER BY cree_le DESC").get(hid, mid);
+    api.get("/poche/:membre/lien", (c) => {
+        const m = enfant(c);
+        if (!m)
+            return refus(c);
+        const l = lienActif(ctx.household(c).id, m.id);
+        return c.json({ token: l?.token ?? null, cree_le: l?.cree_le ?? null });
+    });
+    /** A new link: the previous one stops working. */
+    api.post("/poche/:membre/lien", (c) => {
+        const hid = ctx.household(c).id;
+        const m = enfant(c);
+        if (!m)
+            return refus(c);
+        db.raw.prepare("UPDATE poche_liens SET revoque = 1 WHERE household_id = ? AND member_id = ?").run(hid, m.id);
+        const token = randomBytes(24).toString("hex");
+        const cree_le = new Date().toISOString();
+        db.raw.prepare("INSERT INTO poche_liens (token, household_id, member_id, cree_le) VALUES (?, ?, ?, ?)").run(token, hid, m.id, cree_le);
+        return c.json({ token, cree_le }, 201);
+    });
+    api.delete("/poche/:membre/lien", (c) => {
+        const hid = ctx.household(c).id;
+        const m = enfant(c);
+        if (!m)
+            return refus(c);
+        db.raw.prepare("UPDATE poche_liens SET revoque = 1 WHERE household_id = ? AND member_id = ?").run(hid, m.id);
+        return c.json({ token: null, cree_le: null });
+    });
+    // ----- chores the child says are done: a parent confirms (the amount then joins the kitty) or declines -----
+    const demande = (c) => {
+        const hid = ctx.household(c).id;
+        const d = db.raw.prepare("SELECT * FROM poche_demandes WHERE id = ? AND household_id = ?").get(c.req.param("id"), hid);
+        const m = d && enfants(hid).find((x) => x.id === d.member_id);
+        return d && m ? { hid, d, m } : null;
+    };
+    api.post("/poche/demandes/:id/valider", async (c) => {
+        const x = demande(c);
+        if (!x)
+            return c.json({ error: "introuvable" }, 404);
+        const b = z.object({ montant: montant.optional() }).parse(await c.req.json().catch(() => ({})));
+        if (x.d.type === "proposee") // the parents may change the pay before saying yes; the chore joins the child's list
+            db.raw.prepare("INSERT INTO poche_missions (id, household_id, member_id, titre, montant, cree_le) VALUES (?, ?, ?, ?, ?, ?)").run(randomUUID(), x.hid, x.m.id, x.d.titre, c2(b.montant ?? x.d.montant), new Date().toISOString());
+        else
+            ajouter(x.hid, x.m.id, "mission", x.d.montant, x.d.titre, auj());
+        db.raw.prepare("DELETE FROM poche_demandes WHERE id = ?").run(x.d.id);
+        return c.json(lirePoche(db, x.hid, x.m));
+    });
+    api.delete("/poche/demandes/:id", (c) => {
+        const x = demande(c);
+        if (!x)
+            return c.json({ error: "introuvable" }, 404);
+        db.raw.prepare("DELETE FROM poche_demandes WHERE id = ?").run(x.d.id);
+        return c.json(lirePoche(db, x.hid, x.m));
+    });
+    /** Public side (the link is the key): the child's view, a chore done, money set aside for a goal. */
+    const parLien = (c) => {
+        const l = db.raw.prepare("SELECT household_id, member_id FROM poche_liens WHERE token = ? AND revoque = 0").get(c.req.param("token"));
+        const m = l && enfants(l.household_id).find((x) => x.id === l.member_id);
+        return l && m ? { hid: l.household_id, m } : null;
+    };
+    const perdu = (c) => c.json({ error: "introuvable", message: "Ce lien ne marche plus : demande un nouveau lien à tes parents." }, 404);
+    api.get("/poche-ado/:token", (c) => { const x = parLien(c); return x ? c.json(vueAdo(lirePoche(db, x.hid, x.m))) : perdu(c); });
+    api.post("/poche-ado/:token/missions/:id", (c) => {
+        const x = parLien(c);
+        if (!x)
+            return perdu(c);
+        const mi = db.raw.prepare("SELECT * FROM poche_missions WHERE id = ? AND household_id = ? AND member_id = ?").get(c.req.param("id"), x.hid, x.m.id);
+        if (!mi)
+            return c.json({ error: "introuvable", message: "Cette mission n'existe plus." }, 404);
+        const deja = db.raw.prepare("SELECT 1 FROM poche_demandes WHERE household_id = ? AND member_id = ? AND mission_id = ?").get(x.hid, x.m.id, mi.id);
+        const n = db.raw.prepare("SELECT COUNT(*) n FROM poche_demandes WHERE household_id = ? AND member_id = ?").get(x.hid, x.m.id).n;
+        if (!deja && n < MAX_DEMANDES)
+            db.raw.prepare("INSERT INTO poche_demandes (id, household_id, member_id, type, mission_id, titre, montant, cree_le) VALUES (?, ?, ?, 'faite', ?, ?, ?, ?)").run(randomUUID(), x.hid, x.m.id, mi.id, mi.titre, mi.montant, new Date().toISOString());
+        return c.json(vueAdo(lirePoche(db, x.hid, x.m)));
+    });
+    /** The child suggests a chore and the pay: it joins their list once a parent says yes. */
+    api.post("/poche-ado/:token/propositions", async (c) => {
+        const x = parLien(c);
+        if (!x)
+            return perdu(c);
+        const b = z.object({ titre: z.string().trim().min(2).max(60), montant: z.number().positive().max(200) }).parse(await c.req.json());
+        const n = db.raw.prepare("SELECT COUNT(*) n FROM poche_demandes WHERE household_id = ? AND member_id = ?").get(x.hid, x.m.id).n;
+        if (n >= MAX_DEMANDES)
+            return c.json({ error: "plein", message: "Tu as déjà beaucoup de demandes en attente : attends la réponse de tes parents." }, 429);
+        db.raw.prepare("INSERT INTO poche_demandes (id, household_id, member_id, type, mission_id, titre, montant, cree_le) VALUES (?, ?, ?, 'proposee', NULL, ?, ?, ?)").run(randomUUID(), x.hid, x.m.id, b.titre, c2(b.montant), new Date().toISOString());
+        return c.json(vueAdo(lirePoche(db, x.hid, x.m)), 201);
+    });
+    api.post("/poche-ado/:token/objectifs/:id/mettre", async (c) => {
+        const x = parLien(c);
+        if (!x)
+            return perdu(c);
+        const p = proprietaire(x.hid, "poche_objectifs", c.req.param("id"));
+        if (!p || p.membre.id !== x.m.id)
+            return c.json({ error: "introuvable", message: "Cet objectif n'existe plus." }, 404);
+        const b = z.object({ montant: z.number().min(-10_000).max(10_000) }).parse(await c.req.json());
+        const r = mettre(x.hid, p, b.montant);
+        if (r)
+            return c.json({ error: "disponible", message: "Tu n'as plus rien de disponible à mettre de côté." }, 400);
+        return c.json(vueAdo(lirePoche(db, x.hid, x.m)));
     });
 }

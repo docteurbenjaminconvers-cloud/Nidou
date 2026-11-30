@@ -174,7 +174,7 @@ export function createApi(db, opts) {
      * without a session every route answers 401 `non_connecte`. LUCIEN_AUTH=0 keeps the single-household prototype.
      */
     api.use("*", async (c, next) => {
-        if (c.req.path.includes("/auth/") || c.req.path.endsWith("/inbox") || c.req.path.endsWith("/bank/webhook") || c.req.path.endsWith("/bank/callback") || c.req.path.endsWith("/bank/eb/callback") || c.req.path.endsWith("/stripe/webhook") || c.req.path.endsWith("/waitlist") || (c.req.path.endsWith("/partenaires") && c.req.method === "POST") || /^(\/api)?\/admin\//.test(c.req.path) || (c.req.path.endsWith("/ia/depense") && adminOk(c.req.header("authorization"))) || c.req.path.includes("/veille/p/") || c.req.path.includes("/signature/p/") || c.req.path.includes("/comptable/") || /\/agenda\/[^/]+\.ics$/.test(c.req.path) || c.req.path.endsWith("/veille/callback"))
+        if (c.req.path.includes("/auth/") || c.req.path.endsWith("/inbox") || c.req.path.endsWith("/bank/webhook") || c.req.path.endsWith("/bank/callback") || c.req.path.endsWith("/bank/eb/callback") || c.req.path.endsWith("/stripe/webhook") || c.req.path.endsWith("/waitlist") || (c.req.path.endsWith("/partenaires") && c.req.method === "POST") || /^(\/api)?\/admin\//.test(c.req.path) || (c.req.path.endsWith("/ia/depense") && adminOk(c.req.header("authorization"))) || c.req.path.includes("/veille/p/") || c.req.path.includes("/signature/p/") || c.req.path.includes("/comptable/") || c.req.path.includes("/poche-ado/") || /\/agenda\/[^/]+\.ics$/.test(c.req.path) || c.req.path.endsWith("/veille/callback"))
             return next();
         let row;
         let user = null;
@@ -1454,6 +1454,13 @@ Cette lettre vous est adressÃ©e par ${b.expediteur.nom} (${moi}), qui l'a validÃ
             budget: txs.length ? budgetReport(txs, docs, db.listDecisions(hid)) : null,
             prevision: solde !== null && txs.length ? prevoirFinDeMois(solde, txs, today) : null,
             etapes, pro_a_verifier: analyseProFoyer(db, hid).a_verifier, aSituation: etapes.length > 0,
+            prix: {
+                possible: modelFor("precis")?.provider === "anthropic" && db.effectivePlan(db.getHousehold(hid)) !== "gratuit",
+                recherches: docs.filter(O.comparable).flatMap((d) => {
+                    const r = O.derniereRecherche(db, hid, d.id);
+                    return r ? [{ document_id: d.id, cherche_le: r.cherche_le, paye_mensuel: r.paye_mensuel, meilleure_economie: Math.max(0, ...r.offres.map((o) => o.economie_annuelle ?? 0)) || null }] : [];
+                }),
+            },
         });
         const masquees = new Set(db.getModuleData(hid, "remarques")?.masquees ?? []);
         return toutes.filter((r) => !masquees.has(r.cle));

@@ -24,11 +24,15 @@ const ATTRIBUTS = ["placeholder", "aria-label", "title"] as const;
 /** Never translated: letters and documents the person will send, typed values. */
 const exclu = (el: Element | null) => !!el?.closest("pre, textarea, [contenteditable], [data-pas-traduire]");
 
+/** For code that looks for a French text on screen (the guided tour): its English when the app is in English. */
+export let enAnglais: (s: string) => string = (s) => s;
+
 export async function demarrerTraduction(): Promise<void> {
   if (langueChoisie() !== "en") return;
   document.documentElement.lang = "en";
   const d = (await import("../../../server/src/i18n/en.json")).default as unknown as Dico;
   const t = traducteur(d);
+  enAnglais = (s) => t(s) ?? s;
   const faits = new WeakMap<Node, string>(); // node → the English we wrote, so our own writes are not re-translated
 
   const texte = (n: Text) => {
