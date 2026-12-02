@@ -73,3 +73,10 @@ export function preparerDeclaration(docs: PapierDeclaration[], membres: MembreDe
   ];
   return { annee, rubriques };
 }
+
+/** For « Lucien a remarqué » : how many receipts and school children were found. */
+export const resumeDeclaration = (d: { annee: number; rubriques: RubriqueDeclaration[] }) => ({
+  annee: d.annee,
+  justificatifs: d.rubriques.reduce((n, r) => n + r.lignes.length, 0),
+  enfants: d.rubriques.find((r) => r.cle === "scolarite")?.enfants?.length ?? 0,
+});

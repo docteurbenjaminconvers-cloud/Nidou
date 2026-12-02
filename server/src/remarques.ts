@@ -21,6 +21,8 @@ export interface Contexte {
   pro_a_verifier: number;
   aSituation: boolean;
   /** « Chercher moins cher » : the last search of each contract (observatoire.ts), and whether searching is open to this household. */
+  /** « Ma déclaration » : what Lucien found for the coming tax return (declaration.ts), counted. */
+  declaration?: { annee: number; justificatifs: number; enfants: number };
   prix?: { recherches: { document_id: string; cherche_le: string; meilleure_economie: number | null; paye_mensuel: number }[]; possible: boolean };
 }
 const COMPARABLES = ["energie", "telecom", "assurance", "abonnement"];
@@ -78,6 +80,14 @@ export function remarquer(c: Contexte): Remarque[] {
       out.push({ cle: `garantie:${d.id}:${d.date_fin}`, niveau: "info", titre: `La garantie de « ${d.title} » se termine le ${dateFr(d.date_fin)}`,
         detail: "Si l'appareil a un défaut, même léger, faites-le constater avant cette date.", action: { libelle: "Voir le papier", route: `doc/${d.id}` } });
     }
+  }
+
+  // --- the tax return, in its season (from 1 April to 10 June): the receipts are already gathered, box by box
+  if (c.declaration && t.slice(5) >= "04-01" && t.slice(5) <= "06-10" && (c.declaration.justificatifs || c.declaration.enfants)) {
+    const d = c.declaration, n = d.justificatifs;
+    out.push({ cle: `declaration:${d.annee}`, niveau: "conseil", titre: `Déclaration des revenus ${d.annee} : ${n ? `${n} justificatif${n > 1 ? "s" : ""} déjà retrouvé${n > 1 ? "s" : ""}` : "vos enfants scolarisés à déclarer"}`,
+      detail: "Dons, garde des enfants, services à la personne, enfants au collège ou au lycée : Lucien les a rangés case par case. Vérifiez chaque montant sur impots.gouv.fr avant de déclarer.",
+      action: { libelle: "Voir ma déclaration", route: "declaration" } });
   }
 
   // --- prices (observatoire, second step): a search that found less, then once a year the biggest contract not checked

@@ -56,6 +56,7 @@ import { AUTH_ON, consommerLien, cookieHeader, demandeAutorisee, demanderLien, e
 import { agendaSemaine, familleReport, echeancesFamille, JOURS, coutsParMembre } from "./famille.js";
 import { accuserReception, boiteAddress, fromBrevo, processInboundEmail, type InboundEmail } from "./inbox.js";
 import * as O from "./observatoire.js";
+import { preparerDeclaration, resumeDeclaration } from "./declaration.js";
 import { courrierRelance, marquerRepondu, mediateurPour, poserAttente, suivisCourriers, type LettreGardee } from "./suiviCourriers.js";
 import { iaPourPapier, RESUME_SANS_IA } from "./iaChoix.js";
 import { parseStatement, merchantOf, categorise, ruleCategory, fingerprint, TX_CATEGORIES, TX_LABEL, type ParsedTx } from "./transactions.js";
@@ -1416,6 +1417,7 @@ Cette lettre vous est adressÃ©e par ${b.expediteur.nom} (${moi}), qui l'a validÃ
       budget: txs.length ? budgetReport(txs, docs, db.listDecisions(hid)) : null,
       prevision: solde !== null && txs.length ? prevoirFinDeMois(solde, txs, today) : null,
       etapes, pro_a_verifier: analyseProFoyer(db, hid).a_verifier, aSituation: etapes.length > 0,
+      declaration: resumeDeclaration(preparerDeclaration(docs, db.listMembers(hid), today)),
       prix: {
         possible: modelFor("precis")?.provider === "anthropic" && db.effectivePlan(db.getHousehold(hid)!) !== "gratuit",
         recherches: docs.filter(O.comparable).flatMap((d) => {

@@ -77,3 +77,13 @@ test("Lucien a remarqué : offres moins chères trouvées, et la comparaison une
   r = remarquer({ ...base, documents, prix: { possible: false, recherches: [{ document_id: "box", cherche_le: "2026-11-25T10:00:00Z", paye_mensuel: 45, meilleure_economie: 30 }, { document_id: "mrh", cherche_le: "2026-08-01T10:00:00Z", paye_mensuel: 20, meilleure_economie: 90 }] } });
   assert.equal(r.filter((x) => x.cle.startsWith("prix")).length, 0);
 });
+
+test("Lucien a remarqué : la déclaration de revenus, d'avril au 10 juin seulement", () => {
+  const base = { membres: [], documents: [], echeances: [], budget: null, prevision: null, etapes: [], pro_a_verifier: 0, aSituation: false, declaration: { annee: 2026, justificatifs: 3, enfants: 1 } };
+  const r = remarquer({ ...base, aujourdhui: "2027-04-12" });
+  const d = r.find((x) => x.cle === "declaration:2026")!;
+  assert.match(d.titre, /3 justificatifs déjà retrouvés/); assert.equal(d.action?.route, "declaration");
+  assert.equal(remarquer({ ...base, aujourdhui: "2027-03-20" }).some((x) => x.cle.startsWith("declaration")), false);
+  assert.equal(remarquer({ ...base, aujourdhui: "2027-06-20" }).some((x) => x.cle.startsWith("declaration")), false);
+  assert.equal(remarquer({ ...base, aujourdhui: "2027-04-12", declaration: { annee: 2026, justificatifs: 0, enfants: 0 } }).some((x) => x.cle.startsWith("declaration")), false);
+});

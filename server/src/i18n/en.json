@@ -2859,9 +2859,117 @@
   "Trop-perçu, avoir dû": "Overpayment, credit due",
   "achats encore garantis": "purchases still under guarantee",
   "achat encore garanti": "purchase still under guarantee",
-  "Fait": "Done"
+  "Fait": "Done",
+  "Ex. J'ai payé cette facture le 20 août par virement (référence …). Je joins la preuve si besoin.": "E.g. I paid this bill on 20 August by transfer (reference …). I'll attach proof if needed.",
+  "Ex. Le montant facturé ne correspond pas au tarif prévu : je devais payer … et on me réclame ….": "E.g. The amount billed doesn't match the agreed price: I was due to pay … and I'm being charged ….",
+  "Ex. Je n'habite plus à cette adresse depuis … / ce contrat n'est pas à mon nom.": "E.g. I haven't lived at this address since … / this contract isn't in my name.",
+  "Ex. Je n'ai jamais reçu la facture d'origine, seulement cette relance avec des frais.": "E.g. I never received the original bill, only this reminder with fees.",
+  "Ex. L'intervention prévue le … n'a pas eu lieu / le problème n'est toujours pas réglé.": "E.g. The visit planned on … didn't happen / the problem still isn't fixed.",
+  "Ex. On m'a prélevé … le … alors que mon abonnement est à ….": "E.g. I was charged … on … whereas my subscription is ….",
+  "Ex. La facture du … a été prélevée deux fois, le … et le ….": "E.g. The bill of … was taken twice, on … and on ….",
+  "Ex. J'ai résilié le … (lettre envoyée le …) et vous avez encore prélevé … le ….": "E.g. I cancelled on … (letter sent on …) and you still took … on ….",
+  "Ex. Commande du … jamais livrée malgré mes relances du ….": "E.g. Order of … never delivered despite my reminders of ….",
+  "Ex. Ma régularisation annuelle fait apparaître un trop-perçu de … en ma faveur.": "E.g. My annual adjustment shows an overpayment of … in my favour.",
+  "Racontez simplement : les dates, les montants, ce que vous avez déjà fait.": "Just tell it simply: the dates, the amounts, what you've already done.",
+  "Noté : réponse reçue": "Noted: answer received",
+  "Suivi de votre courrier": "Tracking your letter",
+  "Courrier envoyé": "Letter sent",
+  "Relance envoyée": "Reminder sent",
+  "Réponse reçue": "Answer received",
+  "Réponse attendue": "Answer expected",
+  "Sans nouvelles le": "No news on",
+  "la relance, déjà rédigée": "the reminder, already written",
+  ". C'est noté dans votre agenda.": ". It's in your calendar.",
+  "jours sans réponse": "days without an answer",
+  "Il est temps de relancer. J'ai préparé la lettre : vous la relisez, puis elle part au même destinataire.": "Time to send a reminder. I've prepared the letter: you read it over, then it goes to the same recipient.",
+  "Toujours sans réponse après la relance": "Still no answer after the reminder",
+  "L'étape suivante est gratuite : saisir": "The next step is free: refer the matter to",
+  "Dans votre cas, à partir du": "In your case, from",
+  "À joindre : ce papier et vos": "To attach: this paper and your",
+  "courriers (vous les avez reçus en copie par email).": "letters (you received them in copy by email).",
+  "Ouvrir le site du médiateur": "Open the ombudsman's website",
+  "Relancer sans attendre": "Send a reminder now",
+  "Finalement, pas de vraie réponse": "In the end, no real answer",
+  "J'ai reçu une réponse": "I received an answer",
+  "Expliquez-moi la situation": "Tell me what happened",
+  "en quelques phrases. Dates, montants, ce que vous avez déjà fait : je m'occupe de la tournure et des références.": "in a few sentences. Dates, amounts, what you've already done: I'll take care of the wording and the references.",
+  "Lucien lit le courrier et rédige…": "Lucien is reading the letter and writing…",
+  "Voici la relance : elle rappelle votre premier courrier, fixe quinze jours pour répondre et annonce le médiateur. Même destinataire": "Here's the reminder: it recalls your first letter, sets fifteen days to answer and mentions the ombudsman. Same recipient",
+  "Voici le courrier": "Here's the letter",
+  " (modèle, sans l'IA)": " (template, without AI)",
+  ". J'ai lu le destinataire dans «": ". I read the recipient in “",
+  ", avec son adresse email": ", with their email address",
+  " ; je n'y ai pas trouvé d'adresse email": "; I found no email address in it",
+  "Adresse du destinataire": "Recipient's address",
+  "Email lu dans le papier": "Email read in the paper",
+  "Expéditeur": "Sender",
+  "Votre adresse postale\n12 rue des Lilas, 34000 Montpellier": "Your postal address\n12 rue des Lilas, 34000 Montpellier",
+  "Références": "References",
+  "Envoyer ce courrier par email ?": "Send this letter by email?",
+  ", au nom de": ", in the name of",
+  ", le courrier joint en PDF.": ", with the letter attached as a PDF.",
+  "Vous êtes en copie": "You're copied in",
+  "et la réponse vous arrive directement.": "and the answer comes straight to you.",
+  "Aucune adresse email dans ce papier": "No email address in this paper",
+  "Bientôt : Lucien l'envoie en recommandé avec avis de réception": "Coming soon: Lucien sends it by registered mail with acknowledgement of receipt",
+  "Recommandé avec AR": "Registered mail with receipt",
+  "Ajoutez votre nom et votre adresse postale : ils figurent en haut du courrier, Lucien les retient pour les prochains.": "Add your name and postal address: they go at the top of the letter, and Lucien remembers them for next time.",
+  "Réécrire": "Rewrite",
+  "Courrier envoyé à": "Letter sent to",
+  "Vous l'avez reçu en copie. La réponse arrivera directement dans votre boîte mail. Je surveille avec vous : sans nouvelles dans 15 jours, je vous le rappelle": "You received a copy. The answer will come straight to your inbox. I'm keeping an eye on it with you: with no news in 15 days, I'll remind you",
+  " et la relance sera prête": " and the reminder will be ready",
+  "Écrire un autre courrier": "Write another letter",
+  "relié": "linked",
+  "dépenses, économies, fin de mois": "spending, savings, end of month",
+  "va dans Vie pro, à part du budget": "goes to Work life, separate from the budget",
+  "Ne pas suivre": "Don't track",
+  "aucune opération importée": "no transactions imported",
+  "Enregistré": "Saved",
+  "Enregistrement impossible, réessayez": "Couldn't save, try again",
+  "Lucien a fait une proposition pour chacun : vérifiez, corrigez si besoin, puis validez. Seul le « Budget du foyer » compte dans vos dépenses.": "Lucien has suggested where each one goes: check, correct if needed, then confirm. Only the “Household budget” counts in your spending.",
+  "Les comptes « Ne pas suivre » : leurs opérations déjà importées seront effacées de Lucien (rien ne change à la banque).": "Accounts set to “Don't track”: their imported transactions will be deleted from Lucien (nothing changes at the bank).",
+  "Voir le second papier": "See the second paper",
+  "Rangé pour toute la famille": "Filed for the whole family",
+  "L'original, le texte et les numéros complets s'ouvrent après Face ID, empreinte ou un code par email.": "The original, the text and the full numbers open after Face ID, a fingerprint or a code by email.",
+  "Cette consultation est notée dans votre journal des accès.": "This viewing is noted in your access log.",
+  "Déverrouiller": "Unlock",
+  "N° du document": "Document no.",
+  "Délivré le": "Issued on",
+  "Valable jusqu'au": "Valid until",
+  "Rien de plus à relever sur ce papier": "Nothing more to read on this paper",
+  "Lucien peut relire cette pièce pour reprendre son numéro et sa date de validité.": "Lucien can read this document again to pick up its number and expiry date.",
+  "Numéro et validité relevés": "Number and expiry read",
+  "Lucien n'a pas pu lire le numéro": "Lucien couldn't read the number",
+  "Adresse, email, téléphone, IBAN, références : Lucien peut les relever sur ce papier pour vos courriers et paiements.": "Address, email, phone, IBAN, references: Lucien can pick them up from this paper for your letters and payments.",
+  "Téléphone": "Phone",
+  "À payer avant le": "To pay before",
+  "Coordonnées et références": "Contact details and references",
+  "Dons, garde des enfants, services à la personne, enfants au collège ou au lycée : Lucien les a rangés case par case. Vérifiez chaque montant sur impots.gouv.fr avant de déclarer.": "Donations, childcare, home services, children at secondary school: Lucien has filed them box by box. Check every amount on impots.gouv.fr before declaring.",
+  "Voir ma déclaration": "See my tax return",
+  "Autre chose": "Something else",
+  "Budget du foyer": "Household budget",
+  "seul le solde compte, dans le bilan": "only the balance counts, in the balance sheet",
+  "Adresse postale": "Postal address",
+  "Professionnel": "Business",
+  "Location / SCI": "Rental / property company"
  },
  "motifs": [
+  [
+   "Solde du foyer {0} · mis à jour le {1}",
+   "Household balance {0} · updated {1}"
+  ],
+  [
+   " · mis à jour le {0}",
+   " · updated {0}"
+  ],
+  [
+   "{0} · mis à jour le {1}",
+   "{0} · updated {1}"
+  ],
+  [
+   "· mis à jour le {0}",
+   "· updated {0}"
+  ],
   [
    "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Ouvrir Lucien</title>\n<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#fbf3f6;font-family:system-ui,-apple-system,sans-serif;color:#3b2a3a}main{max-width:340px;padding:24px;text-align:center}h1{font-family:Georgia,serif;font-style:italic;font-weight:600;font-size:30px;margin:0 0 8px}p{color:#6b5a69;line-height:1.5}button{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:14px;background:#d9634a;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}</style></head>\n<body><main><h1>Lucien</h1><p>Touchez le bouton pour ouvrir Lucien sur cet appareil.</p>\n<form method=\"post\" action=\"lien\"><input type=\"hidden\" name=\"token\" value=\"{0}\"><button type=\"submit\">Ouvrir Lucien</button></form></main></body></html>",
    "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Open Lucien</title>\n<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#fbf3f6;font-family:system-ui,-apple-system,sans-serif;color:#3b2a3a}main{max-width:340px;padding:24px;text-align:center}h1{font-family:Georgia,serif;font-style:italic;font-weight:600;font-size:30px;margin:0 0 8px}p{color:#6b5a69;line-height:1.5}button{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:14px;background:#d9634a;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}</style></head>\n<body><main><h1>Lucien</h1><p>Tap the button to open Lucien on this device.</p>\n<form method=\"post\" action=\"lien\"><input type=\"hidden\" name=\"token\" value=\"{0}\"><button type=\"submit\">Open Lucien</button></form></main></body></html>"
@@ -5115,10 +5223,6 @@
    "{0} things overdue"
   ],
   [
-   "Solde du foyer {0} · mis à jour le {1}",
-   "Household balance {0} · updated {1}"
-  ],
-  [
    "Lien valable jusqu'au {0}",
    "Link valid until {0}"
   ],
@@ -5169,6 +5273,70 @@
   [
    "Aujourd'hui : {0} à {1}",
    "Today: {0} at {1}"
+  ],
+  [
+   "notée le {0}",
+   "noted on {0}"
+  ],
+  [
+   "Courrier envoyé à {0}",
+   "Letter sent to {0}"
+  ],
+  [
+   "Références : {0}",
+   "References: {0}"
+  ],
+  [
+   "« {0} » : racontez-moi",
+   "“{0}”: tell me about it"
+  ],
+  [
+   "À {0}, vous en copie · gratuit",
+   "To {0}, you in copy · free"
+  ],
+  [
+   "L'autorisation de votre banque expire dans {0} jour{1}.",
+   "Your bank's authorisation expires in {0} day{1}."
+  ],
+  [
+   "Enregistré : {0} opérations retirées",
+   "Saved: {0} transactions removed"
+  ],
+  [
+   "Ne plus suivre « {0} » ? Ses opérations déjà importées seront effacées de Lucien (rien ne change à la banque).",
+   "Stop tracking “{0}”? Its imported transactions will be deleted from Lucien (nothing changes at the bank)."
+  ],
+  [
+   "Où vont vos {0} comptes ?",
+   "Where do your {0} accounts go?"
+  ],
+  [
+   "Destination de {0}",
+   "Where {0} goes"
+  ],
+  [
+   "Rangé pour {0}",
+   "Filed for {0}"
+  ],
+  [
+   "{0} (lien valable jusqu'au {1})",
+   "{0} (link valid until {1})"
+  ],
+  [
+   "Déclaration des revenus {0} : {1} justificatifs déjà retrouvés",
+   "{0} tax return: {1} receipts already found"
+  ],
+  [
+   "Déclaration des revenus {0} : {1} justificatif déjà retrouvé",
+   "{0} tax return: {1} receipt already found"
+  ],
+  [
+   "Déclaration des revenus {0} : vos enfants scolarisés à déclarer",
+   "{0} tax return: your children in school to declare"
+  ],
+  [
+   "{0} · à confirmer",
+   "{0} · to confirm"
   ]
  ]
 }

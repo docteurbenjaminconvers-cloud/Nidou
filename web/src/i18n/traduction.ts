@@ -43,7 +43,8 @@ export async function demarrerTraduction(): Promise<void> {
     if (e !== null && e !== v) { faits.set(n, e); n.nodeValue = e; }
   };
   const attributs = (el: Element) => {
-    if (exclu(el)) return;
+    if (el.closest("pre, [contenteditable], [data-pas-traduire]")) return; // a text box's placeholder is the app's own words
+    if (el.parentElement && exclu(el.parentElement)) return;
     for (const a of ATTRIBUTS) {
       const v = el.getAttribute(a);
       if (!v) continue;

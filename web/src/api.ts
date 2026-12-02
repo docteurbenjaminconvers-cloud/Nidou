@@ -45,6 +45,7 @@ export interface SignaturePublique {
 }
 import { scenarios } from "../../server/src/urgence";
 import { articlesDe } from "../../server/src/coursesTexte";
+import { preparerDeclaration, resumeDeclaration } from "../../server/src/declaration";
 import { MOTIFS } from "../../server/src/courriersMotifs";
 import { soldes as soldesPartages, suggestions as suggestionsPartages } from "../../server/src/partagesCalcul";
 import { pointSemaine } from "../../server/src/semaine";
@@ -1540,6 +1541,7 @@ function remarquesDemo(state: { famille: FamilleReport; docs: Doc[]; verifPro: R
   const regles = remarquer({
     aujourdhui: new Date().toISOString().slice(0, 10), membres: state.famille.membres as never, documents: state.docs as never, echeances: [],
     budget: null, prevision: null, etapes: [], pro_a_verifier: analyseProDemo(state.verifPro).a_verifier, aSituation: false,
+    declaration: resumeDeclaration(preparerDeclaration(state.docs as never, state.famille.membres as never, new Date().toISOString().slice(0, 10))),
   }) as Remarque[];
   return [decouvert, ...regles];
 }
