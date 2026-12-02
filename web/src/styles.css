@@ -1801,3 +1801,17 @@ section.visite-cible { padding: 10px; margin-left: -10px; margin-right: -10px; }
 .gar-etat { display: inline-block; margin-top: 5px; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--line); color: var(--mist); }
 .gar-etat.ok { background: var(--moss-soft); color: var(--mint-ink); }
 .gar-etat.bientot { background: var(--yolk-soft); color: #7a5a0e; }
+
+/* Ma déclaration */
+.decl-carte { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin: 14px 0; }
+.decl-carte .list { box-shadow: none; margin: 8px -6px 0; }
+.decl-tete { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.decl-tete h2 { font-size: 18px; margin: 0; }
+.decl-total { font-family: var(--display); font-size: 22px; }
+.decl-case { display: inline-block; font-weight: 800; font-size: 12.5px; letter-spacing: .02em; background: var(--yolk-soft); color: #7a5a0e; border-radius: 8px; padding: 4px 8px; white-space: nowrap; }
+.decl-enfants { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.decl-enfants li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.decl-enfants li span:not(.decl-case) { color: var(--mist); }
+.decl-vides { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.decl-vides li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; }
+.decl-vides small { display: block; color: var(--mist); }

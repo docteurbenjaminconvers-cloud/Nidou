@@ -2790,7 +2790,76 @@
   "à gagner": "to save",
   "Les comptes du foyer, présentés comme ceux d'une entreprise": "The household accounts, laid out like a company's",
   "Les comptes du foyer, présentés comme ceux d'une entreprise.": "The household accounts, laid out like a company's.",
-  "Les comptes du foyer, présentés comme ceux d'une entreprise : compte de résultat, prévisionnel, patrimoine net, ratios.": "The household accounts, laid out like a company's: income statement, forecast, net worth, ratios."
+  "Les comptes du foyer, présentés comme ceux d'une entreprise : compte de résultat, prévisionnel, patrimoine net, ratios.": "The household accounts, laid out like a company's: income statement, forecast, net worth, ratios.",
+  "Garantie jusqu'au": "Guarantee until",
+  "Inventaire téléchargé": "Inventory downloaded",
+  "Achats et garanties": "Purchases and guarantees",
+  "Vos factures d'achat : ce qui est encore garanti, et quoi faire en cas de panne.": "Your purchase invoices: what is still under guarantee, and what to do when something breaks.",
+  "Photographiez la facture d'un achat (électroménager, téléphone, meuble…) et choisissez « Garantie » : Lucien calcule la fin de garantie et vous prévient un mois avant.": "Photograph the invoice of a purchase (appliance, phone, furniture…) and choose “Guarantee”: Lucien works out when the guarantee ends and reminds you a month before.",
+  "Ajouter une facture d'achat": "Add a purchase invoice",
+  "Date d'achat à compléter": "Purchase date to fill in",
+  "Une panne ?": "Something broke?",
+  "Pendant deux ans après la livraison, adressez-vous au vendeur, pas au fabricant : il doit réparer ou remplacer l'objet sans frais.": "For two years after delivery, contact the seller, not the maker: they must repair or replace the item free of charge.",
+  "Ouvrez la facture ci-dessus et touchez « Faire jouer la garantie » : Lucien rédige la lettre avec la date d'achat, le prix et les articles de loi.": "Open the invoice above and tap “Claim the guarantee”: Lucien writes the letter with the purchase date, the price and the articles of law.",
+  "Le vendeur a trente jours pour la réparation ou le remplacement. Sans réponse, Lucien prépare la relance.": "The seller has thirty days to repair or replace it. Without an answer, Lucien prepares the reminder.",
+  "Après une réparation sous garantie, le délai est prolongé. Gardez la facture tant que vous avez l'objet.": "After a repair under guarantee, the period is extended. Keep the invoice as long as you have the item.",
+  "Pour votre assurance": "For your insurer",
+  "Après un vol, un incendie ou un dégât des eaux, l'assureur demande la liste et la valeur des biens. Elle est prête : objet, vendeur, date et prix.": "After a theft, a fire or water damage, the insurer asks for the list and value of your belongings. It's ready: item, seller, date and price.",
+  "Télécharger l'inventaire (tableur)": "Download the inventory (spreadsheet)",
+  "Ma déclaration de revenus": "My tax return",
+  "Ma déclaration": "My tax return",
+  "Rien encore pour cette année. Ajoutez vos reçus fiscaux de dons, l'attestation de la crèche ou de l'assistante maternelle, l'attestation CESU : Lucien les range ici avec leur case.": "Nothing yet for this year. Add your donation tax receipts, the nursery's or childminder's certificate, the CESU certificate: Lucien files them here with their box.",
+  "Ajouter un reçu": "Add a receipt",
+  "Voir le justificatif": "See the receipt",
+  "montant à lire": "amount to read",
+  "À vérifier aussi": "Also check",
+  "Aucun justificatif rangé pour l'instant.": "No receipt filed yet.",
+  "Lucien ne remplit pas votre déclaration et ne calcule pas l'impôt : vérifiez chaque montant et chaque case sur impots.gouv.fr. Les cases sont celles des formulaires de l'an dernier (": "Lucien doesn't fill in your return or work out the tax: check every amount and every box on impots.gouv.fr. The boxes are those of last year's forms (",
+  ") et peuvent changer.": ") and may change.",
+  "Envoyé avec Lucien, l'appli qui range les papiers de la famille.": "Sent with Lucien, the app that files the family's papers.",
+  "Lien indisponible": "Link unavailable",
+  "Semaine calme : rien à payer ni à envoyer dans les 7 jours.": "A quiet week: nothing to pay or send in the next 7 days.",
+  "Gérer": "Manage",
+  "Replier": "Collapse",
+  "Faire jouer la garantie": "Claim the guarantee",
+  "Partager ce papier": "Share this paper",
+  "Un lien pour l'envoyer au notaire, au garage ou à une agence, sans pièce jointe. La personne voit ce papier seulement, et plus rien après la date choisie.": "A link to send it to a notary, a garage or an agency, without an attachment. The person sees this paper only, and nothing after the chosen date.",
+  "Durée du lien": "Link duration",
+  "24 heures": "24 hours",
+  "Lien arrêté : il ne s'ouvre plus": "Link stopped: it no longer opens",
+  "Pas encore ouvert": "Not opened yet",
+  "Dons aux organismes d'aide aux personnes en difficulté": "Donations to organisations helping people in difficulty",
+  "Repas, logement, soins pour les personnes en difficulté (Restos du Cœur, Secours populaire…). Vérifiez sur le reçu fiscal que l'organisme relève bien de cette case, et sur la notice que la date du don ne change pas la case.": "Meals, housing, care for people in difficulty (Restos du Cœur, Secours populaire…). Check on the tax receipt that the organisation belongs in this box, and in the guide that the date of the donation doesn't change the box.",
+  "Autres dons": "Other donations",
+  "Associations, fondations, œuvres d'intérêt général : le montant porté sur chaque reçu fiscal.": "Associations, foundations, public-interest bodies: the amount on each tax receipt.",
+  "Garde des enfants de moins de 6 ans": "Childcare for children under 6",
+  "7GA à 7GC": "7GA to 7GC",
+  "Crèche, assistante maternelle, garderie : le montant de l'attestation, moins les aides de la CAF (complément de libre choix du mode de garde) et le CESU préfinancé. Une case par enfant (7GE à 7GG en résidence alternée).": "Nursery, childminder, day care: the amount on the certificate, minus CAF support (childcare supplement) and prefinanced CESU. One box per child (7GE to 7GG for shared custody).",
+  "Services à la personne, emploi à domicile": "Home services, home help",
+  "Ménage, jardinage, soutien scolaire, aide à domicile : le montant des attestations fiscales annuelles (CESU, organismes de services à la personne), moins les aides reçues.": "Cleaning, gardening, tutoring, home help: the amount on the annual tax certificates (CESU, home-service providers), minus any support received.",
+  "Enfants au collège, au lycée ou dans le supérieur": "Children at secondary school or in higher education",
+  "On ne déclare pas de montant mais le nombre d'enfants à charge scolarisés au 31 décembre, par niveau. Vérifiez la classe de chacun cette année-là.": "You don't declare an amount but the number of dependent children in school on 31 December, by level. Check each one's class that year.",
+  "Il est tombé en panne": "It broke down",
+  "Défectueux dès la livraison": "Faulty on delivery",
+  "Ne correspond pas à ce qui était annoncé": "Not as described",
+  "Que se passe-t-il avec cet achat ? Pendant deux ans, le vendeur doit le réparer ou le remplacer sans frais.": "What's wrong with this purchase? For two years, the seller must repair or replace it free of charge.",
+  "Dons, garde, emploi à domicile : vos montants case par case": "Donations, childcare, home help: your amounts box by box",
+  "Fin de garantie, panne, inventaire pour l'assurance": "Guarantee end, breakdowns, inventory for the insurer",
+  "Pour quel motif voulez-vous contester ce courrier ?": "On what grounds do you want to dispute this letter?",
+  "Pourquoi demandez-vous un remboursement ?": "Why are you asking for a refund?",
+  "C'est déjà payé": "It's already paid",
+  "Le montant est faux": "The amount is wrong",
+  "Je ne suis pas concerné(e)": "It doesn't concern me",
+  "Je n'ai jamais reçu la facture": "I never received the bill",
+  "Service non rendu ou mal fait": "Service not provided or badly done",
+  "Prélevé en trop": "Overcharged",
+  "Payé deux fois": "Paid twice",
+  "Prélevé après résiliation": "Charged after cancellation",
+  "Pas livré, pas rendu": "Not delivered, not provided",
+  "Trop-perçu, avoir dû": "Overpayment, credit due",
+  "achats encore garantis": "purchases still under guarantee",
+  "achat encore garanti": "purchase still under guarantee",
+  "Fait": "Done"
  },
  "motifs": [
   [
@@ -4972,6 +5041,134 @@
   [
    "{0} le {1} de chaque mois",
    "{0} on the {1} of every month"
+  ],
+  [
+   "Bonjour {0}",
+   "Hello {0}"
+  ],
+  [
+   "Bonsoir {0}",
+   "Good evening {0}"
+  ],
+  [
+   "d'achats rangés ({0})",
+   "of purchases filed ({0})"
+  ],
+  [
+   "Garantie terminée depuis le {0}",
+   "Guarantee ended on {0}"
+  ],
+  [
+   "Garantie jusqu'au {0}, dans {1} jours",
+   "Guarantee until {0}, in {1} days"
+  ],
+  [
+   "Garanti jusqu'au {0}{1}",
+   "Guaranteed until {0}{1}"
+  ],
+  [
+   "acheté le {0}",
+   "bought on {0}"
+  ],
+  [
+   "Revenus {0}, à déclarer au printemps {1} : ce que Lucien a retrouvé dans vos papiers, case par case.",
+   "{0} income, to declare in spring {1}: what Lucien found in your papers, box by box."
+  ],
+  [
+   "{0} au collège",
+   "{0} at collège (lower secondary)"
+  ],
+  [
+   "{0} au lycée",
+   "{0} at lycée (upper secondary)"
+  ],
+  [
+   "{0} au supérieur",
+   "{0} in higher education"
+  ],
+  [
+   "partagé par {0}",
+   "shared by {0}"
+  ],
+  [
+   "Ce lien ne donne accès qu'à ce papier, jusqu'au {0}.",
+   "This link only opens this paper, until {0}."
+  ],
+  [
+   "{0} échéance{1} dans les 7 jours",
+   "{0} deadline{1} in the next 7 days"
+  ],
+  [
+   "{0} activité aujourd'hui",
+   "{0} activity today"
+  ],
+  [
+   "{0} activités aujourd'hui",
+   "{0} activities today"
+  ],
+  [
+   "{0} chose en retard",
+   "{0} thing overdue"
+  ],
+  [
+   "{0} choses en retard",
+   "{0} things overdue"
+  ],
+  [
+   "Solde du foyer {0} · mis à jour le {1}",
+   "Household balance {0} · updated {1}"
+  ],
+  [
+   "Lien valable jusqu'au {0}",
+   "Link valid until {0}"
+  ],
+  [
+   " · créé par {0}",
+   " · created by {0}"
+  ],
+  [
+   "Ouvert {0} fois",
+   "Opened {0} times"
+  ],
+  [
+   "{0} achats",
+   "{0} purchases"
+  ],
+  [
+   "{0} achat",
+   "{0} purchase"
+  ],
+  [
+   "{0} comptes reliés",
+   "{0} linked accounts"
+  ],
+  [
+   "{0} compte relié",
+   "{0} linked account"
+  ],
+  [
+   "Mise en œuvre de la garantie légale de conformité — {0}",
+   "Claim under the legal guarantee of conformity — {0}"
+  ],
+  [
+   "{0} échéance dans les 7 jours",
+   "{0} deadline in the next 7 days"
+  ],
+  [
+   "{0} échéances dans les 7 jours",
+   "{0} deadlines in the next 7 days"
+  ],
+  [
+   "Garanti jusqu'au {0}",
+   "Guaranteed until {0}"
+  ],
+  [
+   "Garanti jusqu'au {0} (extension)",
+   "Guaranteed until {0} (extended)"
+  ],
+  [
+   "Aujourd'hui : {0} à {1}",
+   "Today: {0} at {1}"
   ]
  ]
 }

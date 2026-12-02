@@ -688,7 +688,7 @@ function makeDemoApi(): Api {
     resiliations: [] as Resiliation[],
     household: { ...rajeunir(demoHousehold), utilisateur: { id: "demo", email: "claire@exemple.fr", prenom: "Claire" } } as Household,
     // Papers whose date must stay recent in the demo (payslips, tax notice): dated from today.
-    docs: ((rajeunir(demoDocuments) as (Doc & { _age_jours?: number })[]).map(({ _age_jours, ...d }) => (_age_jours != null ? { ...d, date_document: new Date(Date.now() - _age_jours * 864e5).toISOString().slice(0, 10) } : d)) as Doc[]).concat(achatsDemo(rajeunir(demoDocuments) as Doc[])),
+    docs: ((rajeunir(demoDocuments) as (Doc & { _age_jours?: number })[]).map(({ _age_jours, ...d }) => (_age_jours != null ? { ...d, date_document: new Date(Date.now() - _age_jours * 864e5).toISOString().slice(0, 10) } : d)) as Doc[]).concat(achatsDemo(rajeunir(demoDocuments) as Doc[]), recusDemo(rajeunir(demoDocuments) as Doc[])),
     deadlines: (rajeunir(demoDeadlines) as Deadline[]).map((d) => (d.id.startsWith("f:anniv:") ? (demoDeadlines as Deadline[]).find((x) => x.id === d.id)! : d)) // birthdays stay on the birthdate
       .filter((d) => !(d.id.startsWith("f:anniv:") && d.date < new Date().toISOString().slice(0, 10))),
     imported: true, // the demo opens with a statement already read: spending and savings show at once
@@ -1291,6 +1291,17 @@ function achatsDemo(docs: Doc[]): Doc[] {
     ["demo-achat-pc", "Ordinateur portable — Fnac", "Fnac", 1149, il(22)],
     ["demo-achat-canape", "Canapé convertible — Maisons du Monde", "Maisons du Monde", 1290, il(30)],
   ] as const).map(([id, title, organisme, montant, date]) => ({ ...base, id, title, organisme, montant, date_document: date, date_fin: null, resume: null, numero_contrat: null }));
+}
+
+/** Two tax receipts for the demo's « Ma déclaration » (dated in the year being declared). */
+function recusDemo(docs: Doc[]): Doc[] {
+  const base = docs[0];
+  if (!base) return [];
+  const d = new Date(); const annee = d.getMonth() + 1 <= 6 ? d.getFullYear() - 1 : d.getFullYear();
+  return ([
+    ["demo-recu-restos", "Reçu fiscal — Restos du Cœur", "Les Restaurants du Cœur", 150, `${annee}-03-12`, "Reçu au titre des dons à certains organismes d'intérêt général (cerfa n° 11580)."],
+    ["demo-recu-cesu", "Attestation fiscale annuelle CESU", "Urssaf — Cesu", 2160, `${annee}-02-05`, "Attestation fiscale : emploi d'un salarié à domicile (ménage), CESU."],
+  ] as const).map(([id, title, organisme, montant, date, texte]) => ({ ...base, id, title, organisme, montant, date_document: date, date_debut: null, date_fin: null, category: "impots", periodicite: "unique", resume: texte, numero_contrat: null, member_id: null, fichier: null } as Doc));
 }
 
 /** A made-up work calendar for the demo: the same few rendez-vous every week, around today. */

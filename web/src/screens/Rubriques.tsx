@@ -33,6 +33,7 @@ export const RUBRIQUES: Rubrique[] = [
   { id: "pro", nom: "Vie pro", phrase: "Bulletins de salaire, revenus d'activité, 2035", teinte: "b", aller: () => ["espace", "pro"] },
   { id: "locatif", nom: "Locatif", phrase: "Loyers, quittances, révision, impôts", teinte: "d", aller: () => ["espace", "locatif"] },
   { id: "connecteur", nom: "Mon IA", phrase: "Claude ou ChatGPT consultent vos papiers, si vous l'autorisez", teinte: "b", aller: () => ["connecteur"] },
+  { id: "declaration", nom: "Ma déclaration", phrase: "Dons, garde, emploi à domicile : vos montants case par case", teinte: "d", aller: () => ["declaration"] },
   { id: "garanties", nom: "Achats et garanties", phrase: "Fin de garantie, panne, inventaire pour l'assurance", teinte: "c", aller: () => ["garanties"], sous: (c) => { const n = c.docs.filter((d) => d.category === "garantie").length; return n ? `${n} achat${n > 1 ? "s" : ""}` : null; } },
   { id: "courses", nom: "Liste de courses", phrase: "Une liste pour tout le foyer, cochée en magasin", teinte: "a", aller: () => ["courses"] },
   { id: "agenda_perso", nom: "Mon agenda perso", phrase: "Google, Apple ou Outlook dans l'agenda de Lucien", teinte: "b", aller: () => ["agenda-perso"] },

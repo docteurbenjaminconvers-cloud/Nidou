@@ -35,6 +35,7 @@ import { Menage } from "./screens/Menage";
 import { Partages } from "./screens/Partages";
 import { Courses } from "./screens/Courses";
 import { Garanties } from "./screens/Garanties";
+import { Declaration } from "./screens/Declaration";
 import { PageAdo } from "./screens/PageAdo";
 import { PagePartage } from "./screens/PagePartage";
 import { AgendaPerso } from "./screens/AgendaPerso";
@@ -169,6 +170,7 @@ export default function App() {
       {route.s === "coup-dur" && route.id && <CoupDur cle={route.id} docs={docs} go={go} onBack={() => go("urgence")} />}
       {route.s === "menage" && <Menage api={api} docs={docs} go={go} onBack={() => go("docs")} onChanged={reload} toast={toast} />}
       {route.s === "dossiers" && <Dossiers docs={docs} go={go} onBack={() => go("docs")} />}
+      {route.s === "declaration" && <Declaration docs={docs} famille={famille} go={go} onBack={() => (history.length > 1 ? history.back() : go("home"))} />}
       {route.s === "garanties" && <Garanties docs={docs} go={go} toast={toast} onBack={() => (history.length > 1 ? history.back() : go("home"))} />}
       {route.s === "courses" && <Courses api={api} onBack={() => (history.length > 1 ? history.back() : go("home"))} toast={toast} />}
       {route.s === "agenda-perso" && <AgendaPerso api={api} membres={famille?.membres ?? []} go={go} onBack={() => (history.length > 1 ? history.back() : go("deadlines"))} toast={toast} />}
@@ -186,7 +188,7 @@ export default function App() {
       {route.s === "semaine" && <Semaine point={calculerSemaine(household, deadlines, docs, budget, famille)} household={household} go={go} onBack={() => history.length > 1 ? history.back() : go("home")} />}
       {route.s === "connecteur" && <Connecteur api={api} onChanged={reload} household={household} go={go} onBack={() => history.length > 1 ? history.back() : go("settings")} toast={toast} />}
       {route.s === "settings" && <Settings api={api} household={household} onBack={() => go("home")} onPlan={() => reload()} toast={toast} go={go} />}
-      {(route.s === "home" || !["deadlines", "docs", "doc", "add", "budget", "settings", "notifs", "famille", "membre", "activite", "veille", "veille-nouvelle", "assistant", "connecteur", "semaine", "poche", "dossiers", "dossier", "menage", "urgence", "coup-dur", "offre", "espace", "partages", "courses", "agenda-perso", "garanties", "location", "situations", "situation", "verif-pro"].includes(route.s) || (!route.id && ["membre", "activite", "veille", "veille-nouvelle", "doc", "dossier", "coup-dur", "espace", "situation", "location"].includes(route.s))) && (
+      {(route.s === "home" || !["deadlines", "docs", "doc", "add", "budget", "settings", "notifs", "famille", "membre", "activite", "veille", "veille-nouvelle", "assistant", "connecteur", "semaine", "poche", "dossiers", "dossier", "menage", "urgence", "coup-dur", "offre", "espace", "partages", "courses", "agenda-perso", "garanties", "declaration", "location", "situations", "situation", "verif-pro"].includes(route.s) || (!route.id && ["membre", "activite", "veille", "veille-nouvelle", "doc", "dossier", "coup-dur", "espace", "situation", "location"].includes(route.s))) && (
         <Today api={api} household={household} deadlines={deadlines} docs={docs} charges={charges} budget={budget} go={go} onDone={onDone} unread={notifs.unread} famille={famille} />
       )}
 

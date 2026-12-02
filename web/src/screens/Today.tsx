@@ -1,4 +1,5 @@
 import { Bell } from "../notifications";
+import { langueChoisie } from "../i18n/traduction";
 import type { BudgetReport, ChargesReport, Deadline, Doc, FamilleReport, Household } from "../types";
 import { DateChip, daysUntil, fmtEuro, Logo, relative } from "../ui";
 import { RemarquesCarte } from "./Remarques";
@@ -19,7 +20,7 @@ export function Today({ api, household, deadlines, docs, charges, budget, go, on
   const hour = new Date().getHours();
   const prenom = household.utilisateur?.prenom?.trim() || null;
   const hello = `${hour < 18 ? "Bonjour" : "Bonsoir"}${prenom ? ` ${prenom}` : ""}`;
-  const jour = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  const jour = new Date().toLocaleDateString(langueChoisie() === "en" ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long" });
   const resume = resumeSemaine(deadlines, famille?.semaine ?? []);
   // Living alone is a first-class case: the third first step is the email inbox, not "add your partner".
   const seul = (famille?.situation ?? household.situation) === "seul" && (famille?.membres.length ?? 1) <= 1;
@@ -33,7 +34,7 @@ export function Today({ api, household, deadlines, docs, charges, budget, go, on
           <div className="home-brand"><Logo /></div>
           <h1>{hello}</h1>
           <p className="sub accueil-jour">{jour.charAt(0).toUpperCase() + jour.slice(1)}</p>
-          <p className="accueil-resume">{resume}</p>
+          <p className="accueil-resume">{typeof resume === "string" ? resume : resume.map((m, i) => <span key={i}>{i > 0 && " · "}<span>{m}</span></span>)}</p>
         </div>
         <div className="top-actions"><Bell unread={unread} onClick={() => go("notifs")} /><button className="bell" aria-label="Réglages" onClick={() => go("settings")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" /></svg></button></div>
       </div>
@@ -132,7 +133,7 @@ export function Today({ api, household, deadlines, docs, charges, budget, go, on
 
 
 /** One sentence for the week ahead: what is due, and how busy the family is. */
-function resumeSemaine(deadlines: Deadline[], semaine: { jour: number }[]): string {
+function resumeSemaine(deadlines: Deadline[], semaine: { jour: number }[]): string | string[] {
   const auj = new Date(); auj.setHours(0, 0, 0, 0);
   const dans7 = new Date(auj); dans7.setDate(auj.getDate() + 7);
   const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -146,5 +147,5 @@ function resumeSemaine(deadlines: Deadline[], semaine: { jour: number }[]): stri
   if (n) morceaux.push(`${n} échéance${n > 1 ? "s" : ""} dans les 7 jours`);
   if (aujourdhui) morceaux.push(`${aujourdhui} activité${aujourdhui > 1 ? "s" : ""} aujourd'hui`);
   if (!morceaux.length) return "Semaine calme : rien à payer ni à envoyer dans les 7 jours.";
-  return morceaux.join(", ").replace(/^./, (c) => c.toUpperCase()) + ".";
+  return morceaux.map((m, i) => (i === 0 ? m.replace(/^./, (c) => c.toUpperCase()) : m)); // one text per piece: each translates on its own
 }
