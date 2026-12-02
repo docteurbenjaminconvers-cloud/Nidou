@@ -114,6 +114,7 @@ export function Bell({ unread, onClick }: { unread: number; onClick: () => void 
 export function NotificationsScreen({ items, read, markRead, markAll, go, onBack, api, toast }: {
   items: Notif[]; read: Set<string>; markRead: (id: string) => void; markAll: () => void; go: (s: string, id?: string) => void; onBack: () => void; api: Api; toast: (m: string) => void;
 }) {
+  const ICONE_NOTIF: Record<Notif["kind"], string> = { echeance: "agenda", economie: "budget", essai: "budget", verifier: "papiers", info: "semaine" };
   const ICON: Record<Notif["kind"], string> = { echeance: "M4 5h16v15H4zM4 9h16M8 3v4M16 3v4", economie: "M12 3v18M7 8h7a3 3 0 010 6H8a3 3 0 000 6h9", verifier: "M12 9v4M12 17h.01M10.3 3.9L2.5 17a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z", info: "M12 8h.01M12 12v4M12 22a10 10 0 100-20 10 10 0 000 20z", essai: "M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" };
   return (
     <div className="screen">
@@ -124,8 +125,8 @@ export function NotificationsScreen({ items, read, markRead, markAll, go, onBack
         {items.map((n) => (
           <li key={n.id}>
             <button className={`row-item notif ${read.has(n.id) ? "lu" : ""} ${n.urgent ? "urgent" : ""}`} onClick={() => { markRead(n.id); go(n.route.s, n.route.id); }}>
-              <div className="cat" style={n.kind === "economie" || n.kind === "essai" ? { background: "var(--yolk-soft)", color: "#8a6210" } : n.urgent ? { background: "var(--ember-soft)", color: "var(--ember)" } : undefined}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICON[n.kind]} /></svg>
+              <div className="cat illustre" style={{ background: n.urgent ? "var(--ember-soft)" : n.kind === "economie" || n.kind === "essai" ? "var(--moss-soft)" : n.kind === "echeance" ? "var(--lilac-soft)" : "var(--peach)" }}>
+                <img src={`icones/${ICONE_NOTIF[n.kind]}.svg`} width="32" height="32" alt="" />
               </div>
               <div><div className="t">{n.titre}</div>{n.detail && <div className="s">{n.detail}</div>}</div>
               <div className="r">{!read.has(n.id) && <span className="dot" aria-hidden />}</div>

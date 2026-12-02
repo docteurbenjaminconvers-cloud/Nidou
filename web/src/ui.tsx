@@ -52,10 +52,17 @@ const ICONS: Record<Category, JSX.Element> = {
   autre: <path d="M6 3h9l5 5v13H6zM14 3v6h6" />,
 };
 
+/** The illustrated icon of a paper's category (public/icones/cat), on the soft colour of its family. */
+const FOND_CAT: Record<string, string> = {
+  assurance: "#efe7f8", identite: "#efe7f8", vehicule: "#efe7f8",
+  energie: "#fdf2d6", impots: "#fdf2d6", education: "#fdf2d6",
+  banque: "#e6f6ee", garantie: "#e6f6ee",
+};
 export function CatIcon({ c }: { c: Category }) {
+  const nom = c in ICONS ? c : "autre";
   return (
-    <div className="cat" aria-hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{ICONS[c] ?? ICONS.autre}</svg>
+    <div className="cat illustre" aria-hidden style={{ background: FOND_CAT[nom] ?? "#fde8e1" }}>
+      <img src={`icones/cat/${nom}.svg`} width="34" height="34" alt="" />
     </div>
   );
 }

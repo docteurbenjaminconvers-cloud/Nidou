@@ -35,7 +35,18 @@ export function courrierModele(o: { type: TypeCourrier; doc: DocumentRow; motif:
   const refs = [d.numero_contrat ? `contrat n° ${d.numero_contrat}` : null].filter(Boolean).join(" · ") || null;
   const sujet = d.title.replace(/\s+—.*$/, "");
   const explication = o.explication.trim().replace(/\s+$/, "");
-  const corps = o.type === "reclamation"
+  const achat = d.date_document ?? d.date_debut ?? null;
+  const moisDepuis = achat ? (Date.parse(o.aujourdhui ?? new Date().toISOString().slice(0, 10)) - Date.parse(achat)) / (30.44 * 86_400_000) : null;
+  const corps = o.type === "garantie"
+    ? [
+      "Madame, Monsieur,",
+      `J'ai acheté auprès de vous « ${sujet} »${achat ? ` le ${dateLongue(achat)}` : ""}${d.montant ? `, pour un montant de ${eur(d.montant)}` : ""}. ${o.motif}.`,
+      explication.endsWith(".") ? explication : `${explication}.`,
+      `Conformément aux articles L.217-3 et suivants du Code de la consommation, je vous demande de mettre ce bien en conformité, par sa réparation ou son remplacement, sans frais pour moi${moisDepuis !== null && moisDepuis < 12 ? " ; le défaut étant apparu peu après la livraison, il est présumé exister au moment de celle-ci (article L.217-7)" : ""}.`,
+      "Cette mise en conformité doit intervenir dans un délai raisonnable, qui ne peut excéder trente jours à compter de la présente demande (article L.217-10). Je vous remercie de m'indiquer par écrit la suite que vous y donnez.",
+      "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.",
+    ]
+    : o.type === "reclamation"
     ? [
       "Madame, Monsieur,",
       `Je vous écris au sujet de votre courrier « ${sujet} »${d.montant ? `, d'un montant de ${eur(d.montant)}` : ""}. ${o.motif}.`,
@@ -54,7 +65,7 @@ export function courrierModele(o: { type: TypeCourrier; doc: DocumentRow; motif:
     expediteur: o.expediteur,
     destinataire: { nom: d.organisme ?? "Service client", adresse: co.adresse },
     date: dateLongue(o.aujourdhui ?? new Date().toISOString().slice(0, 10)),
-    objet: o.type === "reclamation" ? `Contestation — ${sujet}` : `Demande de remboursement — ${sujet}`,
+    objet: o.type === "garantie" ? `Mise en œuvre de la garantie légale de conformité — ${sujet}` : o.type === "reclamation" ? `Contestation — ${sujet}` : `Demande de remboursement — ${sujet}`,
     reference: refs, libelleReference: "Références",
     corps, signature: o.expediteur.nom,
   };
@@ -95,7 +106,7 @@ export async function redigerCourrier(o: { type: TypeCourrier; doc: DocumentRow;
       tier: o.fichier ? "precis" : "rapide",
       system: "Tu rédiges, en français, des courriers de particuliers à des administrations et des entreprises : contestation, réclamation, demande de remboursement. Ton courtois, ferme et précis. Tu t'appuies uniquement sur le courrier reçu et sur ce que la personne explique : n'invente aucun fait, aucune date, aucun montant, aucune adresse. Cite les références utiles (numéros de lettre, de facture, de contrat, de dossier). Cite un texte de loi ou un médiateur seulement si c'est certain et utile.",
       content: [...(o.fichier ? [o.fichier.mime === "application/pdf" ? { type: "pdf" as const, base64: o.fichier.base64 } : { type: "image" as const, mime: o.fichier.mime, base64: o.fichier.base64 }] : []), { type: "text" as const, text: [
-        `Type de courrier : ${o.type === "reclamation" ? "réclamation / contestation" : "demande de remboursement"}`,
+        `Type de courrier : ${o.type === "garantie" ? "mise en œuvre de la garantie légale de conformité auprès du vendeur (articles L.217-3 et suivants du Code de la consommation : réparation ou remplacement sans frais, sous trente jours, article L.217-10 ; ne cite l'article L.217-7 que si le défaut est apparu dans l'année de l'achat)" : o.type === "reclamation" ? "réclamation / contestation" : "demande de remboursement"}`,
         `Motif choisi : ${o.motif}`,
         `Ce que la personne explique : ${o.explication}`,
         `Expéditeur : ${o.expediteur.nom}`,

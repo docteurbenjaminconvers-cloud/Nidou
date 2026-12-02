@@ -256,3 +256,7 @@ export interface EtatCourses { articles: ArticleCourses[] }
 export interface AgendaPerso { id: string; nom: string; fournisseur: "google" | "apple" | "outlook" | "proton" | string; member_id: string | null; partage: boolean; a_moi: boolean; maj_le: string | null; erreur: string | null }
 export interface EvenementPerso { agenda_id: string; date: string; heure_debut: string | null; heure_fin: string | null; titre: string; lieu: string | null; member_id: string | null }
 export interface EtatAgendaPerso { agendas: AgendaPerso[]; evenements: EvenementPerso[] }
+
+/** « Partager ce papier » : a link that expires (server: api.ts, partages_papier). */
+export interface LienPapier { token: string; cree_le: string; expire_le: string; vues: number; derniere_vue: string | null; cree_par: string | null }
+export interface PapierPartage { titre: string; organisme: string | null; categorie: string; mime: string | null; expire_le: string; de: string | null }

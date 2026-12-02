@@ -1,5 +1,5 @@
 /** Why one writes (asked by Lucien before the letter): shared by the server and the app. */
-export type TypeCourrier = "reclamation" | "remboursement";
+export type TypeCourrier = "reclamation" | "remboursement" | "garantie";
 
 export const MOTIFS: Record<TypeCourrier, { cle: string; libelle: string }[]> = {
   reclamation: [
@@ -16,6 +16,13 @@ export const MOTIFS: Record<TypeCourrier, { cle: string; libelle: string }[]> = 
     { cle: "resilie", libelle: "Prélevé après résiliation" },
     { cle: "non_livre", libelle: "Pas livré, pas rendu" },
     { cle: "trop_percu", libelle: "Trop-perçu, avoir dû" },
+    { cle: "autre", libelle: "Autre chose" },
+  ],
+  // the legal guarantee of conformity (Code de la consommation, L.217-3 and following): to the seller, two years
+  garantie: [
+    { cle: "panne", libelle: "Il est tombé en panne" },
+    { cle: "defaut_livraison", libelle: "Défectueux dès la livraison" },
+    { cle: "non_conforme", libelle: "Ne correspond pas à ce qui était annoncé" },
     { cle: "autre", libelle: "Autre chose" },
   ],
 };

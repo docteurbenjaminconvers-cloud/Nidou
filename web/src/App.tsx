@@ -34,7 +34,9 @@ import { Dossier, Dossiers } from "./screens/Dossiers";
 import { Menage } from "./screens/Menage";
 import { Partages } from "./screens/Partages";
 import { Courses } from "./screens/Courses";
+import { Garanties } from "./screens/Garanties";
 import { PageAdo } from "./screens/PageAdo";
+import { PagePartage } from "./screens/PagePartage";
 import { AgendaPerso } from "./screens/AgendaPerso";
 import { CoupDur, Urgence } from "./screens/Urgence";
 import { ConsentPage, VeilleDetail, VeilleNouvelle } from "./screens/Veille";
@@ -79,7 +81,7 @@ export default function App() {
     // First time real spending data arrives (bank connected or statement imported): the savings reveal, once.
     // Demo: the reveal plays once per visit (not on every reload of the data); for real accounts, once ever.
     let seen = revealShown; try { seen = seen || (a.mode !== "demo" && localStorage.getItem(REVEAL_KEY) === "1"); } catch {}
-    if (b && b.nb_transactions > 0 && b.economies_possibles > 0 && !seen && h.plan === "famille") {
+    if (b && b.nb_transactions > 0 && b.economies_possibles > 0 && !seen && h.plan === "famille" && a.mode !== "demo") { // the demo opens with its spending already there: no pop-up over the tour
       revealShown = true;
       try { localStorage.setItem(REVEAL_KEY, "1"); } catch {}
       setReveal(true);
@@ -118,6 +120,7 @@ export default function App() {
   // The protected person's own page: no account, no household loaded, just her link.
   if (api && route.s === "consentement" && route.id) return <ConsentPage api={api} jeton={route.id.split("?")[0]} />;
   if (api && route.s === "comptable" && route.id) return <PageComptable api={api} token={route.id} />;
+  if (api && route.s === "partage" && route.id) return <PagePartage api={api} token={route.id.split("?")[0]} />;
   if (api && route.s === "ado" && route.id) return <PageAdo api={api} token={route.id.split("?")[0]} />;
   if (api && route.s === "signer" && route.id) return <PageSignature api={api} jeton={route.id.split("?")[0]} />;
   if (api && route.s === "admin") return <PageAdmin api={api} />;
@@ -147,7 +150,7 @@ export default function App() {
       {api.mode === "demo" && (
         <div className="bandeau-demo" role="note">
           <span><b>Démonstration</b> : famille fictive, rien n'est enregistré.</span>
-          <a href="https://monlucien.fr/#inscription">Essayer avec mes papiers</a>
+          <span className="bandeau-liens"><button onClick={() => window.dispatchEvent(new Event("lucien:visite"))}>Visite guidée</button><a href="https://monlucien.fr/#inscription">Essayer avec mes papiers</a></span>
         </div>
       )}
       {route.s === "deadlines" && <Deadlines api={api} membres={famille?.membres} deadlines={deadlines} go={go} onDone={onDone} unread={notifs.unread} semaine={famille?.semaine} extra={<AgendaTelephone api={api} deadlines={deadlines} famille={famille} household={household} toast={toast} />} />}
@@ -166,6 +169,7 @@ export default function App() {
       {route.s === "coup-dur" && route.id && <CoupDur cle={route.id} docs={docs} go={go} onBack={() => go("urgence")} />}
       {route.s === "menage" && <Menage api={api} docs={docs} go={go} onBack={() => go("docs")} onChanged={reload} toast={toast} />}
       {route.s === "dossiers" && <Dossiers docs={docs} go={go} onBack={() => go("docs")} />}
+      {route.s === "garanties" && <Garanties docs={docs} go={go} toast={toast} onBack={() => (history.length > 1 ? history.back() : go("home"))} />}
       {route.s === "courses" && <Courses api={api} onBack={() => (history.length > 1 ? history.back() : go("home"))} toast={toast} />}
       {route.s === "agenda-perso" && <AgendaPerso api={api} membres={famille?.membres ?? []} go={go} onBack={() => (history.length > 1 ? history.back() : go("deadlines"))} toast={toast} />}
       {route.s === "partages" && <Partages api={api} onBack={() => history.back()} toast={toast} />}
@@ -182,7 +186,7 @@ export default function App() {
       {route.s === "semaine" && <Semaine point={calculerSemaine(household, deadlines, docs, budget, famille)} household={household} go={go} onBack={() => history.length > 1 ? history.back() : go("home")} />}
       {route.s === "connecteur" && <Connecteur api={api} onChanged={reload} household={household} go={go} onBack={() => history.length > 1 ? history.back() : go("settings")} toast={toast} />}
       {route.s === "settings" && <Settings api={api} household={household} onBack={() => go("home")} onPlan={() => reload()} toast={toast} go={go} />}
-      {(route.s === "home" || !["deadlines", "docs", "doc", "add", "budget", "settings", "notifs", "famille", "membre", "activite", "veille", "veille-nouvelle", "assistant", "connecteur", "semaine", "poche", "dossiers", "dossier", "menage", "urgence", "coup-dur", "offre", "espace", "partages", "courses", "agenda-perso", "location", "situations", "situation", "verif-pro"].includes(route.s) || (!route.id && ["membre", "activite", "veille", "veille-nouvelle", "doc", "dossier", "coup-dur", "espace", "situation", "location"].includes(route.s))) && (
+      {(route.s === "home" || !["deadlines", "docs", "doc", "add", "budget", "settings", "notifs", "famille", "membre", "activite", "veille", "veille-nouvelle", "assistant", "connecteur", "semaine", "poche", "dossiers", "dossier", "menage", "urgence", "coup-dur", "offre", "espace", "partages", "courses", "agenda-perso", "garanties", "location", "situations", "situation", "verif-pro"].includes(route.s) || (!route.id && ["membre", "activite", "veille", "veille-nouvelle", "doc", "dossier", "coup-dur", "espace", "situation", "location"].includes(route.s))) && (
         <Today api={api} household={household} deadlines={deadlines} docs={docs} charges={charges} budget={budget} go={go} onDone={onDone} unread={notifs.unread} famille={famille} />
       )}
 
@@ -203,7 +207,7 @@ export default function App() {
         </div>
       </nav>
       {!["assistant", "add", "home", "courses"].includes(route.s) && (
-        <button className="demander" onClick={() => go("assistant")} aria-label="Demander à Lucien">
+        <button className="demander" onClick={() => go("assistant")} aria-label="Demander à Lucien" title="Demander à Lucien">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>
           <span>Demander à Lucien</span>
         </button>

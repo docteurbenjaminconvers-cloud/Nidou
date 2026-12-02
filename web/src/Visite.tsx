@@ -86,8 +86,14 @@ export function Visite({ docs, ado, go, enPause }: { docs: Doc[]; ado?: string; 
   }, [n, enPause, docs.length > 0, ado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const aller = (v: number | null) => { garder(v); setN(v); };
+  // started again from the demo banner (« Visite guidée »): no floating button over the screens
+  useEffect(() => {
+    const reprendre = () => aller(0);
+    window.addEventListener("lucien:visite", reprendre);
+    return () => window.removeEventListener("lucien:visite", reprendre);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (enPause) return null;
-  if (!e || n === null) return <button className="visite-reprendre" onClick={() => aller(0)}>Visite guidée</button>;
+  if (!e || n === null) return null;
   const dernier = n === ETAPES.length - 1;
   return (
     <aside className="visite" aria-live="polite" aria-label="Visite guidée de la démonstration">

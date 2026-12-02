@@ -1756,3 +1756,48 @@ section.visite-cible { padding: 10px; margin-left: -10px; margin-right: -10px; }
 .poche-demande.proposition { background: var(--lilac-soft); }
 .poche-prix { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14.5px; }
 .poche-prix .in { width: 72px; margin: 0; min-height: 40px; text-align: right; }
+
+/* bank accounts settled: one quiet line above the spending */
+.comptes-resume { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; text-align: left; background: var(--white); border: 0; border-radius: var(--radius); padding: 12px 16px; margin-bottom: 14px; box-shadow: var(--shadow); color: var(--ink); font: inherit; }
+.comptes-resume-ico { width: 40px; height: 40px; border-radius: 50%; background: var(--moss-soft); display: grid; place-items: center; }
+.comptes-resume b { display: block; font-size: 15.5px; }
+.comptes-resume > span:nth-child(2) > span { display: block; font-size: 13px; color: var(--mist); margin-top: 1px; }
+
+/* the tour starts from the demo banner; « Demander à Lucien » is a round button that hides nothing, and lives in the side menu on a computer */
+.bandeau-liens { display: inline-flex; gap: 14px; align-items: center; }
+.bandeau-demo button { background: none; border: 0; padding: 0; color: var(--white); font: 800 inherit; font-family: inherit; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
+.demander { width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; }
+.demander span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.demander svg { width: 24px; height: 24px; }
+@media (min-width: 1024px) { .demander { display: none; } }
+.accueil .accueil-jour { margin-top: 2px; font-weight: 700; color: var(--ink); }
+.accueil .accueil-resume { margin: 4px 0 0; color: var(--mist); font-size: 15px; line-height: 1.4; max-width: 46ch; }
+
+/* Home on a computer: what to do on the left, the sections and Lucien's remarks on the right */
+@media (min-width: 1200px) {
+  .screen.accueil { max-width: 1240px !important; }
+  .accueil-grille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 36px; align-items: start; }
+  .accueil-grille { grid-template-rows: auto 1fr; }
+  .accueil-cote { display: contents; }
+  .accueil-grille > .accueil-col { grid-column: 1; grid-row: 1; }
+  .accueil-cote > .rubriques { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .accueil-cote > :not(.rubriques) { grid-column: 1; grid-row: 2; }
+  .accueil .ask.grand { max-width: none; }
+}
+.cat.illustre img { width: 34px; height: 34px; }
+.lien-partage { grid-template-columns: minmax(0, 1fr) auto !important; }
+.lien-partage.nouveau .t::before { content: "Nouveau · "; color: var(--mint-ink); }
+.page-partage a.btn { text-decoration: none; }
+.lien-partage-actions { display: flex; gap: 14px; }
+.page-partage .papier-apercu { margin: 16px 0; border-radius: var(--radius); overflow: hidden; background: var(--white); box-shadow: var(--shadow); }
+.page-partage .papier-apercu img, .page-partage .papier-apercu iframe { display: block; width: 100%; border: 0; }
+.page-partage .papier-apercu iframe { height: 70vh; }
+
+/* Achats et garanties */
+.gar-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 16px; }
+.gar-chiffres > div { background: var(--white); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.gar-chiffres b { display: block; font-family: var(--display); font-size: 28px; line-height: 1.1; }
+.gar-chiffres span { font-size: 13px; color: var(--mist); }
+.gar-etat { display: inline-block; margin-top: 5px; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--line); color: var(--mist); }
+.gar-etat.ok { background: var(--moss-soft); color: var(--mint-ink); }
+.gar-etat.bientot { background: var(--yolk-soft); color: #7a5a0e; }

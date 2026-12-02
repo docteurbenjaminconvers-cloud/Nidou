@@ -179,7 +179,7 @@ export function createApi(db: Db, opts: { uploadDir: string; fetcher?: typeof fe
    * without a session every route answers 401 `non_connecte`. LUCIEN_AUTH=0 keeps the single-household prototype.
    */
   api.use("*", async (c, next) => {
-    if (c.req.path.includes("/auth/") || c.req.path.endsWith("/inbox") || c.req.path.endsWith("/bank/webhook") || c.req.path.endsWith("/bank/callback") || c.req.path.endsWith("/bank/eb/callback") || c.req.path.endsWith("/stripe/webhook") || c.req.path.endsWith("/waitlist") || (c.req.path.endsWith("/partenaires") && c.req.method === "POST") || /^(\/api)?\/admin\//.test(c.req.path) || (c.req.path.endsWith("/ia/depense") && adminOk(c.req.header("authorization"))) || c.req.path.includes("/veille/p/") || c.req.path.includes("/signature/p/") || c.req.path.includes("/comptable/") || c.req.path.includes("/poche-ado/") || /\/agenda\/[^/]+\.ics$/.test(c.req.path) || c.req.path.endsWith("/veille/callback")) return next();
+    if (c.req.path.includes("/auth/") || c.req.path.endsWith("/inbox") || c.req.path.endsWith("/bank/webhook") || c.req.path.endsWith("/bank/callback") || c.req.path.endsWith("/bank/eb/callback") || c.req.path.endsWith("/stripe/webhook") || c.req.path.endsWith("/waitlist") || (c.req.path.endsWith("/partenaires") && c.req.method === "POST") || /^(\/api)?\/admin\//.test(c.req.path) || (c.req.path.endsWith("/ia/depense") && adminOk(c.req.header("authorization"))) || c.req.path.includes("/veille/p/") || c.req.path.includes("/signature/p/") || c.req.path.includes("/comptable/") || c.req.path.includes("/poche-ado/") || c.req.path.includes("/papier-partage/") || /\/agenda\/[^/]+\.ics$/.test(c.req.path) || c.req.path.endsWith("/veille/callback")) return next();
     let row;
     let user = null as { id: string; email: string; prenom: string | null } | null;
     if (AUTH_ON()) {
@@ -663,6 +663,66 @@ export function createApi(db: Db, opts: { uploadDir: string; fetcher?: typeof fe
     } });
   });
 
+  // ----- « Partager ce papier » : a link that expires, to send one paper to a notary, a garage, an agency -----
+  db.raw.exec(`CREATE TABLE IF NOT EXISTS partages_papier (token TEXT PRIMARY KEY, household_id TEXT NOT NULL, document_id TEXT NOT NULL, cree_par TEXT,
+    cree_le TEXT NOT NULL, expire_le TEXT NOT NULL, vues INTEGER NOT NULL DEFAULT 0, derniere_vue TEXT, revoque INTEGER NOT NULL DEFAULT 0)`);
+  type LienPapier = { token: string; household_id: string; document_id: string; cree_par: string | null; cree_le: string; expire_le: string; vues: number; derniere_vue: string | null; revoque: number };
+  const liensDuPapier = (hid: string, docId: string) => (db.raw.prepare("SELECT * FROM partages_papier WHERE household_id = ? AND document_id = ? AND revoque = 0 AND expire_le > ? ORDER BY cree_le DESC").all(hid, docId, new Date().toISOString()) as unknown as LienPapier[])
+    .map(({ token, cree_le, expire_le, vues, derniere_vue, cree_par }) => ({ token, cree_le, expire_le, vues, derniere_vue, cree_par }));
+  api.get("/documents/:id/partages", (c) => {
+    const d = db.getDocument(c.req.param("id"));
+    if (!d || d.household_id !== household(c).id) return c.json({ error: "introuvable" }, 404);
+    return c.json({ liens: liensDuPapier(d.household_id, d.id) });
+  });
+  api.post("/documents/:id/partages", async (c) => {
+    const d = db.getDocument(c.req.param("id"));
+    if (!d || d.household_id !== household(c).id) return c.json({ error: "introuvable" }, 404);
+    if (!d.fichier) return c.json({ error: "sans_fichier", message: "Ce papier n'a pas de fichier à partager (il a été ajouté en texte)." }, 400);
+    if (estAuCoffre(d) && !coffreOuvert(db, c)) return c.json(COFFRE_FERME, 423);
+    const b = z.object({ jours: z.union([z.literal(1), z.literal(7), z.literal(30)]).default(7) }).parse(await c.req.json().catch(() => ({})));
+    if (liensDuPapier(d.household_id, d.id).length >= 10) return c.json({ error: "trop", message: "Ce papier a déjà 10 liens actifs : arrêtez-en un d'abord." }, 400);
+    const u = currentUser(c);
+    const token = randomBytes(24).toString("base64url");
+    const expire_le = new Date(Date.now() + b.jours * 86_400_000).toISOString();
+    db.raw.prepare("INSERT INTO partages_papier (token, household_id, document_id, cree_par, cree_le, expire_le) VALUES (?, ?, ?, ?, ?, ?)").run(token, d.household_id, d.id, u?.prenom ?? u?.email ?? null, new Date().toISOString(), expire_le);
+    if (estAuCoffre(d)) journaliser(db, { householdId: d.household_id, user: u, doc: d, action: `lien de partage créé (${b.jours} j)` });
+    return c.json({ token, expire_le, liens: liensDuPapier(d.household_id, d.id) }, 201);
+  });
+  api.delete("/documents/:id/partages/:token", (c) => {
+    const d = db.getDocument(c.req.param("id"));
+    if (!d || d.household_id !== household(c).id) return c.json({ error: "introuvable" }, 404);
+    db.raw.prepare("UPDATE partages_papier SET revoque = 1 WHERE token = ? AND household_id = ? AND document_id = ?").run(c.req.param("token"), d.household_id, d.id);
+    return c.json({ liens: liensDuPapier(d.household_id, d.id) });
+  });
+  /** Public side: the link is the key. Only this paper, only until it expires; every opening is counted (and logged for the coffre). */
+  const parLienPapier = (c: any) => {
+    const l = db.raw.prepare("SELECT * FROM partages_papier WHERE token = ? AND revoque = 0").get(c.req.param("token")) as LienPapier | undefined;
+    if (!l || l.expire_le <= new Date().toISOString()) return null;
+    const d = db.getDocument(l.document_id);
+    return d && d.household_id === l.household_id && d.fichier ? { l, d } : null;
+  };
+  const lienPerdu = (c: any) => c.json({ error: "introuvable", message: "Ce lien a expiré ou a été arrêté. Demandez un nouveau lien à la personne qui vous l'a envoyé." }, 404);
+  api.get("/papier-partage/:token", (c) => {
+    const x = parLienPapier(c); if (!x) return lienPerdu(c);
+    const h = db.getHousehold(x.l.household_id);
+    return c.json({ titre: x.d.title, organisme: x.d.organisme ?? null, categorie: x.d.category, mime: x.d.mime ?? null, expire_le: x.l.expire_le, de: x.l.cree_par ?? h?.nom ?? null });
+  });
+  api.get("/papier-partage/:token/fichier", async (c) => {
+    const x = parLienPapier(c); if (!x) return lienPerdu(c);
+    const buf = await lireFichier(join(opts.uploadDir, basename(x.d.fichier!))).catch(() => null);
+    if (!buf) return c.json({ error: "introuvable" }, 404);
+    db.raw.prepare("UPDATE partages_papier SET vues = vues + 1, derniere_vue = ? WHERE token = ?").run(new Date().toISOString(), x.l.token);
+    if (estAuCoffre(x.d)) journaliser(db, { householdId: x.d.household_id, user: null, doc: x.d, action: "ouvert par un lien de partage" });
+    const nom = `${x.d.title.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim().slice(0, 80) || "document"}${extname(x.d.fichier!)}`;
+    const affichable = /^(application\/pdf|image\/(png|jpeg|webp|gif|heic|heif))$/.test(x.d.mime ?? "");
+    return new Response(new Uint8Array(buf), { headers: {
+      "content-type": affichable ? x.d.mime! : "application/octet-stream",
+      "content-disposition": dispositionFichier(affichable ? "inline" : "attachment", nom),
+      "x-content-type-options": "nosniff", "content-security-policy": "sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; object-src 'self'",
+      "cache-control": "private, no-store", "referrer-policy": "no-referrer", "x-robots-tag": "noindex",
+    } });
+  });
+
   /** « Exporter tout » : the household's whole data and papers in one .zip (RGPD access and portability). */
   api.get("/export.zip", async (c) => {
     const h = household(c);
@@ -956,7 +1016,7 @@ export function createApi(db: Db, opts: { uploadDir: string; fetcher?: typeof fe
   /** Lucien writes the letter: why (chosen), what happened (told), the addressee and references read in the paper. */
   api.post("/courriers/rediger", async (c) => {
     const h = household(c);
-    const b = z.object({ document_id: z.string(), type: z.enum(["reclamation", "remboursement"]), motif: z.string().max(40), explication: z.string().trim().min(10, "Expliquez en quelques mots ce qui s'est passé.").max(2000) }).parse(await c.req.json());
+    const b = z.object({ document_id: z.string(), type: z.enum(["reclamation", "remboursement", "garantie"]), motif: z.string().max(40), explication: z.string().trim().min(10, "Expliquez en quelques mots ce qui s'est passé.").max(2000) }).parse(await c.req.json());
     const doc = docDuFoyer(c, b.document_id);
     if (!doc) return c.json({ error: "introuvable" }, 404);
     if (estAuCoffre(doc) && !coffreOuvert(db, c)) return c.json({ error: "coffre", message: "Ouvrez le coffre pour que Lucien lise ce papier." }, 423);

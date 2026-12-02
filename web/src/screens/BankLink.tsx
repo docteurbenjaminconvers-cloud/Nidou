@@ -72,6 +72,7 @@ export function BankLink({ api, household, onChanged, onUpgrade, toast, compact 
     await api.bankDisconnect(); toast("Banque déconnectée"); await load(); onChanged();
   };
   const [ajout, setAjout] = useState(false);
+  const [ouvert, setOuvert] = useState(false);
   const ajouterPerso = async () => {
     if (!status?.connecte) { setAjout(false); return connect(); }
     setBusy(true);
@@ -101,6 +102,19 @@ export function BankLink({ api, household, onChanged, onUpgrade, toast, compact 
 
   if (status.connecte || (status.connexions ?? []).length > 0) {
     const last = status.derniere_synchro ? new Date(status.derniere_synchro).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+    // Everything settled: one quiet line, the spending comes first. Anything to decide opens the full block.
+    const aRegler = status.comptes.some((a) => !a.confirme) || (expire !== null && expire <= 14) || (status.connexions ?? []).some((c) => c.statut !== "connecte");
+    if (!aRegler && !ouvert && !ajout && !banques) {
+      const n = status.comptes.length;
+      const total = status.comptes.filter((a) => a.destination === "foyer").reduce((x, a) => x + (a.solde ?? 0), 0);
+      return (
+        <button className="comptes-resume" onClick={() => setOuvert(true)} aria-expanded={false}>
+          <span className="comptes-resume-ico" aria-hidden><img src="icones/budget.svg" width="28" height="28" alt="" /></span>
+          <span><b>{n} compte{n > 1 ? "s" : ""} relié{n > 1 ? "s" : ""}</b><span>{`Solde du foyer ${total.toLocaleString("fr-FR", { style: "currency", currency: "EUR" })} · mis à jour le ${last}`}</span></span>
+          <span className="link">Gérer</span>
+        </button>
+      );
+    }
     return (
       <div className={compact ? "" : "lock"} style={compact ? { marginBottom: 14 } : { marginTop: 0, marginBottom: 14 }}>
         <ComptesDestinations api={api} comptes={status.comptes} derniere={last} toast={toast} onFait={() => { load(); onChanged(); }} />
@@ -126,7 +140,8 @@ export function BankLink({ api, household, onChanged, onUpgrade, toast, compact 
             <button className="link" style={{ marginTop: 6 }} onClick={() => { setAjout(false); setBanques(null); }}>Annuler</button>
           </div>
         ) : <button className="link" style={{ marginTop: 6 }} onClick={() => setAjout(true)}>+ Ajouter une banque</button>}
-        <div style={{ display: "flex", gap: 14, marginTop: 6 }}>
+        <div style={{ display: "flex", gap: 14, marginTop: 6, flexWrap: "wrap" }}>
+          {ouvert && <button className="link" onClick={() => setOuvert(false)}>Replier</button>}
           <button className="link" disabled={busy} onClick={sync}>{busy ? "Mise à jour…" : "Mettre à jour"}</button>
           {status.connecte && <button className="link" style={{ color: "var(--mist)" }} onClick={disconnect}>Déconnecter {status.comptes.find((x) => !x.pro)?.banque ?? "la banque"}</button>}
         </div>

@@ -5,7 +5,7 @@ export type { EtatPoche, VueAdo };
 import type { RecherchePrix } from "../../server/src/observatoire";
 export interface EtatPrix { comparable: boolean; paye_mensuel: number; recherche: RecherchePrix | null; valable: boolean; restantes: number; par_mois: number; disponible: boolean }
 import { langueChoisie } from "./i18n/traduction";
-import type { AssistantEtat, AssistantMessage, AssistantReponse, AideResiliation, ChampsLettre, ChampsCourrier, BrouillonCourrier, DetailsDoc, EtatCoffre, Resiliation, Prevision, DepensePartagee, EtatPartages, ReglementPartage, EtatCourses, EtatAgendaPerso, ArticleCourses, AgendaPerso, EvenementPerso } from "./types";
+import type { AssistantEtat, AssistantMessage, AssistantReponse, AideResiliation, ChampsLettre, ChampsCourrier, BrouillonCourrier, DetailsDoc, EtatCoffre, Resiliation, Prevision, DepensePartagee, EtatPartages, ReglementPartage, LienPapier, PapierPartage, EtatCourses, EtatAgendaPerso, ArticleCourses, AgendaPerso, EvenementPerso } from "./types";
 import type { Activite, AnalysePro, Remarque, BankStatus, DestinationCompte, BudgetAction, BudgetReport, ChargesReport, Deadline, Doc, FamilleReport, Household, ImportResult, Member, Mesure, Temoin, Banque, BanquesReport, Veille, VeillesReport, VuePersonne } from "./types";
 import demoFamille from "./demo/famille.json";
 import { MODULES, PACKS, SOCLE, SOCLE_INCLUT, droits, normaliser, type Espace, type ModuleId } from "../../server/src/offre";
@@ -45,6 +45,7 @@ export interface SignaturePublique {
 }
 import { scenarios } from "../../server/src/urgence";
 import { articlesDe } from "../../server/src/coursesTexte";
+import { MOTIFS } from "../../server/src/courriersMotifs";
 import { soldes as soldesPartages, suggestions as suggestionsPartages } from "../../server/src/partagesCalcul";
 import { pointSemaine } from "../../server/src/semaine";
 import { remarquer } from "../../server/src/remarques";
@@ -121,7 +122,7 @@ export interface Api {
   coffreJournal(): Promise<{ qui: string | null; titre: string | null; action: string; quand: string }[]>;
   lettreResiliationPdf(champs: ChampsLettre): Promise<Blob>;
   /** Complaint / refund letter about a paper: written by Lucien, then PDF or email to an address read in the papers. */
-  redigerCourrier(input: { document_id: string; type: "reclamation" | "remboursement"; motif: string; explication: string }): Promise<BrouillonCourrier>;
+  redigerCourrier(input: { document_id: string; type: "reclamation" | "remboursement" | "garantie"; motif: string; explication: string }): Promise<BrouillonCourrier>;
   courrierPdf(c: ChampsCourrier): Promise<Blob>;
   envoyerCourrier(c: ChampsCourrier & { email: string }): Promise<{ ok: true; envoye_a: string; copie: string }>;
   envoisCourrier(documentId: string): Promise<{ envois: { destinataire: string; objet: string; envoye_le: string }[] }>;
@@ -217,6 +218,12 @@ export interface Api {
   exporter(): Promise<void>;
   /** The original file of a paper (photo or PDF); in the demo, a sample page drawn from the paper's details. */
   fichierDocument(id: string): Promise<Blob>;
+  /** « Partager ce papier » : links that expire, and what the person who receives one sees. */
+  partagesPapier(id: string): Promise<{ liens: LienPapier[] }>;
+  partagerPapier(id: string, jours: 1 | 7 | 30): Promise<{ token: string; expire_le: string; liens: LienPapier[] }>;
+  arreterPartage(id: string, token: string): Promise<{ liens: LienPapier[] }>;
+  papierPartage(token: string): Promise<PapierPartage>;
+  papierPartageFichier(token: string): Promise<Blob>;
   /** « Supprimer le compte » : the owner erases the household, a member only his own account. */
   supprimerCompte(confirmation: string, immediat?: boolean): Promise<{ ok: boolean; portee: "foyer" | "compte"; le: string | null }>;
   annulerSuppression(): Promise<void>;
@@ -478,6 +485,15 @@ const serverApi: Api = {
   annulerSuppression: async () => { await call("/compte/annuler-suppression", json({})); },
   resilier: () => call("/abonnement/resilier", json({})),
   reprendre: async () => { await call("/abonnement/reprendre", json({})); },
+  partagesPapier: (id) => call(`/documents/${encodeURIComponent(id)}/partages`),
+  partagerPapier: (id, jours) => call(`/documents/${encodeURIComponent(id)}/partages`, json({ jours })),
+  arreterPartage: (id, token) => call(`/documents/${encodeURIComponent(id)}/partages/${encodeURIComponent(token)}`, { method: "DELETE" }),
+  papierPartage: (t) => call(`/papier-partage/${encodeURIComponent(t)}`),
+  papierPartageFichier: async (t) => {
+    const r = await fetch(`/api/papier-partage/${encodeURIComponent(t)}/fichier`);
+    if (!r.ok) throw new ApiError(r.status, "introuvable", "Ce lien a expiré ou a été arrêté. Demandez un nouveau lien à la personne qui vous l'a envoyé.");
+    return r.blob();
+  },
   fichierDocument: async (id) => {
     const r = await fetch(`/api/documents/${encodeURIComponent(id)}/fichier`);
     if (r.status === 423) throw new ApiError(423, "coffre", "Ce papier est au coffre : déverrouillez-le pour l'ouvrir.");
@@ -666,17 +682,18 @@ function makeDemoApi(): Api {
   const state = {
     courses: COURSES_DEMO.map((texte, k) => ({ id: `c${k}`, texte, coche: k === 4, ajoute_par: k % 2 ? "Camille" : "Moi", cree_le: new Date(Date.now() - k * 36e5).toISOString(), coche_le: k === 4 ? new Date().toISOString() : null })) as ArticleCourses[],
     agendasPerso: [] as AgendaPerso[],
+    liensPapier: [] as (LienPapier & { document_id: string })[],
     depensesPartagees: [] as DepensePartagee[],
     reglementsPartages: [] as ReglementPartage[],
     resiliations: [] as Resiliation[],
-    household: rajeunir(demoHousehold) as Household,
+    household: { ...rajeunir(demoHousehold), utilisateur: { id: "demo", email: "claire@exemple.fr", prenom: "Claire" } } as Household,
     // Papers whose date must stay recent in the demo (payslips, tax notice): dated from today.
-    docs: (rajeunir(demoDocuments) as (Doc & { _age_jours?: number })[]).map(({ _age_jours, ...d }) => (_age_jours != null ? { ...d, date_document: new Date(Date.now() - _age_jours * 864e5).toISOString().slice(0, 10) } : d)) as Doc[],
+    docs: ((rajeunir(demoDocuments) as (Doc & { _age_jours?: number })[]).map(({ _age_jours, ...d }) => (_age_jours != null ? { ...d, date_document: new Date(Date.now() - _age_jours * 864e5).toISOString().slice(0, 10) } : d)) as Doc[]).concat(achatsDemo(rajeunir(demoDocuments) as Doc[])),
     deadlines: (rajeunir(demoDeadlines) as Deadline[]).map((d) => (d.id.startsWith("f:anniv:") ? (demoDeadlines as Deadline[]).find((x) => x.id === d.id)! : d)) // birthdays stay on the birthdate
       .filter((d) => !(d.id.startsWith("f:anniv:") && d.date < new Date().toISOString().slice(0, 10))),
-    imported: false,
-    bank: false,
-    destinations: {} as Record<string, DestinationCompte>,
+    imported: true, // the demo opens with a statement already read: spending and savings show at once
+    bank: true, // the demo family has its bank connected already
+    destinations: { "sim:1": "foyer", "sim:livret": "epargne" } as Record<string, DestinationCompte>,
     verifPro: {} as Record<string, "ok" | "resilier">,
     remarquesMasquees: [] as string[],
     connexions: [] as { id: string; usage: "perso" | "pro"; banque: string; compte: string }[],
@@ -691,7 +708,8 @@ function makeDemoApi(): Api {
     envois: [] as { id: string; document_id: string; destinataire: string; objet: string; envoye_le: string }[],
     repondus: {} as Record<string, string>,
     recherches: {} as Record<string, NonNullable<EtatPrix["recherche"]>>,
-  };
+  };  const liensDemo = (id: string): LienPapier[] => state.liensPapier.filter((l) => l.document_id === id).map(({ document_id: _d, ...l }) => l);
+
   {
     const facture = state.docs.find((x) => x.category === "energie" && /facture/i.test(x.title));
     if (facture) state.envois.push({ id: "demo-envoi", document_id: facture.id, destinataire: "service-client@exemple.fr", objet: `Contestation — ${facture.title}`, envoye_le: new Date(Date.now() - 16 * 86400_000).toISOString() });
@@ -805,8 +823,18 @@ function makeDemoApi(): Api {
     coffreJournal: async () => [],
     lettreResiliationPdf: async () => { throw new ApiError(400, "demo", "En démonstration, la lettre se copie ou se télécharge en texte."); },
     envoyerLettreResiliation: async () => { throw new ApiError(400, "demo", "En démonstration, Lucien n'envoie pas de vrai email."); },
-    redigerCourrier: async ({ document_id, type, explication }) => {
+    redigerCourrier: async ({ document_id, type, motif, explication }) => {
       const d = state.docs.find((x) => x.id === document_id) ?? state.docs[0];
+      if (type === "garantie" && d) { // the letter the server writes without AI, in short
+        const achat = d.date_document ? new Date(`${d.date_document}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : null;
+        const corps = ["Madame, Monsieur,",
+          `J'ai acheté auprès de vous « ${d.title.replace(/\s+—.*$/, "")} »${achat ? ` le ${achat}` : ""}${d.montant ? `, pour un montant de ${d.montant.toLocaleString("fr-FR", { style: "currency", currency: "EUR" })}` : ""}. ${MOTIFS.garantie.find((m) => m.cle === motif)?.libelle ?? "Je souhaite vous signaler la situation suivante"}.`,
+          explication.trim(),
+          "Conformément aux articles L.217-3 et suivants du Code de la consommation, je vous demande de mettre ce bien en conformité, par sa réparation ou son remplacement, sans frais pour moi.",
+          "Cette mise en conformité doit intervenir dans un délai raisonnable, qui ne peut excéder trente jours à compter de la présente demande (article L.217-10). Je vous remercie de m'indiquer par écrit la suite que vous y donnez.",
+          "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées."];
+        return { lettre: { destinataire: { nom: d.organisme ?? "Service client", adresse: "Service client\n10 rue de la République\n34000 Montpellier" }, objet: `Mise en œuvre de la garantie légale de conformité — ${d.title.replace(/\s+—.*$/, "")}`, reference: null, corps }, corps: corps.join("\n\n"), emails: ["service-client@exemple.fr"], source: d.title, avec_ia: false, expediteur: { nom: "Claire Martin", adresse: null }, email_client: "claire@exemple.fr" } as unknown as BrouillonCourrier;
+      }
       const brouillon: BrouillonCourrier = {
         lettre: { destinataire: { nom: d?.organisme ?? "Service client", adresse: "Service client\n10 rue de la République\n34000 Montpellier" }, objet: `${type === "reclamation" ? "Contestation" : "Demande de remboursement"} — ${d?.title ?? ""}`, reference: d?.numero_contrat ? `Contrat n° ${d.numero_contrat}` : null },
         corps: ["Madame, Monsieur,", `Je vous écris au sujet de « ${d?.title ?? "votre courrier"} ».`, explication.trim(), `Je vous remercie ${type === "reclamation" ? "de réexaminer mon dossier et de m'apporter une réponse écrite sous quinze jours" : "de procéder au remboursement sous trente jours et de me le confirmer par écrit"}.`, "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées."].join("\n\n"),
@@ -943,6 +971,25 @@ function makeDemoApi(): Api {
     fichierDocument: async (id) => {
       const d = state.docs.find((x) => x.id === id);
       if (!d) throw new ApiError(404, "introuvable", "Papier introuvable.");
+      return new Blob([pageExemple(d)], { type: "image/svg+xml" });
+    },
+    partagesPapier: async (id) => ({ liens: liensDemo(id) }),
+    partagerPapier: async (id, jours) => {
+      const token = Array.from(crypto.getRandomValues(new Uint8Array(18)), (b) => b.toString(16).padStart(2, "0")).join("");
+      const l = { token, document_id: id, cree_le: new Date().toISOString(), expire_le: new Date(Date.now() + jours * 864e5).toISOString(), vues: 0, derniere_vue: null, cree_par: "Claire" };
+      state.liensPapier.push(l);
+      return { token, expire_le: l.expire_le, liens: liensDemo(id) };
+    },
+    arreterPartage: async (id, token) => { state.liensPapier = state.liensPapier.filter((l) => l.token !== token); return { liens: liensDemo(id) }; },
+    papierPartage: async (t) => {
+      const l = state.liensPapier.find((x) => x.token === t); const d = l && state.docs.find((x) => x.id === l.document_id);
+      if (!l || !d) throw new ApiError(404, "introuvable", "Ce lien a expiré ou a été arrêté. Demandez un nouveau lien à la personne qui vous l'a envoyé.");
+      return { titre: d.title, organisme: d.organisme ?? null, categorie: d.category, mime: "image/svg+xml", expire_le: l.expire_le, de: "Claire" };
+    },
+    papierPartageFichier: async (t) => {
+      const l = state.liensPapier.find((x) => x.token === t); const d = l && state.docs.find((x) => x.id === l.document_id);
+      if (!l || !d) throw new ApiError(404, "introuvable", "Ce lien a expiré ou a été arrêté.");
+      l.vues++; l.derniere_vue = new Date().toISOString();
       return new Blob([pageExemple(d)], { type: "image/svg+xml" });
     },
     exporter: async () => {
@@ -1234,6 +1281,18 @@ function coursesDemo(lire: () => ArticleCourses[], poser: (l: ArticleCourses[]) 
     coursesVider: async () => { poser(lire().filter((a) => !a.coche)); return etat(); },
   };
 }
+/** Three more purchases for the demo's « Achats et garanties » (the washing machine is already in the papers). */
+function achatsDemo(docs: Doc[]): Doc[] {
+  const base = docs.find((d) => d.category === "garantie");
+  if (!base) return [];
+  const il = (mois: number) => { const d = new Date(); d.setMonth(d.getMonth() - mois); return d.toISOString().slice(0, 10); };
+  return ([
+    ["demo-achat-tv", "Téléviseur Samsung 55 pouces — Boulanger", "Boulanger", 699, il(7)],
+    ["demo-achat-pc", "Ordinateur portable — Fnac", "Fnac", 1149, il(22)],
+    ["demo-achat-canape", "Canapé convertible — Maisons du Monde", "Maisons du Monde", 1290, il(30)],
+  ] as const).map(([id, title, organisme, montant, date]) => ({ ...base, id, title, organisme, montant, date_document: date, date_fin: null, resume: null, numero_contrat: null }));
+}
+
 /** A made-up work calendar for the demo: the same few rendez-vous every week, around today. */
 function agendaPersoDemo(agendas: AgendaPerso[]): EtatAgendaPerso {
   const evenements: EvenementPerso[] = [];

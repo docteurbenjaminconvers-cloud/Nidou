@@ -110,3 +110,15 @@ test("suivi d'un courrier : attente, relance à 15 jours, médiateur après la r
   assert.equal(etatSuivi(doc, [e1, e2], "2026-12-03", "2026-12-10").statut, "repondu");
   assert.match(mediateurPour("telecom").site!, /mediation-telecom/); assert.match(mediateurPour("impots").nom, /Conciliateur fiscal/); assert.equal(mediateurPour("autre").attente_jours, null);
 });
+
+test("courrier garantie légale : au vendeur, réparation ou remplacement sous trente jours, présomption citée seulement dans l'année", () => {
+  const doc = { id: "g", household_id: "h", member_id: null, title: "Lave-linge Bosch Série 6 — Darty", category: "garantie", organisme: "Darty", numero_contrat: null, montant: 649, periodicite: "unique", date_document: "2026-05-10", date_debut: null, date_fin: null, preavis_jours: null, resume: null, texte: null, fichier: null, mime: null, confiance: 1, cree_le: "2026-05-10", verifie: 1, source: "upload" } as any;
+  const e = { nom: "Claire Martin", adresse: "1 rue X\n34000 Montpellier" };
+  const l = courrierModele({ type: "garantie", doc, motif: "Il est tombé en panne", explication: "Il ne vidange plus depuis une semaine", expediteur: e, aujourdhui: "2026-12-02" });
+  const t = texteLettre(l);
+  assert.match(l.objet, /^Mise en œuvre de la garantie légale de conformité — Lave-linge Bosch Série 6/);
+  assert.match(t, /le 10 mai 2026, pour un montant de 649,00 €/);
+  assert.match(t, /L\.217-3 et suivants/); assert.match(t, /trente jours/); assert.match(t, /L\.217-7/);
+  const vieux = courrierModele({ type: "garantie", doc: { ...doc, date_document: "2025-03-01" }, motif: "Il est tombé en panne", explication: "Il ne chauffe plus du tout", expediteur: e, aujourdhui: "2026-12-02" });
+  assert.doesNotMatch(texteLettre(vieux), /L\.217-7/, "after a year the presumption may not apply (second-hand goods): not quoted");
+});

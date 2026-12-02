@@ -116,7 +116,7 @@ export function CourrierAssistant({ api, doc, type, toast, relance = null, onEnv
 
   return (
     <div className="courrier-assist">
-      {!relance && <><div className="cbulle lucien"><b>Lucien</b>{type === "reclamation" ? "Pour quel motif voulez-vous contester ce courrier ?" : "Pourquoi demandez-vous un remboursement ?"}</div>
+      {!relance && <><div className="cbulle lucien"><b>Lucien</b>{type === "garantie" ? "Que se passe-t-il avec cet achat ? Pendant deux ans, le vendeur doit le réparer ou le remplacer sans frais." : type === "reclamation" ? "Pour quel motif voulez-vous contester ce courrier ?" : "Pourquoi demandez-vous un remboursement ?"}</div>
       <div className="courrier-motifs">
         {MOTIFS[type].map((m) => (
           <button key={m.cle} className="pill" aria-pressed={motif === m.cle} disabled={etape !== "motif" && etape !== "recit"} onClick={() => { setMotif(m.cle); setEtape("recit"); }}>{m.libelle}</button>

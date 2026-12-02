@@ -1,7 +1,7 @@
 import { conservation, SOURCE_CONSERVATION } from "../../../server/src/conservation";
 import { useEffect, useState } from "react";
 import type { Api } from "../api";
-import { CATEGORIES, CATEGORY_LABEL, type BrouillonCourrier, type Category, type Deadline, type DetailsDoc, type Doc } from "../types";
+import { CATEGORIES, CATEGORY_LABEL, type LienPapier, type BrouillonCourrier, type Category, type Deadline, type DetailsDoc, type Doc } from "../types";
 import { Back, DateChip, fmtDate, fmtEuro, PERIOD_LABEL, relative } from "../ui";
 import { CoffreSheet } from "./Coffre";
 import { CourrierAssistant, SuiviCourrierCarte } from "./Courrier";
@@ -62,7 +62,7 @@ export function DocumentDetail({ api, id, onBack, onChanged, toast, membres = []
   const [edit, setEdit] = useState(false);
   const [draft, setDraft] = useState<Partial<Doc>>({});
   const [letter, setLetter] = useState<string | null>(null);
-  const [letterKind, setLetterKind] = useState<"resiliation" | "reclamation" | "remboursement" | null>(null);
+  const [letterKind, setLetterKind] = useState<"resiliation" | "reclamation" | "remboursement" | "garantie" | null>(null);
   const [relance, setRelance] = useState<BrouillonCourrier | null>(null); // the reminder letter Lucien prepared, being reread
   const [suiviV, setSuiviV] = useState(0);
   const [nom, setNom] = useState(() => localStorage.getItem("lucien.nom") ?? "");
@@ -102,7 +102,7 @@ export function DocumentDetail({ api, id, onBack, onChanged, toast, membres = []
   };
 
   const writeLetter = async () => {
-    if (!letterKind || !nom.trim()) return;
+    if (!letterKind || letterKind === "garantie" || !nom.trim()) return;
     setBusy(true);
     localStorage.setItem("lucien.nom", nom);
     try { setLetter(await api.letter({ document_id: doc.id, kind: letterKind, nom, motif: motif || undefined })); }
@@ -227,17 +227,19 @@ export function DocumentDetail({ api, id, onBack, onChanged, toast, membres = []
 
       {!doc.verrouille && <ObservatoirePrix api={api} doc={doc} toast={toast} />}
 
+      {(!!doc.fichier || api.mode === "demo") && !doc.verrouille && <PartagerPapier api={api} doc={doc} toast={toast} />}
+
       {doc.category !== "identite" && !doc.verrouille && <section className="section">
         <div className="section-head"><h2>Courrier prêt à envoyer</h2></div>
         <SuiviCourrierCarte api={api} doc={doc} version={suiviV} toast={toast} onChange={() => { onChanged(); api.document(id).then(setDoc).catch(() => {}); }} onRelance={(b) => { setRelance(b); setLetterKind("reclamation"); setLetter(null); }} />
         <div className="pills">
-          {(["resiliation", "reclamation", "remboursement"] as const).filter((k) => k !== "resiliation" || (doc.periodicite !== "unique" && !["garantie", "vehicule", "impots"].includes(doc.category))).map((k) => (
+          {(["garantie", "resiliation", "reclamation", "remboursement"] as const).filter((k) => (k === "garantie" ? doc.category === "garantie" : k !== "resiliation" || (doc.periodicite !== "unique" && !["garantie", "vehicule", "impots"].includes(doc.category)))).map((k) => (
             <button key={k} className="pill" aria-pressed={letterKind === k} onClick={() => { setLetterKind(k); setLetter(null); setRelance(null); }}>
-              {k === "resiliation" ? "Résiliation" : k === "reclamation" ? "Réclamation" : "Remboursement"}
+              {k === "garantie" ? "Faire jouer la garantie" : k === "resiliation" ? "Résiliation" : k === "reclamation" ? "Réclamation" : "Remboursement"}
             </button>
           ))}
         </div>
-        {(letterKind === "reclamation" || letterKind === "remboursement") && <CourrierAssistant api={api} doc={doc} type={letterKind} toast={toast} relance={relance} onEnvoye={() => { setSuiviV((v) => v + 1); onChanged(); api.document(id).then(setDoc).catch(() => {}); }} />}
+        {(letterKind === "reclamation" || letterKind === "remboursement" || letterKind === "garantie") && <CourrierAssistant api={api} doc={doc} type={letterKind} toast={toast} relance={relance} onEnvoye={() => { setSuiviV((v) => v + 1); onChanged(); api.document(id).then(setDoc).catch(() => {}); }} />}
         {letterKind === "resiliation" && (
           <>
             <label className="lbl" htmlFor="nom">Votre nom</label>
@@ -315,6 +317,49 @@ function Coordonnees({ api, doc, toast, onDetails }: { api: Api; doc: Full; toas
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** « Partager ce papier » : a link that expires, for a notary, a garage, an agency. The person who opens it sees this paper only. */
+function PartagerPapier({ api, doc, toast }: { api: Api; doc: Doc; toast: (m: string) => void }) {
+  const [liens, setLiens] = useState<LienPapier[] | null>(null);
+  const [jours, setJours] = useState<1 | 7 | 30>(7);
+  const [nouveau, setNouveau] = useState<string | null>(null);
+  useEffect(() => { api.partagesPapier(doc.id).then((r) => setLiens(r.liens)).catch(() => setLiens([])); }, [doc.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const url = (t: string) => `${location.origin}${location.pathname}#/partage/${t}`;
+  const jusquau = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  const envoyer = async (t: string) => {
+    try {
+      if (navigator.share) { await navigator.share({ title: doc.title, text: `${doc.title} (lien valable jusqu'au ${jusquau(liens?.find((l) => l.token === t)?.expire_le ?? new Date().toISOString())})`, url: url(t) }); return; }
+      await navigator.clipboard.writeText(url(t)); toast("Lien copié");
+    } catch { /* closed */ }
+  };
+  const creer = async () => {
+    try { const r = await api.partagerPapier(doc.id, jours); setLiens(r.liens); setNouveau(r.token); } catch (e) { toast((e as Error).message); }
+  };
+  if (!liens) return null;
+  return (
+    <section className="section partage-papier">
+      <div className="section-head"><h2>Partager ce papier</h2></div>
+      <p className="note">Un lien pour l'envoyer au notaire, au garage ou à une agence, sans pièce jointe. La personne voit ce papier seulement, et plus rien après la date choisie.</p>
+      <div className="pills" role="group" aria-label="Durée du lien">
+        {([1, 7, 30] as const).map((j) => <button key={j} aria-pressed={jours === j} className="pill" onClick={() => setJours(j)}>{j === 1 ? "24 heures" : `${j} jours`}</button>)}
+      </div>
+      <button className="btn" style={{ marginTop: 10 }} onClick={creer}>Créer le lien</button>
+      {liens.length > 0 && (
+        <ul className="list" style={{ marginTop: 14 }}>
+          {liens.map((l) => (
+            <li key={l.token} className={`row-item lien-partage${nouveau === l.token ? " nouveau" : ""}`}>
+              <div><div className="t">{`Lien valable jusqu'au ${jusquau(l.expire_le)}`}</div><div className="s">{l.vues ? `Ouvert ${l.vues} fois` : "Pas encore ouvert"}{l.cree_par ? ` · créé par ${l.cree_par}` : ""}</div></div>
+              <span className="lien-partage-actions">
+                <button className="link" onClick={() => envoyer(l.token)}>Envoyer</button>
+                <button className="link discret" onClick={async () => { setLiens((await api.arreterPartage(doc.id, l.token)).liens); toast("Lien arrêté : il ne s'ouvre plus"); }}>Arrêter</button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
