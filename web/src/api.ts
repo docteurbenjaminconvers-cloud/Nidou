@@ -57,6 +57,34 @@ import demoCharges from "./demo/charges.json";
 import demoChargesFamille from "./demo/charges-famille.json";
 
 /**
+ * The demo household was written down in early November 2026. So that its deadlines never sit in the past,
+ * every date of the demo moves forward by whole months up to today (birthdates excepted).
+ */
+const DEMO_ECRIT = { annee: 2026, mois: 11 };
+const DEMO_DECALAGE = (() => { const d = new Date(); return Math.max(0, (d.getFullYear() - DEMO_ECRIT.annee) * 12 + d.getMonth() + 1 - DEMO_ECRIT.mois); })();
+const decalerDate = (v: string): string => {
+  const m = /^(\d{4})-(\d{2})(-(\d{2}))?/.exec(v);
+  if (!m) return v;
+  const t = +m[1] * 12 + (+m[2] - 1) + DEMO_DECALAGE, a = Math.floor(t / 12), mo = (t % 12) + 1;
+  let tete = `${a}-${String(mo).padStart(2, "0")}`;
+  if (m[4]) tete += `-${String(Math.min(+m[4], new Date(a, mo, 0).getDate())).padStart(2, "0")}`;
+  return tete + v.slice(m[0].length);
+};
+export function rajeunir<T>(x: T): T {
+  const c = structuredClone(x);
+  if (!DEMO_DECALAGE) return c;
+  const tour = (o: unknown): unknown => {
+    if (Array.isArray(o)) return o.map(tour);
+    if (o && typeof o === "object") {
+      for (const [k, v] of Object.entries(o)) (o as Record<string, unknown>)[k] = k === "date_naissance" ? v : typeof v === "string" ? (/^\d{4}-\d{2}(-\d{2})?(T|$)/.test(v) ? decalerDate(v) : v) : tour(v);
+      return o;
+    }
+    return o;
+  };
+  return tour(c) as T;
+}
+
+/**
  * Data layer. Talks to the Lucien server under /api. When the server is unreachable (the published
  * demo page, for instance) it switches to an in-memory demo household so every screen stays usable.
  */
@@ -641,10 +669,11 @@ function makeDemoApi(): Api {
     depensesPartagees: [] as DepensePartagee[],
     reglementsPartages: [] as ReglementPartage[],
     resiliations: [] as Resiliation[],
-    household: structuredClone(demoHousehold) as Household,
+    household: rajeunir(demoHousehold) as Household,
     // Papers whose date must stay recent in the demo (payslips, tax notice): dated from today.
-    docs: (structuredClone(demoDocuments) as (Doc & { _age_jours?: number })[]).map(({ _age_jours, ...d }) => (_age_jours != null ? { ...d, date_document: new Date(Date.now() - _age_jours * 864e5).toISOString().slice(0, 10) } : d)) as Doc[],
-    deadlines: structuredClone(demoDeadlines) as Deadline[],
+    docs: (rajeunir(demoDocuments) as (Doc & { _age_jours?: number })[]).map(({ _age_jours, ...d }) => (_age_jours != null ? { ...d, date_document: new Date(Date.now() - _age_jours * 864e5).toISOString().slice(0, 10) } : d)) as Doc[],
+    deadlines: (rajeunir(demoDeadlines) as Deadline[]).map((d) => (d.id.startsWith("f:anniv:") ? (demoDeadlines as Deadline[]).find((x) => x.id === d.id)! : d)) // birthdays stay on the birthdate
+      .filter((d) => !(d.id.startsWith("f:anniv:") && d.date < new Date().toISOString().slice(0, 10))),
     imported: false,
     bank: false,
     destinations: {} as Record<string, DestinationCompte>,
@@ -652,7 +681,7 @@ function makeDemoApi(): Api {
     remarquesMasquees: [] as string[],
     connexions: [] as { id: string; usage: "perso" | "pro"; banque: string; compte: string }[],
     decisions: {} as Record<string, string>,
-    famille: structuredClone(demoFamille) as unknown as FamilleReport,
+    famille: rajeunir(demoFamille) as unknown as FamilleReport,
     comptes: [{ id: "u1", email: "demo@monlucien.fr", prenom: "Moi", role: "proprietaire", rejoint_le: "2026-10-01T09:00:00.000Z" }, { id: "u2", email: "camille@example.org", prenom: "Camille", role: "membre", rejoint_le: "2026-10-02T18:30:00.000Z" }],
     invitations: [] as { id: string; email: string; prenom: string | null; expire_le: string }[],
     veilles: [] as (Veille & { jeton: string; historique: { quand: string; acteur: string; action: string; details: string; empreinte: string }[] })[],
@@ -719,9 +748,9 @@ function makeDemoApi(): Api {
     },
     deadlines: async () => state.deadlines.filter((d) => !d.fait).sort((a, b) => a.date.localeCompare(b.date)),
     setDeadlineDone: async (id, fait) => { const d = state.deadlines.find((x) => x.id === id); if (d) d.fait = fait ? 1 : 0; if (id.startsWith("sit-")) (state as { sauverSituations?: () => void }).sauverSituations?.(); },
-    charges: async () => (state.household.plan === "famille" ? (demoChargesFamille as ChargesReport) : (demoCharges as ChargesReport)),
+    charges: async () => rajeunir(state.household.plan === "famille" ? (demoChargesFamille as ChargesReport) : (demoCharges as ChargesReport)),
     budget: async () => {
-      const base = structuredClone(state.household.plan === "famille" ? demoBudgetFamille : demoBudget) as BudgetReport;
+      const base = rajeunir(state.household.plan === "famille" ? demoBudgetFamille : demoBudget) as BudgetReport;
       if (!state.imported) return { ...base, nb_transactions: 0, actions: [], actions_total: 0, recurrences: [], par_categorie: [] };
       base.actions = base.actions.map((a) => ({ ...a, decision: (state.decisions[a.cle] as BudgetAction["decision"]) ?? a.decision }));
       base.economies_decidees = base.actions.filter((a) => a.decision === "resilie").reduce((s, a) => s + a.economie_annuelle, 0);
@@ -754,9 +783,9 @@ function makeDemoApi(): Api {
     regler: async (r) => { state.reglementsPartages.unshift({ id: nouvelId(), date: new Date().toISOString().slice(0, 10), ...r }); return etatPartagesDemo(state.famille.membres, state.depensesPartagees, state.reglementsPartages); },
     supprimerReglement: async (id) => { state.reglementsPartages = state.reglementsPartages.filter((x) => x.id !== id); return etatPartagesDemo(state.famille.membres, state.depensesPartagees, state.reglementsPartages); },
     aideResiliation: async (cle: string) => {
-      const a = (structuredClone(state.household.plan === "famille" ? demoBudgetFamille : demoBudget) as BudgetReport).actions.find((x) => x.marchand === cle);
+      const a = (rajeunir(state.household.plan === "famille" ? demoBudgetFamille : demoBudget) as BudgetReport).actions.find((x) => x.marchand === cle);
       const pro = a ? null : analyseProDemo(state.verifPro).prelevements.find((x) => x.cle === `rec:${cle}`) ?? (() => {
-        const r = (structuredClone(state.household.plan === "famille" ? demoBudgetFamille : demoBudget) as BudgetReport).recurrences.find((x) => x.cle === cle);
+        const r = (rajeunir(state.household.plan === "famille" ? demoBudgetFamille : demoBudget) as BudgetReport).recurrences.find((x) => x.cle === cle);
         return r ? { marchand: r.marchand.replace(/(^|[\s-])(\p{L})/gu, (_: string, x: string, y: string) => x + y.toUpperCase()), annuel: Math.round(r.mensuel_equivalent * 12), montant: Math.round(r.mensuel_equivalent * 100) / 100 } : undefined;
       })(); // a business-account debit, or any recurring debit of the household
       const marchand = pro?.marchand ?? (a?.marchand ?? cle).replace(/(^|[\s-])(\p{L})/gu, (_, x: string, y: string) => x + y.toUpperCase()), eco = pro?.annuel ?? a?.economie_annuelle ?? 0, montant = pro?.montant ?? Math.round((eco / 12) * 100) / 100;
@@ -837,7 +866,7 @@ function makeDemoApi(): Api {
     },
     relireDocument: async () => { throw new ApiError(400, "demo", "En démonstration, Lucien ne relit pas les papiers."); },
     demarrerResiliation: async (cle: string) => {
-      const act = (structuredClone(state.household.plan === "famille" ? demoBudgetFamille : demoBudget) as BudgetReport).actions.find((x) => x.marchand === cle);
+      const act = (rajeunir(state.household.plan === "famille" ? demoBudgetFamille : demoBudget) as BudgetReport).actions.find((x) => x.marchand === cle);
       const aide = act ? { marchand: (act.marchand ?? cle).replace(/(^|[\s-])(\p{L})/gu, (_, x: string, y: string) => x + y.toUpperCase()), montant: Math.round((act.economie_annuelle / 12) * 100) / 100, economie_annuelle: act.economie_annuelle } : null;
       const auj = new Date().toISOString().slice(0, 10), verif = new Date(Date.now() + 38 * 864e5).toISOString().slice(0, 10);
       state.resiliations = [{ cle, marchand: aide?.marchand ?? cle, montant: aide?.montant ?? 0, frequence: "mensuel", demande_le: auj, statut: "en_cours", economie_annuelle: aide?.economie_annuelle ?? 0, verification_le: verif, message: `Résiliation en cours. Lucien vérifie vos relevés jusqu'au ${verif.split("-").reverse().join("/")}.` }, ...state.resiliations.filter((r) => r.cle !== cle)];
