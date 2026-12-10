@@ -7,7 +7,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, statfsSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { chiffrer, envoyerS3, s3Config, tar, verifierArchive, type EntreeTar, type S3Config } from "./sauvegarde.js";
+import { ecrireArchive, envoyerS3, s3Config, verifierArchive, type S3Config } from "./sauvegarde.js";
 
 /** Size of a file or a folder (all its files), in bytes. */
 export function taille(p: string): number {
@@ -36,6 +36,12 @@ export async function faireSauvegarde(o: { data: string; out?: string; cle?: str
   const out = o.out ?? join(o.data, "sauvegardes");
   const cle = o.cle ?? "";
   const garder = o.garder ?? 14;
+  // encrypted mode never keeps a folder or a half-written file: any left there is what a crashed run left behind
+  // (a work copy, never a backup) — removed before measuring the free space
+  if (cle && existsSync(out)) for (const n of readdirSync(out)) {
+    const p = join(out, n);
+    if (/^\d{4}-/.test(n) && (n.endsWith(".en-cours") || statSync(p).isDirectory())) { rmSync(p, { recursive: true, force: true }); console.log(`[sauvegarde] reste d'une sauvegarde interrompue supprimé : ${n}`); }
+  }
   // never fill the disk the service lives on: the snapshot of the base and the archive must fit, with a margin
   const e = etatDisque(o.data);
   const besoin = Math.round((e.base * 2 + e.uploads) * 1.2) + 20e6;
@@ -58,25 +64,25 @@ export async function faireSauvegarde(o: { data: string; out?: string; cle?: str
 
     // 2. encrypted archive, then off the server
     if (cle) {
-      const fichiers: EntreeTar[] = [];
-      const parcourir = (d: string) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) parcourir(p); else fichiers.push({ nom: relative(dir, p), contenu: readFileSync(p) }); } };
+      // streamed: one file in memory at a time (the whole archive in memory got the 512 MB server killed)
+      const fichiers: { nom: string; chemin: string }[] = [];
+      const parcourir = (d: string) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) parcourir(p); else fichiers.push({ nom: relative(dir, p), chemin: p }); } };
       parcourir(dir);
       const up = join(o.data, "uploads");
-      const papiers = (d: string) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) papiers(p); else fichiers.push({ nom: join("uploads", relative(up, p)), contenu: readFileSync(p) }); } };
+      const papiers = (d: string) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) papiers(p); else fichiers.push({ nom: join("uploads", relative(up, p)), chemin: p }); } };
       if (existsSync(up)) papiers(up);
-      const archive = chiffrer(tar(fichiers), cle);
       const nom = `${stamp}.lucienbk`;
-      writeFileSync(join(out, nom), archive);
+      const octets = await ecrireArchive(fichiers, join(out, nom), cle);
       rmSync(dir, { recursive: true, force: true }); // no clear copy left on the server
       let envoyee: string | null = null;
-      if (o.s3) { await envoyerS3(o.s3, `lucien/${nom}`, archive, o.fetchImpl); envoyee = `${o.s3.bucket}/lucien/${nom}`; }
-      res = { nom, octets: archive.length, chiffree: true, envoyee, gardees: 0 };
+      if (o.s3) { await envoyerS3(o.s3, `lucien/${nom}`, readFileSync(join(out, nom)), o.fetchImpl); envoyee = `${o.s3.bucket}/lucien/${nom}`; }
+      res = { nom, octets, chiffree: true, envoyee, gardees: 0 };
     } else {
       res = { nom: stamp, octets: 0, chiffree: false, envoyee: null, gardees: 0 };
     }
   } catch (e) { rmSync(dir, { recursive: true, force: true }); throw e; }
   // 3. the last ones stay on the server
-  const anciennes = readdirSync(out).filter((n) => /^\d{4}-/.test(n)).sort();
+  const anciennes = readdirSync(out).filter((n) => /^\d{4}-/.test(n) && !n.endsWith(".en-cours")).sort();
   for (const n of anciennes.slice(0, Math.max(0, anciennes.length - garder))) rmSync(join(out, n), { recursive: true, force: true });
   res.gardees = Math.min(anciennes.length, garder);
   return res;
@@ -123,9 +129,9 @@ export function supprimerRestesUneFois(data: string): string {
 }
 
 /** When the last backup on the disk was made (from its name), or null. */
-export function derniereSauvegarde(out: string): Date | null {
+export function derniereSauvegarde(out: string, archivesSeulement = false): Date | null {
   if (!existsSync(out)) return null;
-  const n = readdirSync(out).filter((x) => /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}/.test(x)).sort().pop();
+  const n = readdirSync(out).filter((x) => /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}/.test(x) && (!archivesSeulement || x.endsWith(".lucienbk"))).sort().pop();
   if (!n) return null;
   const d = new Date(n.slice(0, 19).replace(/T(\d{2})-(\d{2})-(\d{2})/, "T$1:$2:$3") + "Z");
   return isNaN(d.getTime()) ? null : d;
@@ -154,7 +160,7 @@ export function planifierSauvegardes(data: string): () => void {
       }
       catch (e) { console.error(`[sauvegarde] nettoyage : ${(e as Error).message}`); }
     }
-    const d = derniereSauvegarde(out);
+    const d = derniereSauvegarde(out, true); // a folder left by a crashed run is not a backup
     if (d && Date.now() - d.getTime() < 22 * 3600_000) return;
     enCours = true;
     try {

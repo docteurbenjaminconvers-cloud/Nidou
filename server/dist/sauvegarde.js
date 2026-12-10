@@ -46,6 +46,54 @@ export function tar(entrees) {
     parts.push(Buffer.alloc(1024));
     return Buffer.concat(parts);
 }
+/**
+ * Same archive as chiffrer(tar(...)), written as a stream: one file in memory at a time, so a 512 MB server can
+ * back up far more papers than it has memory. The GCM tag is only known at the end: it is written into the header
+ * last. The file is written under a temporary name and renamed when whole, so a crash never leaves a truncated
+ * archive behind.
+ */
+export async function ecrireArchive(fichiers, destination, cle) {
+    if (cle.length < 20)
+        throw new Error("LUCIEN_SAUVEGARDE_CLE trop courte : au moins 20 caractères");
+    const { createWriteStream, readFileSync, renameSync, rmSync, statSync } = await import("node:fs");
+    const { open } = await import("node:fs/promises");
+    const { pipeline } = await import("node:stream/promises");
+    const { Readable } = await import("node:stream");
+    const { createGzip } = await import("node:zlib");
+    const sel = randomBytes(16), iv = randomBytes(12);
+    const c = createCipheriv("aes-256-gcm", scryptSync(cle, sel, 32), iv);
+    const temp = `${destination}.en-cours`;
+    try {
+        const sortie = createWriteStream(temp);
+        sortie.write(Buffer.concat([MAGIC, sel, iv, Buffer.alloc(16)])); // tag patched below
+        async function* morceaux() {
+            for (const f of fichiers) {
+                const contenu = readFileSync(f.chemin);
+                yield entete(f.nom, contenu.length);
+                yield contenu;
+                const pad = (512 - (contenu.length % 512)) % 512;
+                if (pad)
+                    yield Buffer.alloc(pad);
+            }
+            yield Buffer.alloc(1024);
+        }
+        await pipeline(Readable.from(morceaux()), createGzip(), c, sortie);
+        const h = await open(temp, "r+");
+        try {
+            await h.write(c.getAuthTag(), 0, 16, MAGIC.length + 28);
+            await h.sync();
+        }
+        finally {
+            await h.close();
+        }
+        renameSync(temp, destination);
+        return statSync(destination).size;
+    }
+    catch (e) {
+        rmSync(temp, { force: true });
+        throw e;
+    }
+}
 export function lireTar(buf) {
     const out = [];
     let i = 0;
