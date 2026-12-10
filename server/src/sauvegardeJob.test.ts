@@ -37,3 +37,28 @@ test("sauvegarde : jamais quand le disque n'a pas la place, et pas de seconde co
   const e = etatDisque(data);
   assert.equal(e.uploads, 1000); assert.equal(e.archives, 1);
 });
+
+test("nettoyage du 10/12 : vérifie la plus récente, supprime les 2 plus anciennes, une seule fois", async () => {
+  const { elaguerUneFois } = await import("./sauvegardeJob.js");
+  const { chiffrer } = await import("./sauvegarde.js");
+  const { mkdtempSync, mkdirSync: mk, writeFileSync: w, readdirSync: ls } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join: j } = await import("node:path");
+  const cle = "une-cle-de-test-assez-longue";
+  const prepare = (abimee: boolean) => {
+    const d = mkdtempSync(j(tmpdir(), "elag-")); const out = j(d, "sauvegardes"); mk(out);
+    for (const n of ["2026-11-29T06-00-00", "2026-11-30T06-00-00", "2026-12-01T06-00-00"]) {
+      const a = chiffrer(Buffer.alloc(200_000, n), cle);
+      w(j(out, `${n}.lucienbk`), abimee && n.startsWith("2026-12") ? a.subarray(0, a.length - 1000) : a);
+    }
+    return { d, out };
+  };
+  const ok = prepare(false);
+  assert.match(await elaguerUneFois(ok.d, cle), /supprimées : 2026-11-29.*2026-11-30.*gardée et vérifiée : 2026-12-01/);
+  assert.deepEqual(ls(ok.out).filter((n) => n.endsWith(".lucienbk")), ["2026-12-01T06-00-00.lucienbk"]);
+  assert.equal(await elaguerUneFois(ok.d, cle), "déjà fait");
+  const ko = prepare(true);
+  assert.match(await elaguerUneFois(ko.d, cle), /ANNULÉ/);
+  assert.equal(ls(ko.out).filter((n) => n.endsWith(".lucienbk")).length, 3);
+  assert.match(await elaguerUneFois(prepare(false).d, "mauvaise-cle-mais-longue-assez"), /ANNULÉ/);
+});

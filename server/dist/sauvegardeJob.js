@@ -7,7 +7,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, statfsSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { chiffrer, envoyerS3, s3Config, tar } from "./sauvegarde.js";
+import { chiffrer, envoyerS3, s3Config, tar, verifierArchive } from "./sauvegarde.js";
 /** Size of a file or a folder (all its files), in bytes. */
 export function taille(p) {
     if (!existsSync(p))
@@ -114,6 +114,31 @@ export async function faireSauvegarde(o) {
     res.gardees = Math.min(anciennes.length, garder);
     return res;
 }
+/**
+ * One-off clean-up approved by the owner on 10/12/2026 (disk full): delete the 2 oldest archives, only once,
+ * and only after checking that the most recent one reads back whole. A marker file stops it from ever running again.
+ */
+export async function elaguerUneFois(data, cle) {
+    const out = join(data, "sauvegardes");
+    const marque = join(out, ".elagage-2026-12-10");
+    if (!existsSync(out) || existsSync(marque))
+        return "déjà fait";
+    const archives = readdirSync(out).filter((n) => /^\d{4}-.*\.lucienbk$/.test(n)).sort();
+    if (archives.length < 2) {
+        writeFileSync(marque, "rien à supprimer\n");
+        return `rien à supprimer (${archives.join(", ") || "aucune archive"})`;
+    }
+    const gardee = archives[archives.length - 1];
+    const aSupprimer = archives.slice(0, -1).slice(-2); // the 2 oldest when there are 3
+    if (!(await verifierArchive(join(out, gardee), cle))) {
+        writeFileSync(marque, `annulé : ${gardee} ne se relit pas\n`);
+        return `ANNULÉ : la plus récente (${gardee}) ne se relit pas en entier, rien n'est supprimé`;
+    }
+    for (const n of aSupprimer)
+        rmSync(join(out, n), { force: true });
+    writeFileSync(marque, `supprimées : ${aSupprimer.join(", ")} · gardée : ${gardee}\n`);
+    return `supprimées : ${aSupprimer.join(", ")} · gardée et vérifiée : ${gardee}`;
+}
 /** When the last backup on the disk was made (from its name), or null. */
 export function derniereSauvegarde(out) {
     if (!existsSync(out))
@@ -138,10 +163,19 @@ export function planifierSauvegardes(data) {
         return () => { };
     }
     const out = join(data, "sauvegardes");
-    let enCours = false;
+    let enCours = false, elague = false;
     const tick = async () => {
         if (enCours)
             return;
+        if (!elague) {
+            elague = true;
+            try {
+                console.log(`[sauvegarde] nettoyage approuvé du 10/12 : ${await elaguerUneFois(data, cle)} · ${decrireDisque(etatDisque(data))}`);
+            }
+            catch (e) {
+                console.error(`[sauvegarde] nettoyage : ${e.message}`);
+            }
+        }
         const d = derniereSauvegarde(out);
         if (d && Date.now() - d.getTime() < 22 * 3600_000)
             return;

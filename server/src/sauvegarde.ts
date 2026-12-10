@@ -78,6 +78,25 @@ export function dechiffrer(fichier: Buffer, cle: string): Buffer {
   catch { throw new Error("Clé incorrecte ou sauvegarde abîmée"); }
 }
 
+/** Checks a .lucienbk file end to end (GCM tag) by streaming it: never holds the archive in memory. */
+export async function verifierArchive(chemin: string, cle: string): Promise<boolean> {
+  const { open } = await import("node:fs/promises");
+  const f = await open(chemin, "r");
+  try {
+    const tete = Buffer.alloc(MAGIC.length + 44);
+    const { bytesRead } = await f.read(tete, 0, tete.length, 0);
+    if (bytesRead < tete.length || !tete.subarray(0, MAGIC.length).equals(MAGIC)) return false;
+    let o = MAGIC.length;
+    const sel = tete.subarray(o, (o += 16)), iv = tete.subarray(o, (o += 12)), tag = tete.subarray(o, (o += 16));
+    const d = createDecipheriv("aes-256-gcm", scryptSync(cle, sel, 32), iv);
+    d.setAuthTag(tag);
+    for await (const morceau of f.createReadStream({ start: tete.length, autoClose: false })) d.update(morceau as Buffer);
+    d.final();
+    return true;
+  } catch { return false; }
+  finally { await f.close(); }
+}
+
 // ---------- S3 (SigV4) ----------
 export interface S3Config { endpoint: string; region: string; bucket: string; accessKey: string; secretKey: string }
 
