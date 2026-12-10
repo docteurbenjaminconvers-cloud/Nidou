@@ -65,9 +65,9 @@ export function PushCard({ api, toast }: { api: Api; toast: (m: string) => void 
   const TEXTE: Record<PushEtat, string> = {
     indisponible: "Ce navigateur ne prend pas en charge les notifications sur l'écran verrouillé.",
     ios_non_installe: "Sur iPhone, ajoutez d'abord Lucien à l'écran d'accueil (Partager → Sur l'écran d'accueil), puis revenez ici.",
-    serveur_sans_cle: "Les notifications push seront activées à la mise en production (clés VAPID côté serveur).",
+    serveur_sans_cle: "Les notifications sur ce téléphone ne sont pas encore disponibles.",
     refuse: "Les notifications sont bloquées pour Lucien dans les réglages du téléphone.",
-    inactif: "Recevez vos rappels d'échéances et vos économies même quand l'appli est fermée.",
+    inactif: "Recevez vos rappels d'échéances et vos économies même quand l'appli est fermée, entre 8 h et 21 h.",
     actif: "Ce téléphone reçoit les rappels de Lucien.",
   };
   return (
@@ -81,6 +81,24 @@ export function PushCard({ api, toast }: { api: Api; toast: (m: string) => void 
           <button className="link" style={{ color: "var(--mist)" }} disabled={p.busy} onClick={p.desactiver}>Désactiver</button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** On the home screen, once: invite to turn notifications on (or to install Lucien first on an iPhone). Hidden for good once dismissed. */
+export function PushInvite({ api, go }: { api: Api; go: (s: string) => void }) {
+  const p = usePush(api);
+  const [vu, setVu] = useState(() => { try { return localStorage.getItem("lucien.push.invite") === "non"; } catch { return false; } });
+  if (vu || (p.etat !== "inactif" && p.etat !== "ios_non_installe")) return null;
+  const fermer = () => { try { localStorage.setItem("lucien.push.invite", "non"); } catch { /* private mode */ } setVu(true); };
+  return (
+    <div className="push-invite" role="status">
+      <img src="icones/agenda.svg" width="36" height="36" alt="" aria-hidden />
+      <span><b>Les rappels sur votre téléphone</b>{p.etat === "ios_non_installe" ? "Sur iPhone, ajoutez d'abord Lucien à l'écran d'accueil (Partager, puis « Sur l'écran d'accueil »)." : "Un prélèvement qui arrive, une échéance, un préavis : Lucien vous prévient même appli fermée, jamais la nuit."}</span>
+      <span className="push-invite-actions">
+        {p.etat === "inactif" ? <button className="btn" disabled={p.busy} onClick={p.activer}>Activer</button> : <button className="btn ghost" onClick={() => go("settings")}>Voir comment</button>}
+        <button className="link discret" onClick={fermer}>Plus tard</button>
+      </span>
     </div>
   );
 }

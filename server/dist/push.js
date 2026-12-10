@@ -1,9 +1,34 @@
 import { traduire } from "./traduire.js";
 import webpush from "web-push";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 /**
  * Web Push (VAPID). Keys: `npx web-push generate-vapid-keys` → VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY, VAPID_SUBJECT = mailto:…
  * Without keys, sends are logged to the console. Dead subscriptions (404/410) are removed on the fly.
  */
+/**
+ * Keys without anyone handling them: when the environment has none, Lucien creates a pair once and keeps it on the
+ * server's own disk (data folder, readable by the server only). The same keys must stay: a new pair would cut off
+ * every phone already subscribed.
+ */
+export function initPush(dataDir) {
+    if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY)
+        return "env";
+    const f = join(dataDir, "vapid.json");
+    let cles;
+    let source = "disque";
+    if (existsSync(f))
+        cles = JSON.parse(readFileSync(f, "utf8"));
+    else {
+        cles = webpush.generateVAPIDKeys();
+        writeFileSync(f, JSON.stringify(cles), { mode: 0o600 });
+        source = "cree";
+    }
+    process.env.VAPID_PUBLIC_KEY = cles.publicKey;
+    process.env.VAPID_PRIVATE_KEY = cles.privateKey;
+    configured = false;
+    return source;
+}
 export const pushOn = () => Boolean(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY);
 let configured = false;
 function setup() {

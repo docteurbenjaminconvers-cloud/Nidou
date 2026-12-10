@@ -848,7 +848,7 @@
   ": le prendre": ": take it",
   "d'économie avec le pack": "saved with the pack",
   "Bientôt": "Coming soon",
-  "Activer": "Activate",
+  "Activer": "Turn on",
   "Message copié, à coller où vous voulez": "Message copied, paste it wherever you like",
   "Vos économies": "Your savings",
   "Lucien analyse": "Lucien is analysing",
@@ -2951,7 +2951,13 @@
   "seul le solde compte, dans le bilan": "only the balance counts, in the balance sheet",
   "Adresse postale": "Postal address",
   "Professionnel": "Business",
-  "Location / SCI": "Rental / property company"
+  "Location / SCI": "Rental / property company",
+  "Les rappels sur votre téléphone": "Reminders on your phone",
+  "Sur iPhone, ajoutez d'abord Lucien à l'écran d'accueil (Partager, puis « Sur l'écran d'accueil ».": "On iPhone, first add Lucien to the home screen (Share, then “Add to Home Screen”).",
+  "Sur iPhone, ajoutez d'abord Lucien à l'écran d'accueil (Partager, puis « Sur l'écran d'accueil »).": "On iPhone, first add Lucien to the home screen (Share, then “Add to Home Screen”).",
+  "Un prélèvement qui arrive, une échéance, un préavis : Lucien vous prévient même appli fermée, jamais la nuit.": "A direct debit coming up, a deadline, a notice period: Lucien lets you know even when the app is closed, never at night.",
+  "Les notifications sur ce téléphone ne sont pas encore disponibles.": "Notifications on this phone aren't available yet.",
+  "Recevez vos rappels d'échéances et vos économies même quand l'appli est fermée, entre 8 h et 21 h.": "Get your deadline reminders and savings even when the app is closed, between 8 am and 9 pm."
  },
  "motifs": [
   [

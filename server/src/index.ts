@@ -15,6 +15,7 @@ import { createApi } from "./api.js";
 import { securiser } from "./securite.js";
 import { demarrerSynchroBanques, fournisseur } from "./banques.js";
 import { demarrerRappels } from "./rappels.js";
+import { initPush } from "./push.js";
 import { planifierSauvegardes } from "./sauvegardeJob.js";
 import { demarrerBoite } from "./boiteBrevo.js";
 import { handleMcpRequest } from "./mcp.js";
@@ -63,6 +64,7 @@ app.post("/api/diagnostic", async (c) => {
 });
 
 initCoffre(DATA_DIR);
+console.log(`[push] clés : ${({ env: "réglage du serveur", disque: "sur le disque", cree: "créées sur le disque" } as const)[initPush(DATA_DIR)]}`);
 {
   const e = etatCoffre();
   console.log(`[coffre] fichiers chiffrés sur le disque : ${e.chiffrement ? "oui" : "non"} · clé : ${e.cle === "serveur" ? "réglage du serveur" : "fichier du disque (ajoutez LUCIEN_CLE_COFFRE)"}`);

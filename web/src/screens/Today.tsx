@@ -1,4 +1,5 @@
 import { Bell } from "../notifications";
+import { PushInvite } from "../push";
 import { langueChoisie } from "../i18n/traduction";
 import type { BudgetReport, ChargesReport, Deadline, Doc, FamilleReport, Household } from "../types";
 import { DateChip, daysUntil, fmtEuro, Logo, relative } from "../ui";
@@ -43,6 +44,8 @@ export function Today({ api, household, deadlines, docs, charges, budget, go, on
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>
         <span>Demander à Lucien</span><small>« Où est mon contrat d'assurance ? »</small>
       </button>
+
+      {api.mode !== "demo" && <PushInvite api={api} go={go} />}
 
       <div className="accueil-grille">
       <div className="accueil-col">

@@ -121,7 +121,7 @@ export function rappelsAbonnements(db: Db, h: HouseholdRow, now = new Date()): R
     const r = rapport.recurrences.find((x) => x.marchand === a.marchand);
     if (!r?.jour_du_mois || suivies.has(r.cle)) continue;
     const dans = r.jour_du_mois - jour;
-    if (dans === 2 || dans === 1) out.push({ cle: `imminent:${r.cle}:${mois}`, titre: `${r.marchand} prélève ${r.dernier_montant.toLocaleString("fr-FR")} € ${dans === 1 ? "demain" : "dans 2 jours"}`,
+    if (dans === 2 || dans === 1) out.push({ cle: `imminent:${r.cle}:${mois}`, titre: `${r.marchand} prélève ${r.dernier_montant.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} € ${dans === 1 ? "demain" : "dans 2 jours"}`,
       corps: "Vous l'utilisez encore ? Si non, Lucien prépare la résiliation en une minute.", route: "#/budget" });
   }
   return out;
@@ -187,11 +187,17 @@ export async function passeHebdo(db: Db, envoyer: (h: HouseholdRow, r: Rappel) =
 
 export function demarrerRappels(db: Db, opts: { uploadDir?: string } = {}) {
   const tick = () => {
+    // a phone does not ring at night: reminders wait for 8:00, and stop at 21:00 (Paris); each still goes out once
+    const h = Number(new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
+    if (h < 8 || h >= 21) {
+      try { entretienVeilles(db); } catch (e) { console.error("[veille]", e); }
+      return opts.uploadDir ? executerSuppressionsPrevues(db, opts.uploadDir).catch((e) => console.error("[suppression prévue]", e)) : Promise.resolve();
+    }
     try { entretienVeilles(db); } catch (e) { console.error("[veille]", e); }
     const suppressions = opts.uploadDir ? executerSuppressionsPrevues(db, opts.uploadDir).catch((e) => console.error("[suppression prévue]", e)) : Promise.resolve();
     return suppressions.then(() => passeQuotidienne(db)).then(() => passeHebdo(db)).catch((e) => console.error("[rappel]", e));
   };
   setTimeout(tick, 5_000);
-  const t = setInterval(tick, 3 * 3600_000); // every 3 h (the Sunday point goes out between 17:00 and 20:00); idempotent thanks to rappels_envoyes
+  const t = setInterval(tick, 3600_000); // every hour, 8:00–21:00 (the Sunday point goes out between 17:00 and 20:00); idempotent thanks to rappels_envoyes
   (t as { unref?: () => void }).unref?.();
 }
