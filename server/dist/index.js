@@ -16,7 +16,7 @@ import { securiser } from "./securite.js";
 import { demarrerSynchroBanques, fournisseur } from "./banques.js";
 import { demarrerRappels } from "./rappels.js";
 import { initPush } from "./push.js";
-import { planifierSauvegardes } from "./sauvegardeJob.js";
+import { decrireDisque, etatDisque, planifierSauvegardes } from "./sauvegardeJob.js";
 import { demarrerBoite } from "./boiteBrevo.js";
 import { handleMcpRequest } from "./mcp.js";
 import { seedDemo } from "./seed.js";
@@ -100,6 +100,12 @@ if (existsSync(WEB_DIST)) {
     app.get("*", serveStatic({ path: join(WEB_DIST, "index.html").replace(process.cwd() + "/", "") }));
 }
 demarrerRappels(db, { uploadDir: join(DATA_DIR, "uploads") });
+try {
+    console.log(`[disque] ${decrireDisque(etatDisque(DATA_DIR))}`);
+}
+catch (e) {
+    console.error("[disque]", e);
+}
 planifierSauvegardes(DATA_DIR);
 demarrerBoite();
 demarrerSynchroBanques(db);

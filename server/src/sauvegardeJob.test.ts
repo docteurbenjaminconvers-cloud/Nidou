@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { dechiffrer, lireTar } from "./sauvegarde.js";
-import { derniereSauvegarde, faireSauvegarde } from "./sauvegardeJob.js";
+import { derniereSauvegarde, etatDisque, faireSauvegarde } from "./sauvegardeJob.js";
 
 test("sauvegarde du jour : base, papiers et clé du coffre dans une archive chiffrée, envoyée hors du serveur, relisible", async () => {
   const data = mkdtempSync(join(tmpdir(), "lucien-bk-"));
@@ -24,4 +24,16 @@ test("sauvegarde du jour : base, papiers et clé du coffre dans une archive chif
   assert.equal(derniereSauvegarde(out)?.toISOString(), "2026-11-03T03:00:00.000Z");
   assert.throws(() => dechiffrer(readFileSync(join(out, "2026-11-03T03-00-00.lucienbk")), "mauvaise phrase secrète !!"));
   await assert.rejects(faireSauvegarde({ data, cle: "", s3, fetchImpl: faux }), /sans chiffrement/, "never sent in clear");
+});
+
+test("sauvegarde : jamais quand le disque n'a pas la place, et pas de seconde copie des papiers sur le disque", async () => {
+  const data = mkdtempSync(join(tmpdir(), "lucien-bk-"));
+  const db = new DatabaseSync(join(data, "lucien.sqlite")); db.exec("CREATE TABLE t (x TEXT)"); db.close();
+  mkdirSync(join(data, "uploads")); writeFileSync(join(data, "uploads", "a.pdf"), "x".repeat(1000));
+  await assert.rejects(faireSauvegarde({ data, cle: "une longue phrase secrète de test", s3: null, placeLibre: () => 1000 }), /place insuffisante/);
+  assert.equal(existsSync(join(data, "sauvegardes")) ? readdirSync(join(data, "sauvegardes")).length : 0, 0, "nothing written");
+  const r = await faireSauvegarde({ data, cle: "une longue phrase secrète de test", s3: null, placeLibre: () => 1e12 });
+  assert.deepEqual(readdirSync(join(data, "sauvegardes")), [r.nom], "only the encrypted archive");
+  const e = etatDisque(data);
+  assert.equal(e.uploads, 1000); assert.equal(e.archives, 1);
 });

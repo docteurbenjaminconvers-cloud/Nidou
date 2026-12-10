@@ -5,13 +5,44 @@
  * the server itself (`planifierSauvegardes`, for hosts without cron such as Render).
  */
 import { DatabaseSync } from "node:sqlite";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, statfsSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { chiffrer, envoyerS3, s3Config, tar } from "./sauvegarde.js";
+/** Size of a file or a folder (all its files), in bytes. */
+export function taille(p) {
+    if (!existsSync(p))
+        return 0;
+    const st = statSync(p);
+    if (!st.isDirectory())
+        return st.size;
+    return readdirSync(p).reduce((n, x) => n + taille(join(p, x)), 0);
+}
+/** What fills the data disk: told in the journal at start-up and before each backup. */
+export function etatDisque(data) {
+    let libre = -1, total = -1;
+    try {
+        const f = statfsSync(data);
+        libre = f.bavail * f.bsize;
+        total = f.blocks * f.bsize;
+    }
+    catch { /* not available */ }
+    const out = join(data, "sauvegardes");
+    const archives = existsSync(out) ? readdirSync(out).filter((n) => n.endsWith(".lucienbk")) : [];
+    const base = ["lucien.sqlite", "lucien.sqlite-wal", "nidou.sqlite", "nidou.sqlite-wal"].reduce((n, f) => n + taille(join(data, f)), 0);
+    return { libre, total, base, uploads: taille(join(data, "uploads")), sauvegardes: taille(out), archives: archives.length };
+}
+const mo = (o) => `${(o / 1e6).toFixed(o < 1e7 ? 1 : 0)} Mo`;
+export const decrireDisque = (e) => `${e.libre >= 0 ? `libre ${mo(e.libre)} sur ${mo(e.total)}` : "place libre inconnue"} · base ${mo(e.base)} · papiers ${mo(e.uploads)} · sauvegardes ${mo(e.sauvegardes)} (${e.archives} archive${e.archives > 1 ? "s" : ""})`;
 export async function faireSauvegarde(o) {
     const out = o.out ?? join(o.data, "sauvegardes");
     const cle = o.cle ?? "";
     const garder = o.garder ?? 14;
+    // never fill the disk the service lives on: the snapshot of the base and the archive must fit, with a margin
+    const e = etatDisque(o.data);
+    const besoin = Math.round((e.base * 2 + e.uploads) * 1.2) + 20e6;
+    const libre = o.placeLibre ? o.placeLibre() : e.libre;
+    if (libre >= 0 && libre < besoin)
+        throw new Error(`place insuffisante sur le disque, sauvegarde non faite (${decrireDisque({ ...e, libre })} ; il faudrait ${mo(besoin)} libres)`);
     const stamp = (o.maintenant ?? new Date()).toISOString().replace(/[:.]/g, "-").slice(0, 19);
     const dir = join(out, stamp);
     mkdirSync(dir, { recursive: true });
@@ -30,8 +61,8 @@ export async function faireSauvegarde(o) {
         finally {
             db.close();
         }
-        if (existsSync(join(o.data, "uploads")))
-            cpSync(join(o.data, "uploads"), join(dir, "uploads"), { recursive: true });
+        if (!cle && existsSync(join(o.data, "uploads")))
+            cpSync(join(o.data, "uploads"), join(dir, "uploads"), { recursive: true }); // with a key, read in place below (no second copy on the disk)
         // the coffre's disk key: without it the files encrypted with it could not be read after a restore
         // (only inside the encrypted archive: never copied in clear next to a clear backup)
         if (cle && existsSync(join(o.data, "cle-coffre")))
@@ -47,6 +78,16 @@ export async function faireSauvegarde(o) {
                     fichiers.push({ nom: relative(dir, p), contenu: readFileSync(p) });
             } };
             parcourir(dir);
+            const up = join(o.data, "uploads");
+            const papiers = (d) => { for (const n of readdirSync(d)) {
+                const p = join(d, n);
+                if (statSync(p).isDirectory())
+                    papiers(p);
+                else
+                    fichiers.push({ nom: join("uploads", relative(up, p)), contenu: readFileSync(p) });
+            } };
+            if (existsSync(up))
+                papiers(up);
             const archive = chiffrer(tar(fichiers), cle);
             const nom = `${stamp}.lucienbk`;
             writeFileSync(join(out, nom), archive);
