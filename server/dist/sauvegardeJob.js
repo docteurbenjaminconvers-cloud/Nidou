@@ -139,6 +139,35 @@ export async function elaguerUneFois(data, cle) {
     writeFileSync(marque, `supprimées : ${aSupprimer.join(", ")} · gardée : ${gardee}\n`);
     return `supprimées : ${aSupprimer.join(", ")} · gardée et vérifiée : ${gardee}`;
 }
+/**
+ * One-off clean-up approved by the owner on 10/12/2026 (17:54): the folders left in sauvegardes/ by failed runs
+ * (partial clear copies of the papers, never a backup). Only folders: a .lucienbk archive is never touched.
+ */
+export function supprimerRestesUneFois(data) {
+    const out = join(data, "sauvegardes");
+    const marque = join(out, ".restes-2026-12-10");
+    if (!existsSync(out) || existsSync(marque))
+        return "déjà fait";
+    const dossiers = readdirSync(out).filter((n) => { try {
+        return statSync(join(out, n)).isDirectory();
+    }
+    catch {
+        return false;
+    } }).sort();
+    const faits = [];
+    for (const n of dossiers) {
+        const t = taille(join(out, n));
+        try {
+            rmSync(join(out, n), { recursive: true, force: true });
+            faits.push(`${n} (${mo(t)})`);
+        }
+        catch (e) {
+            faits.push(`${n} (${mo(t)}) NON supprimé : ${e.message}`);
+        }
+    }
+    writeFileSync(marque, `${faits.join("\n") || "aucun dossier"}\n`);
+    return faits.length ? `dossiers supprimés : ${faits.join(", ")}` : "aucun dossier temporaire trouvé";
+}
 /** When the last backup on the disk was made (from its name), or null. */
 export function derniereSauvegarde(out) {
     if (!existsSync(out))
@@ -171,6 +200,13 @@ export function planifierSauvegardes(data) {
             elague = true;
             try {
                 console.log(`[sauvegarde] nettoyage approuvé du 10/12 : ${await elaguerUneFois(data, cle)} · ${decrireDisque(etatDisque(data))}`);
+            }
+            catch (e) {
+                console.error(`[sauvegarde] nettoyage : ${e.message}`);
+            }
+            try {
+                console.log(`[sauvegarde] contenu du dossier : ${readdirSync(join(data, "sauvegardes")).map((n) => `${n} (${mo(taille(join(data, "sauvegardes", n)))})`).join(", ")}`);
+                console.log(`[sauvegarde] restes des sauvegardes ratées (approuvé le 10/12) : ${supprimerRestesUneFois(data)} · ${decrireDisque(etatDisque(data))}`);
             }
             catch (e) {
                 console.error(`[sauvegarde] nettoyage : ${e.message}`);

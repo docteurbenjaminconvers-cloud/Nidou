@@ -62,3 +62,14 @@ test("nettoyage du 10/12 : vérifie la plus récente, supprime les 2 plus ancien
   assert.equal(ls(ko.out).filter((n) => n.endsWith(".lucienbk")).length, 3);
   assert.match(await elaguerUneFois(prepare(false).d, "mauvaise-cle-mais-longue-assez"), /ANNULÉ/);
 });
+
+test("restes des sauvegardes ratées : supprime les dossiers, jamais une archive, une seule fois", async () => {
+  const { supprimerRestesUneFois } = await import("./sauvegardeJob.js");
+  const d = mkdtempSync(join(tmpdir(), "restes-")); const out = join(d, "sauvegardes");
+  mkdirSync(join(out, "2026-12-03T06-47-51", "uploads"), { recursive: true });
+  writeFileSync(join(out, "2026-12-03T06-47-51", "uploads", "papier.pdf"), "x".repeat(1000));
+  writeFileSync(join(out, "2026-11-29T20-52-27.lucienbk"), "archive");
+  assert.match(supprimerRestesUneFois(d), /dossiers supprimés : 2026-12-03T06-47-51/);
+  assert.deepEqual(readdirSync(out).filter((n) => !n.startsWith(".")), ["2026-11-29T20-52-27.lucienbk"]);
+  assert.equal(supprimerRestesUneFois(d), "déjà fait");
+});
