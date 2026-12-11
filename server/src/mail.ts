@@ -22,7 +22,7 @@ export async function envoyerEmail(mail: Mail): Promise<boolean> {
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": key, "content-type": "application/json" },
-    body: JSON.stringify({ sender: { name: name || "Lucien", email }, to: [{ email: m.to }], ...(m.cc ? { cc: [{ email: m.cc }] } : {}), ...(m.replyTo ? { replyTo: { email: m.replyTo } } : {}), ...(m.pieces?.length ? { attachment: m.pieces.map((p) => ({ name: p.nom, content: Buffer.from(p.contenu).toString("base64") })) } : {}), subject: m.subject, textContent: m.text, htmlContent: m.html ?? `<pre style="font-family:sans-serif;white-space:pre-wrap">${escapeHtml(m.text)}</pre>` }),
+    body: JSON.stringify({ sender: { name: name || "Lucien", email }, to: [{ email: m.to }], ...(m.cc ? { cc: [{ email: m.cc }] } : {}), ...(m.replyTo ? { replyTo: { email: m.replyTo } } : {}), ...(m.pieces?.length ? { attachment: m.pieces.map((p) => ({ name: p.nom, content: Buffer.from(p.contenu).toString("base64") })) } : {}), subject: m.subject, textContent: m.text, htmlContent: m.html ?? habiller(m.text, { titre: m.subject, langue: l }) }),
   });
   if (!r.ok) { console.error("[email] Brevo", r.status, await r.text().catch(() => "")); return false; }
   return true;
