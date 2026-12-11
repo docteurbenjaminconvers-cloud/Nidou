@@ -59,3 +59,14 @@ test("alertes d'économie : poussées une par passe, jamais deux fois, jamais le
   assert.deepEqual(sent.filter((c) => c.startsWith("alerte:")).map((c) => c.split(":")[1]), ["hausse", "fin_engagement"], "la hausse d'abord, puis l'engagement, puis plus rien");
   assert.equal(rappelsAlertes(db, db.getHousehold(h.id)!).length, 0);
 });
+
+test("heures calmes : rien ne part la nuit (heure de Paris, été comme hiver)", async () => {
+  const { heureParis, heureCalme } = await import("./rappels.js");
+  assert.equal(heureParis(new Date("2026-12-11T00:05:40Z")), 1);
+  assert.equal(heureCalme(new Date("2026-12-11T00:05:40Z")), true);   // 1 h 05 en hiver : le mail reçu la nuit
+  assert.equal(heureCalme(new Date("2026-12-11T06:59:00Z")), true);   // 7 h 59
+  assert.equal(heureCalme(new Date("2026-12-11T07:00:00Z")), false);  // 8 h
+  assert.equal(heureCalme(new Date("2026-12-11T19:59:00Z")), false);  // 20 h 59
+  assert.equal(heureCalme(new Date("2026-12-11T20:00:00Z")), true);   // 21 h
+  assert.equal(heureCalme(new Date("2026-07-11T06:30:00Z")), false);  // 8 h 30 en été
+});

@@ -195,11 +195,16 @@ export async function passeHebdo(db, envoyer = (h, r) => transportParDefaut(db, 
     }
     return n;
 }
+/** Hour in Paris (0–23). Read from the parts: fr-FR writes the hour alone as « 01 h », which is not a number. */
+export function heureParis(d = new Date()) {
+    return Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" }).formatToParts(d).find((x) => x.type === "hour")?.value);
+}
+/** Reminders and emails only go out between 8:00 and 21:00 (Paris); an unreadable hour counts as night. */
+export const heureCalme = (d = new Date()) => { const h = heureParis(d); return !(h >= 8 && h < 21); };
 export function demarrerRappels(db, opts = {}) {
     const tick = () => {
         // a phone does not ring at night: reminders wait for 8:00, and stop at 21:00 (Paris); each still goes out once
-        const h = Number(new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
-        if (h < 8 || h >= 21) {
+        if (heureCalme()) {
             try {
                 entretienVeilles(db);
             }
