@@ -531,3 +531,4 @@ html[dir="rtl"] .legal .tableau th, html[dir="rtl"] .legal .tableau td { text-al
 .film-fermer:hover, .film-fermer:focus-visible { background: rgba(255,255,255,.28); outline: none; }
 .film-note { color: rgba(255,255,255,.75); font-size: 13px; text-align: center; margin: 12px 0 0; }
 @media (prefers-reduced-motion: reduce) { .btn-film .play { transition: none; } }
+.film-dialog video::cue { font-family: var(--font); font-weight: 700; font-size: 1.05em; color: #fff; background: rgba(59, 42, 58, .78); line-height: 1.35; }

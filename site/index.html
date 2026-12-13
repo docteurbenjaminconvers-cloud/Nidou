@@ -644,8 +644,15 @@
 
 <dialog id="film-dialog" class="film-dialog">
   <button class="film-fermer" id="film-fermer" type="button">×</button>
-  <video id="film" controls playsinline preload="none" poster="video/lucien-film.webp" width="1280" height="720"><source src="video/lucien-film.mp4" type="video/mp4"></video>
-  <p class="film-note" data-i18n="film3">Images générées par IA, personnes fictives. Film en français, sous-titré.</p>
+  <video id="film" controls playsinline preload="none" poster="video/lucien-film.webp" width="1280" height="720">
+    <source src="video/lucien-film.mp4" type="video/mp4">
+    <track kind="subtitles" srclang="en" label="English" src="video/lucien-film.en.vtt">
+    <track kind="subtitles" srclang="es" label="Español" src="video/lucien-film.es.vtt">
+    <track kind="subtitles" srclang="it" label="Italiano" src="video/lucien-film.it.vtt">
+    <track kind="subtitles" srclang="el" label="Ελληνικά" src="video/lucien-film.el.vtt">
+    <track kind="subtitles" srclang="ar" label="العربية" src="video/lucien-film.ar.vtt">
+  </video>
+  <p class="film-note" data-i18n="film3">Images générées par IA, personnes fictives.</p>
 </dialog>
 </main>
 
@@ -762,10 +769,18 @@
   // ---- full film in a dialog, with sound ----
   var dlg = document.getElementById("film-dialog"), film = document.getElementById("film"), ouvrirFilm = document.getElementById("voir-film");
   if (dlg && film && ouvrirFilm) {
-    var libelles = function () { dlg.setAttribute("aria-label", lucienT("film2")); document.getElementById("film-fermer").setAttribute("aria-label", lucienT("film4")); };
+    // subtitles follow the site language; none in French (the film is spoken in French)
+    var sousTitres = function () {
+      var lang = window.LUCIEN_LANG || "fr";
+      for (var i = 0; i < film.textTracks.length; i++) { var t = film.textTracks[i]; t.mode = (lang !== "fr" && t.language === lang) ? "showing" : "disabled"; }
+    };
+    var libelles = function () { dlg.setAttribute("aria-label", lucienT("film2")); document.getElementById("film-fermer").setAttribute("aria-label", lucienT("film4")); sousTitres(); };
     libelles(); window.addEventListener("lucien:lang", libelles);
+    film.addEventListener("loadedmetadata", sousTitres);
+    if (film.textTracks.addEventListener) film.textTracks.addEventListener("addtrack", sousTitres);
     ouvrirFilm.addEventListener("click", function () {
       if (typeof dlg.showModal === "function") dlg.showModal(); else { window.location.href = "video/lucien-film.mp4"; return; }
+      sousTitres();
       if (fond) fond.pause();
       film.play().catch(function () {});
     });
