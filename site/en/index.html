@@ -771,7 +771,14 @@
       if (typeof dlg.showModal === "function") dlg.showModal(); else { window.location.href = fichierFilm(); return; }
       sousTitres();
       if (fond) fond.pause();
+      // iPhone / iPad: a video in the dialog can stay black at 00:00 although the file plays on its own.
+      // So: load it explicitly inside the tap, and if it has not started after a few seconds, open the file in the device's own player.
+      var parti = false, marquer = function () { parti = true; };
+      film.addEventListener("playing", marquer, { once: true });
+      film.addEventListener("timeupdate", marquer, { once: true });
+      if (film.readyState === 0) film.load();
       film.play().catch(function () {});
+      setTimeout(function () { if (!parti && dlg.open && film.currentTime === 0) { var f = fichierFilm(); fermer(); window.location.href = f; } }, 3500);
     });
     var fermer = function () { film.pause(); if (dlg.open) dlg.close(); };
     document.getElementById("film-fermer").addEventListener("click", fermer);
