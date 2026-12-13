@@ -41,7 +41,7 @@ test("assistant : interroge les outils du connecteur, prépare un courrier, comp
   setOption(db, h.id, true);
   const auto = db.listDocuments(h.id).find((d) => d.title.startsWith("Assurance auto"))!;
   const m = fauxModele([
-    () => ({ stop_reason: "tool_use", content: [{ type: "tool_use", id: "t1", name: "rechercher", input: { q: "Peugeot" } }] }),
+    () => ({ stop_reason: "tool_use", content: [{ type: "tool_use", id: "t1", name: "rechercher", input: { q: "voiture familiale" } }] }),
     () => ({ stop_reason: "tool_use", content: [{ type: "tool_use", id: "t2", name: "preparer_courrier", input: { document_id: auto.id, type: "resiliation" } }] }),
     () => ({ stop_reason: "end_turn", content: [{ type: "text", text: "Voici le courrier : complétez votre adresse." }] }),
   ]);
@@ -56,7 +56,7 @@ test("assistant : interroge les outils du connecteur, prépare un courrier, comp
   assert.ok(m.recus[0].system[0].cache_control && m.recus[0].tools.at(-1).cache_control);
   // the tool result really came from the household's papers
   const resultat = m.recus[1].messages.at(-1).content[0].content as string;
-  assert.match(resultat, /Peugeot 3008/);
+  assert.match(resultat, /voiture familiale/);
   const e = etatAssistant(db, db.getHousehold(h.id)!);
   assert.equal(e.utilisees, 1, "une question, quel que soit le nombre d'appels");
   assert.equal(r.etat.utilisees, 1);

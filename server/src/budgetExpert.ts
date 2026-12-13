@@ -181,7 +181,7 @@ export const DEMO_BUDGET: DonneesBudget = {
       { id: "a2", libelle: "Livret A", type: "epargne", valeur: 9200 },
       { id: "a3", libelle: "Assurance-vie", type: "placement", valeur: 24500 },
       { id: "a4", libelle: "Maison, Montpellier (estimation)", type: "immobilier", valeur: 385000 },
-      { id: "a5", libelle: "Peugeot 3008 (cote)", type: "vehicule", valeur: 14500 },
+      { id: "a5", libelle: "Voiture familiale (cote)", type: "vehicule", valeur: 14500 },
     ],
     passifs: [
       { id: "p1", libelle: "Crédit immobilier BNP", type: "credit_immo", capital_restant: 168400, mensualite: 1180 },
