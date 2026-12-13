@@ -511,3 +511,23 @@ html[dir="rtl"] .legal .tableau th, html[dir="rtl"] .legal .tableau td { text-al
 /* illustrated icons (same set as the app's home sections) */
 .feature .f-ico { display: block; width: 56px; height: 56px; padding: 6px; margin-bottom: 14px; background: var(--white); border-radius: 18px; box-shadow: 0 8px 20px -12px rgba(59,42,58,.35); }
 .bubble img { width: 52px; height: 52px; }
+
+/* ---- film de présentation : fond de l'en-tête + lecteur ---- */
+.hero { position: relative; }
+.hero-fond { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero-fond video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-fond::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 95%, transparent) 0%, color-mix(in srgb, var(--paper) 88%, transparent) 48%, color-mix(in srgb, var(--paper) 62%, transparent) 78%, color-mix(in srgb, var(--paper) 50%, transparent) 100%); }
+@media (max-width: 900px) { .hero-fond::after { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 93%, transparent) 0%, color-mix(in srgb, var(--paper) 86%, transparent) 55%, color-mix(in srgb, var(--paper) 70%, transparent) 100%); } }
+.btn-film { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 8px; border: 0; background: none; color: var(--ink); font: 800 16px/1 var(--font); cursor: pointer; border-radius: 999px; }
+.btn-film .play { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-size: 13px; padding-left: 3px; transition: transform .15s; }
+.btn-film small { font-weight: 700; font-size: 13px; color: var(--mist); }
+.btn-film:hover .play { transform: scale(1.08); }
+.btn-film:focus-visible { outline: 3px solid var(--nest); outline-offset: 2px; }
+.film-dialog { border: 0; padding: 0; background: transparent; width: min(1100px, 94vw); max-width: none; overflow: visible; }
+.film-dialog::backdrop { background: rgba(35, 26, 35, .86); }
+.film-dialog video { width: 100%; height: auto; display: block; border-radius: 18px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.film-fermer { position: absolute; top: -52px; right: 0; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+.film-fermer:hover, .film-fermer:focus-visible { background: rgba(255,255,255,.28); outline: none; }
+.film-note { color: rgba(255,255,255,.75); font-size: 13px; text-align: center; margin: 12px 0 0; }
+@media (prefers-reduced-motion: reduce) { .btn-film .play { transition: none; } }
