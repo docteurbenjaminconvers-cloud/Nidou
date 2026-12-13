@@ -629,12 +629,12 @@
 <dialog id="film-dialog" class="film-dialog">
   <button class="film-fermer" id="film-fermer" type="button">×</button>
   <video id="film" controls playsinline preload="none" poster="../video/lucien-film.webp" width="1280" height="720">
-    <source src="../video/lucien-film.mp4?v=3" type="video/mp4">
-    <track kind="subtitles" srclang="en" label="English" src="../video/lucien-film.en.vtt?v=3">
-    <track kind="subtitles" srclang="es" label="Español" src="../video/lucien-film.es.vtt?v=3">
-    <track kind="subtitles" srclang="it" label="Italiano" src="../video/lucien-film.it.vtt?v=3">
-    <track kind="subtitles" srclang="el" label="Ελληνικά" src="../video/lucien-film.el.vtt?v=3">
-    <track kind="subtitles" srclang="ar" label="العربية" src="../video/lucien-film.ar.vtt?v=3">
+    <source src="../video/lucien-film.mp4?v=4" type="video/mp4">
+    <track kind="subtitles" srclang="en" label="English" src="../video/lucien-film.en.vtt?v=4">
+    <track kind="subtitles" srclang="es" label="Español" src="../video/lucien-film.es.vtt?v=4">
+    <track kind="subtitles" srclang="it" label="Italiano" src="../video/lucien-film.it.vtt?v=4">
+    <track kind="subtitles" srclang="el" label="Ελληνικά" src="../video/lucien-film.el.vtt?v=4">
+    <track kind="subtitles" srclang="ar" label="العربية" src="../video/lucien-film.ar.vtt?v=4">
   </video>
   <p class="film-note" data-i18n="film3">Imágenes generadas por IA, personas ficticias. Hablada en francés, con subtítulos en español.</p>
 </dialog>
@@ -767,8 +767,11 @@
     libelles(); window.addEventListener("lucien:lang", libelles);
     film.addEventListener("loadedmetadata", sousTitres);
     if (film.textTracks.addEventListener) film.textTracks.addEventListener("addtrack", sousTitres);
+    // iPhone / iPad: the film does not start inside the dialog, so it opens straight in the device's own player
+    var appareilApple = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     ouvrirFilm.addEventListener("click", function () {
-      if (typeof dlg.showModal === "function") dlg.showModal(); else { window.location.href = fichierFilm(); return; }
+      if (appareilApple || typeof dlg.showModal !== "function") { window.location.href = fichierFilm(); return; }
+      dlg.showModal();
       sousTitres();
       if (fond) fond.pause();
       // iPhone / iPad: a video in the dialog can stay black at 00:00 although the file plays on its own.
