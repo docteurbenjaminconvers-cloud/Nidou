@@ -103,7 +103,7 @@
       <div class="cta">
         <a class="btn big cta-principal" href="#inscription" data-i18n="t9" data-ouvert="o1">الانضمام إلى قائمة الانتظار</a>
         <a class="btn ghost big" href="../app/" data-i18n="d1">جرّب العرض التوضيحي</a>
-        <button class="btn-film" id="voir-film" type="button" aria-haspopup="dialog"><span class="play" aria-hidden="true">▶</span><span data-i18n="film1">شاهد الفيلم</span><small>50 s</small></button>
+        <button class="btn-film" id="voir-film" type="button" aria-haspopup="dialog"><span class="play" aria-hidden="true">▶</span><span data-i18n="film1">شاهد الفيلم</span><small>1 min</small></button>
       </div>
       <ul class="pills-trust">
         <li data-i18n="h1">مستضاف في أوروبا</li>
@@ -775,12 +775,16 @@
       var lang = window.LUCIEN_LANG || "fr";
       for (var i = 0; i < film.textTracks.length; i++) { var t = film.textTracks[i]; t.mode = (lang !== "fr" && t.language === lang) ? "showing" : "disabled"; }
     };
-    var libelles = function () { dlg.setAttribute("aria-label", lucienT("film2")); document.getElementById("film-fermer").setAttribute("aria-label", lucienT("film4")); sousTitres(); };
+    // the film itself follows the site language too: the cards and the closing screen are translated (French: lucien-film.mp4)
+    var source = film.querySelector("source"), base = source.getAttribute("src"), LANGUES_FILM = ["en", "es", "it", "el", "ar"];
+    var fichierFilm = function () { var l = window.LUCIEN_LANG || "fr"; return LANGUES_FILM.indexOf(l) >= 0 ? base.replace(/\.mp4$/, "." + l + ".mp4") : base; };
+    var choisirFichier = function () { var f = fichierFilm(); if (source.getAttribute("src") !== f && !dlg.open) { source.setAttribute("src", f); film.load(); } };
+    var libelles = function () { choisirFichier(); dlg.setAttribute("aria-label", lucienT("film2")); document.getElementById("film-fermer").setAttribute("aria-label", lucienT("film4")); sousTitres(); };
     libelles(); window.addEventListener("lucien:lang", libelles);
     film.addEventListener("loadedmetadata", sousTitres);
     if (film.textTracks.addEventListener) film.textTracks.addEventListener("addtrack", sousTitres);
     ouvrirFilm.addEventListener("click", function () {
-      if (typeof dlg.showModal === "function") dlg.showModal(); else { window.location.href = "video/lucien-film.mp4"; return; }
+      if (typeof dlg.showModal === "function") dlg.showModal(); else { window.location.href = fichierFilm(); return; }
       sousTitres();
       if (fond) fond.pause();
       film.play().catch(function () {});
@@ -788,7 +792,7 @@
     var fermer = function () { film.pause(); if (dlg.open) dlg.close(); };
     document.getElementById("film-fermer").addEventListener("click", fermer);
     dlg.addEventListener("click", function (e) { if (e.target === dlg) fermer(); });
-    dlg.addEventListener("close", function () { film.pause(); if (fond && !reduce) fond.play().catch(function () {}); });
+    dlg.addEventListener("close", function () { film.pause(); choisirFichier(); if (fond && !reduce) fond.play().catch(function () {}); });
   }
 
   // ---- hero video: no autoplay for reduced motion; pause button; pause when off-screen ----
