@@ -629,12 +629,12 @@
 <dialog id="film-dialog" class="film-dialog">
   <button class="film-fermer" id="film-fermer" type="button">×</button>
   <video id="film" controls playsinline preload="none" poster="video/lucien-film.webp" width="1280" height="720">
-    <source src="video/lucien-film.mp4" type="video/mp4">
-    <track kind="subtitles" srclang="en" label="English" src="video/lucien-film.en.vtt">
-    <track kind="subtitles" srclang="es" label="Español" src="video/lucien-film.es.vtt">
-    <track kind="subtitles" srclang="it" label="Italiano" src="video/lucien-film.it.vtt">
-    <track kind="subtitles" srclang="el" label="Ελληνικά" src="video/lucien-film.el.vtt">
-    <track kind="subtitles" srclang="ar" label="العربية" src="video/lucien-film.ar.vtt">
+    <source src="video/lucien-film.mp4?v=3" type="video/mp4">
+    <track kind="subtitles" srclang="en" label="English" src="video/lucien-film.en.vtt?v=3">
+    <track kind="subtitles" srclang="es" label="Español" src="video/lucien-film.es.vtt?v=3">
+    <track kind="subtitles" srclang="it" label="Italiano" src="video/lucien-film.it.vtt?v=3">
+    <track kind="subtitles" srclang="el" label="Ελληνικά" src="video/lucien-film.el.vtt?v=3">
+    <track kind="subtitles" srclang="ar" label="العربية" src="video/lucien-film.ar.vtt?v=3">
   </video>
   <p class="film-note" data-i18n="film3">Images générées par IA, personnes fictives.</p>
 </dialog>
@@ -760,7 +760,7 @@
     };
     // the film itself follows the site language too: the cards and the closing screen are translated (French: lucien-film.mp4)
     var source = film.querySelector("source"), base = source.getAttribute("src"), LANGUES_FILM = ["en", "es", "it", "el", "ar"];
-    var fichierFilm = function () { var l = window.LUCIEN_LANG || "fr"; return LANGUES_FILM.indexOf(l) >= 0 ? base.replace(/\.mp4$/, "." + l + ".mp4") : base; };
+    var fichierFilm = function () { var l = window.LUCIEN_LANG || "fr"; return LANGUES_FILM.indexOf(l) >= 0 ? base.replace(/\.mp4(?=\?|$)/, "." + l + ".mp4") : base; };
     var choisirFichier = function () { var f = fichierFilm(); if (source.getAttribute("src") !== f && !dlg.open) { source.setAttribute("src", f); film.load(); } };
     var libelles = function () { choisirFichier(); dlg.setAttribute("aria-label", lucienT("film2")); document.getElementById("film-fermer").setAttribute("aria-label", lucienT("film4")); sousTitres(); };
     libelles(); window.addEventListener("lucien:lang", libelles);
