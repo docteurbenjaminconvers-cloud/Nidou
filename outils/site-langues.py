@@ -30,6 +30,7 @@ VIDES = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "me
 # alt texts, aria labels and the few words written outside data-i18n, so that images and screen readers follow the page language
 ATTRIBUTS = {
     "L'accueil de Lucien : une question à poser, puis les rubriques du foyer": {"en": "Lucien's home screen: a question to ask, then the household's sections", "es": "El inicio de Lucien: una pregunta que hacer y luego las secciones del hogar", "it": "La home di Lucien: una domanda da fare, poi le sezioni della famiglia", "el": "Η αρχική οθόνη του Lucien: μια ερώτηση και μετά οι ενότητες του νοικοκυριού", "ar": "الشاشة الرئيسية للوسيان: سؤال تطرحه، ثم أقسام البيت"},
+    "Lucien, le majordome, la main sur le cœur": {"en": "Lucien the butler, hand on heart", "es": "Lucien, el mayordomo, con la mano en el corazón", "it": "Lucien, il maggiordomo, con la mano sul cuore", "el": "Ο Lucien, ο μπάτλερ, με το χέρι στην καρδιά", "ar": "لوسيان، كبير الخدم، ويده على قلبه"},
     "Les rubriques de Lucien": {"en": "Lucien's sections", "es": "Las secciones de Lucien", "it": "Le sezioni di Lucien", "el": "Οι ενότητες του Lucien", "ar": "أقسام لوسيان"},
     "Sections": {"en": "Sections", "es": "Secciones", "it": "Sezioni", "el": "Ενότητες", "ar": "الأقسام"},
     "Pied de page": {"en": "Footer", "es": "Pie de página", "it": "Piè di pagina", "el": "Υποσέλιδο", "ar": "تذييل الصفحة"},

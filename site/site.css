@@ -532,3 +532,9 @@ html[dir="rtl"] .legal .tableau th, html[dir="rtl"] .legal .tableau td { text-al
 .film-note { color: rgba(255,255,255,.75); font-size: 13px; text-align: center; margin: 12px 0 0; }
 @media (prefers-reduced-motion: reduce) { .btn-film .play { transition: none; } }
 .film-dialog video::cue { font-family: var(--font); font-weight: 700; font-size: 1.05em; color: #fff; background: rgba(59, 42, 58, .78); line-height: 1.35; }
+
+/* ---- Lucien the butler, beside the phone in the hero ---- */
+.hero-art .majordome { position: absolute; margin: 0; right: -34px; bottom: -6px; width: 300px; z-index: 1; pointer-events: none; }
+.hero-art .majordome::before { content: ""; position: absolute; left: 8%; right: 0; top: 18%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--nest) 22%, transparent) 0%, transparent 68%); z-index: -1; }
+.hero-art .majordome img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%); filter: drop-shadow(0 18px 28px rgba(59,42,58,.16)); }
+@media (max-width: 480px) { .hero-art .majordome { width: 186px; right: -14px; bottom: -4px; z-index: 3; } .hero-art .float.f3 { right: auto; left: -6px; bottom: 36px; } }
