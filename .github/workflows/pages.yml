@@ -28,6 +28,8 @@ jobs:
           cp -r site/. _site/
           cp -r web/dist/. _site/app/
           touch _site/.nojekyll
+          # cache busting: each link to a CSS, script, video or image gets ?v=<fingerprint of the file>
+          python3 outils/site-versions.py _site
       - uses: actions/configure-pages@v5
         with:
           enablement: true
