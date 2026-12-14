@@ -52,9 +52,9 @@ export function habiller(text, o = {}) {
         corps.pop();
     const paragraphes = corps.join("\n").split(/\n{2,}/).filter((p) => p.trim())
         .map((p) => `<p style="margin:0 0 14px">${escapeHtml(p).replace(/\n/g, "<br>").replace(/(https?:\/\/[^\s<]+)/g, `<a href="$1" style="color:${C.corail}">$1</a>`)}</p>`).join("");
-    const pied = en
+    const pied = o.pied ?? (en
         ? `You receive this email because you use Lucien. To choose which reminders reach you: <a href="${base}/#/reglages" style="color:${C.gris}">Settings</a>.`
-        : `Vous recevez ce message parce que vous utilisez Lucien. Pour choisir les rappels que vous recevez : <a href="${base}/#/reglages" style="color:${C.gris}">Réglages</a>.`;
+        : `Vous recevez ce message parce que vous utilisez Lucien. Pour choisir les rappels que vous recevez : <a href="${base}/#/reglages" style="color:${C.gris}">Réglages</a>.`);
     return `<!doctype html><html lang="${en ? "en" : "fr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"></head>
 <body style="margin:0;background:${C.papier}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.papier}"><tr><td align="center" style="padding:28px 16px">

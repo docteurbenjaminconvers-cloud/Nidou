@@ -33,7 +33,7 @@ export async function envoyerEmail(mail: Mail): Promise<boolean> {
  * « Ouvrir Lucien : <lien> » turned into a button, and a footer saying who sends it and why.
  * Inline styles and tables only (what mail apps read); the logo is a PNG served by the app itself.
  */
-export function habiller(text: string, o: { titre?: string; langue?: string | null; base?: string } = {}): string {
+export function habiller(text: string, o: { titre?: string; langue?: string | null; base?: string; pied?: string } = {}): string {
   const en = o.langue === "en";
   const base = (o.base ?? process.env.LUCIEN_PUBLIC_URL ?? "https://app.monlucien.fr").replace(/\/$/, "");
   const C = { papier: "#FBF4F0", encre: "#3B2A3A", corail: "#D95F45", gris: "#8B6F84", ligne: "#F0E3EC" };
@@ -48,9 +48,9 @@ export function habiller(text: string, o: { titre?: string; langue?: string | nu
   while (corps.length && !corps[corps.length - 1].trim()) corps.pop();
   const paragraphes = corps.join("\n").split(/\n{2,}/).filter((p) => p.trim())
     .map((p) => `<p style="margin:0 0 14px">${escapeHtml(p).replace(/\n/g, "<br>").replace(/(https?:\/\/[^\s<]+)/g, `<a href="$1" style="color:${C.corail}">$1</a>`)}</p>`).join("");
-  const pied = en
+  const pied = o.pied ?? (en
     ? `You receive this email because you use Lucien. To choose which reminders reach you: <a href="${base}/#/reglages" style="color:${C.gris}">Settings</a>.`
-    : `Vous recevez ce message parce que vous utilisez Lucien. Pour choisir les rappels que vous recevez : <a href="${base}/#/reglages" style="color:${C.gris}">Réglages</a>.`;
+    : `Vous recevez ce message parce que vous utilisez Lucien. Pour choisir les rappels que vous recevez : <a href="${base}/#/reglages" style="color:${C.gris}">Réglages</a>.`);
   return `<!doctype html><html lang="${en ? "en" : "fr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"></head>
 <body style="margin:0;background:${C.papier}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.papier}"><tr><td align="center" style="padding:28px 16px">

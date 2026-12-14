@@ -6,6 +6,10 @@ type Statut = "en_attente" | "valide" | "refuse";
 interface CabinetAdmin { code: string; nom: string; email: string; ville: string | null; statut: Statut; cree_le: string; clients: number; abonnes: number }
 interface MessageSupport { id: string; user_email: string | null; sujet: string; message: string; contexte: Record<string, string>; traite: boolean; cree_le: string }
 interface LienPartage { code: string; nom: string; places: number; utilises: number; expire_le: string; cree_le: string; valable: boolean; url: string }
+interface Inscrit { email: string; situation: string | null; source: string | null; cree_le: string; langue: string | null }
+interface ListeAttente { total: number; par_situation: Record<string, number>; par_langue: Record<string, number>; liste: Inscrit[] }
+const SITUATION: Record<string, string> = { enfants: "Parent d'enfants à la maison", aidant: "Gère les papiers d'un parent", couple: "En couple, sans enfant", solo: "Seul·e, premier logement" };
+const LANGUE: Record<string, string> = { fr: "français", en: "anglais", es: "espagnol", it: "italien", el: "grec", ar: "arabe" };
 interface Invite { email: string; prenom: string | null; note: string | null; cree_le: string; inscrit: boolean; offert?: boolean }
 const SUJET: Record<string, string> = { question: "Question", probleme: "Problème", banque: "Banque", abonnement: "Abonnement", idee: "Idée" };
 interface Resume { cabinets: { en_attente: number; valides: number; refuses: number }; via_cabinets: { foyers: number; abonnes: number }; foyers: { total: number; abonnes: number }; ia: { gratuit_eur: number; payant_eur: number } }
@@ -25,6 +29,12 @@ function demo() {
     { code: "TEST-QQQQ", nom: "Test test", email: "test@test.com", ville: null, statut: "refuse", cree_le: j(20), clients: 0, abonnes: 0 },
   ];
   let liensDemo: LienPartage[] = [];
+  let attente: Inscrit[] = [
+    { email: "julie.r@exemple.fr", situation: "enfants", source: "site-fr", cree_le: j(0.3), langue: "fr" },
+    { email: "marc.b@exemple.fr", situation: "aidant", source: "site-fr", cree_le: j(2), langue: "fr" },
+    { email: "elena.p@exemple.gr", situation: null, source: "site-el", cree_le: j(5), langue: "el" },
+  ];
+  const resumeAttente = (): ListeAttente => ({ total: attente.length, par_situation: attente.reduce<Record<string, number>>((a, x) => { const k = x.situation ?? "non précisée"; a[k] = (a[k] ?? 0) + 1; return a; }, {}), par_langue: attente.reduce<Record<string, number>>((a, x) => { const k = x.langue ?? "fr"; a[k] = (a[k] ?? 0) + 1; return a; }, {}), liste: attente.map((x) => ({ ...x })) });
   let invites: Invite[] = [{ email: "christina@exemple.fr", prenom: "Christina", note: null, cree_le: j(1), inscrit: true }, { email: "anne@exemple.fr", prenom: "Anne", note: null, cree_le: j(0.5), inscrit: false }];
   let messages: MessageSupport[] = [
     { id: "m1", user_email: "camille@exemple.fr", sujet: "banque", message: "Bonjour, ma banque (Crédit Agricole) me demande de me reconnecter tous les 3 mois, c'est normal ?", contexte: { foyer: "Famille Martin", formule: "duo", abonnement: "active", appareil: "iPhone, Safari, appli installée", ecran: "390×844", page: "budget" }, traite: false, cree_le: j(0.2) },
@@ -52,6 +62,9 @@ function demo() {
     async creerLien(p: { nom: string; places: number; jours: number }) { const code = Math.random().toString(36).slice(2, 12).padEnd(10, "x"); const url = `${location.origin}/?invitation=${code}`; liensDemo = [{ code, nom: p.nom, places: p.places, utilises: 0, expire_le: new Date(Date.now() + p.jours * 864e5).toISOString(), cree_le: new Date().toISOString(), valable: true, url }, ...liensDemo]; return { code, url }; },
     async supprimerLien(code: string) { liensDemo = liensDemo.filter((x) => x.code !== code); },
     async lienConnexion() { return { lien: "https://nidou.onrender.com/api/auth/lien?token=demo", valable_minutes: 30 }; },
+    async attente() { return resumeAttente(); },
+    async retirerInscrit(email: string) { attente = attente.filter((x) => x.email !== email); },
+    async csvAttente() { return null; },
   };
 }
 
@@ -80,6 +93,9 @@ function serveur(jeton: string) {
     liens: () => appel<{ liens: LienPartage[] }>("/admin/acces/liens").then((r) => r.liens),
     creerLien: (p: { nom: string; places: number; jours: number }) => appel<{ code: string; url: string }>("/admin/acces/liens", { method: "POST", body: JSON.stringify(p) }),
     supprimerLien: (code: string) => appel(`/admin/acces/liens/${code}`, { method: "DELETE" }),
+    attente: () => appel<ListeAttente>("/admin/waitlist"),
+    retirerInscrit: (email: string) => appel(`/admin/waitlist/${encodeURIComponent(email)}`, { method: "DELETE" }),
+    async csvAttente() { const r = await fetch("/api/admin/waitlist.csv", { headers: h }); return r.ok ? r.blob() : null; },
   };
 }
 
@@ -94,7 +110,10 @@ export function PageAdmin({ api }: { api: Api }) {
   const [msg, setMsg] = useState<string | null>(null);
   const [edition, setEdition] = useState<CabinetAdmin | null>(null);
   const [ajout, setAjout] = useState<{ nom: string; email: string; ville: string } | null>(null);
-  const [onglet, setOnglet] = useState<"cabinets" | "messages" | "acces">("cabinets");
+  const [onglet, setOnglet] = useState<"cabinets" | "messages" | "acces" | "attente">("cabinets");
+  const [attente, setAttente] = useState<ListeAttente | null>(null);
+  const [qAttente, setQAttente] = useState("");
+  const chargerAttente = async () => { if (client) setAttente(await client.attente().catch(() => null)); };
   const [acces, setAcces] = useState<{ restreint: boolean; liste: Invite[] } | null>(null);
   const [nouvel, setNouvel] = useState<{ email: string; prenom: string; offert?: boolean }>({ email: "", prenom: "", offert: true });
   const [liens, setLiens] = useState<LienPartage[]>([]);
@@ -134,7 +153,7 @@ export function PageAdmin({ api }: { api: Api }) {
   return (
     <div className="app admin"><div className="screen admin-page">
       <div className="admin-tete">
-        <div><p className="admin-marque">Lucien · administration</p><h1 className="detail-title">{onglet === "messages" ? "Messages des utilisateurs" : onglet === "acces" ? "Avant-première" : "Cabinets partenaires"}</h1></div>
+        <div><p className="admin-marque">Lucien · administration</p><h1 className="detail-title">{onglet === "messages" ? "Messages des utilisateurs" : onglet === "acces" ? "Avant-première" : onglet === "attente" ? "Liste d'attente du site" : "Cabinets partenaires"}</h1></div>
         <div className="admin-tete-actions">
           {!enDemo && <button className="btn ghost" onClick={async () => { const b = await client.csv(); if (!b) return; const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = "cabinets-partenaires.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }}>Exporter (CSV)</button>}
           <button className="btn" onClick={() => setAjout({ nom: "", email: "", ville: "" })}>+ Ajouter un cabinet</button>
@@ -157,10 +176,36 @@ export function PageAdmin({ api }: { api: Api }) {
       <div className="pills admin-onglets">
         <button className="pill" aria-pressed={onglet === "cabinets"} onClick={() => setOnglet("cabinets")}>Cabinets</button>
         <button className="pill" aria-pressed={onglet === "acces"} onClick={async () => { setOnglet("acces"); setAcces(await client.acces().catch(() => null)); setLiens(await client.liens().catch(() => [])); }}>Avant-première</button>
+        <button className="pill" aria-pressed={onglet === "attente"} onClick={() => { setOnglet("attente"); chargerAttente(); }}>Liste d'attente{attente ? ` (${attente.total})` : ""}</button>
         <button className="pill" aria-pressed={onglet === "messages"} onClick={() => { setOnglet("messages"); chargerMessages(); }}>Messages des utilisateurs{messages ? ` (${messages.filter((m) => !m.traite).length} à traiter)` : ""}</button>
       </div>
 
-      {onglet === "acces" ? (
+      {onglet === "attente" ? (
+        !attente ? <p className="note">Chargement…</p> : (
+          <div className="admin-liste">
+            <div className="admin-chiffres">
+              <div><b>{attente.total}</b><span>inscrit{attente.total > 1 ? "s" : ""} sur monlucien.fr</span></div>
+              {Object.entries(attente.par_situation).sort((a, b) => b[1] - a[1]).map(([k, n]) => <div key={k}><b>{n}</b><span>{SITUATION[k] ?? "situation non précisée"}</span></div>)}
+              <div><b>{Object.keys(attente.par_langue).length}</b><span>langue{Object.keys(attente.par_langue).length > 1 ? "s" : ""}</span><small>{Object.entries(attente.par_langue).map(([k, n]) => `${LANGUE[k] ?? k} ${n}`).join(" · ")}</small></div>
+            </div>
+            <div className="admin-filtres">
+              <input className="in" type="search" placeholder="Chercher une adresse" value={qAttente} onChange={(e) => setQAttente(e.target.value)} />
+              {!enDemo && <button className="btn ghost" onClick={async () => { const b = await client.csvAttente(); if (!b) return; const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = "liste-attente-lucien.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }}>Exporter (CSV)</button>}
+            </div>
+            {attente.liste.filter((x) => !qAttente.trim() || x.email.includes(qAttente.trim().toLowerCase())).map((x) => (
+              <div key={x.email} className="admin-carte">
+                <div className="admin-carte-tete">
+                  <div><b data-pas-traduire>{x.email}</b><span>{x.situation ? SITUATION[x.situation] ?? x.situation : "Situation non précisée"} · site en {LANGUE[x.langue ?? "fr"] ?? x.langue} · inscrit(e) le {dateFr(x.cree_le)}</span></div>
+                </div>
+                <div className="admin-carte-actions">
+                  <button className="link" onClick={async () => { if (!confirm(`Retirer ${x.email} de la liste d'attente ? C'est définitif.`)) return; try { await client.retirerInscrit(x.email); await chargerAttente(); info("Adresse retirée de la liste"); } catch (e) { info((e as Error).message); } }}>Retirer de la liste</button>
+                </div>
+              </div>
+            ))}
+            <p className="note" style={{ marginTop: 18 }}>Chaque inscrit reçoit un email de confirmation avec un lien pour quitter la liste. L'export contient ce lien pour chaque adresse : à mettre dans l'email du lancement. La politique de confidentialité prévoit d'effacer la liste au plus tard 12 mois après le lancement.</p>
+          </div>
+        )
+      ) : onglet === "acces" ? (
         <div className="admin-liste">
           <p className="note">{acces?.restreint ? "Accès sur invitation : seules les personnes de cette liste (et celles déjà inscrites) peuvent se connecter." : "Accès ouvert à tous (LUCIEN_ACCES n'est pas réglé sur « restreint ») : cette liste n'est pas nécessaire."}</p>
           <form className="admin-form" onSubmit={async (e) => { e.preventDefault(); try { const x = await client.inviter(nouvel); info(x.envoye ? `Invitation envoyée à ${nouvel.email}` : `${nouvel.email} ajouté(e) (email non envoyé : service d'email non configuré)`); setNouvel({ email: "", prenom: "", offert: true }); setAcces(await client.acces()); } catch (x) { info((x as Error).message); } }}>

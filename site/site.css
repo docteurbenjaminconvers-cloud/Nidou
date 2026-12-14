@@ -559,3 +559,7 @@ html[dir="rtl"] .btn-film .film-vignette .play { left: auto; right: 8px; }
 html[dir="rtl"] .film-carte .film-legende { left: auto; right: 22px; }
 @media (max-width: 480px) { .film-carte { border-radius: 18px; } .film-carte .play { width: 66px; height: 66px; font-size: 22px; } .film-carte .film-legende { font-size: 17px; left: 16px; bottom: 14px; } }
 @media (prefers-reduced-motion: reduce) { .film-carte img, .film-carte .play { transition: none; } }
+
+/* information under the waiting-list form (what the address is used for, how to leave) */
+.join .form-note { margin-top: 14px; font-size: 13.5px; line-height: 1.5; opacity: .78; max-width: 60ch; }
+.join .form-note a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }

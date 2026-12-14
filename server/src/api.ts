@@ -36,6 +36,7 @@ import { appliquerAbonnement, capaciteComptes, creerCheckout, FORMULES, portail,
 import { pointDuFoyer } from "./hebdo.js";
 import { monterEspaces } from "./espaces.js";
 import { adminOk, monterPartenaires } from "./partenaires.js";
+import { monterListeAttente } from "./listeAttente.js";
 import { monterSupport } from "./support.js";
 import { DESTINATIONS } from "./destinations.js";
 import { connexionEnDouble } from "./doublons.js";
@@ -180,7 +181,7 @@ export function createApi(db: Db, opts: { uploadDir: string; fetcher?: typeof fe
    * without a session every route answers 401 `non_connecte`. LUCIEN_AUTH=0 keeps the single-household prototype.
    */
   api.use("*", async (c, next) => {
-    if (c.req.path.includes("/auth/") || c.req.path.endsWith("/inbox") || c.req.path.endsWith("/bank/webhook") || c.req.path.endsWith("/bank/callback") || c.req.path.endsWith("/bank/eb/callback") || c.req.path.endsWith("/stripe/webhook") || c.req.path.endsWith("/waitlist") || (c.req.path.endsWith("/partenaires") && c.req.method === "POST") || /^(\/api)?\/admin\//.test(c.req.path) || (c.req.path.endsWith("/ia/depense") && adminOk(c.req.header("authorization"))) || c.req.path.includes("/veille/p/") || c.req.path.includes("/signature/p/") || c.req.path.includes("/comptable/") || c.req.path.includes("/poche-ado/") || c.req.path.includes("/papier-partage/") || /\/agenda\/[^/]+\.ics$/.test(c.req.path) || c.req.path.endsWith("/veille/callback")) return next();
+    if (c.req.path.includes("/auth/") || c.req.path.endsWith("/inbox") || c.req.path.endsWith("/bank/webhook") || c.req.path.endsWith("/bank/callback") || c.req.path.endsWith("/bank/eb/callback") || c.req.path.endsWith("/stripe/webhook") || c.req.path.endsWith("/waitlist") || c.req.path.endsWith("/waitlist/desinscription") || (c.req.path.endsWith("/partenaires") && c.req.method === "POST") || /^(\/api)?\/admin\//.test(c.req.path) || (c.req.path.endsWith("/ia/depense") && adminOk(c.req.header("authorization"))) || c.req.path.includes("/veille/p/") || c.req.path.includes("/signature/p/") || c.req.path.includes("/comptable/") || c.req.path.includes("/poche-ado/") || c.req.path.includes("/papier-partage/") || /\/agenda\/[^/]+\.ics$/.test(c.req.path) || c.req.path.endsWith("/veille/callback")) return next();
     let row;
     let user = null as { id: string; email: string; prenom: string | null } | null;
     if (AUTH_ON()) {
@@ -327,6 +328,7 @@ export function createApi(db: Db, opts: { uploadDir: string; fetcher?: typeof fe
   // ---------- offre et espaces payants (modules) ----------
   monterEspaces(api, db, { household, isOwner, email: (c) => currentUser(c)?.email ?? null, uploadDir: opts.uploadDir });
   monterPartenaires(api, db, { household });
+  monterListeAttente(api, db);
   monterSupport(api, db, { household, utilisateur: currentUser });
   monterAcces(api, db);
   monterPartages(api, db, { household });

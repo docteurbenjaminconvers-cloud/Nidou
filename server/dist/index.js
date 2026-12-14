@@ -78,15 +78,7 @@ app.route("/api", createApi(db, { uploadDir: join(DATA_DIR, "uploads") }));
 // MCP endpoint (streamable HTTP). Claude Desktop / claude.ai: https://<host>/mcp
 app.all("/mcp", (c) => handleMcpRequest(db, c.req.raw));
 app.all("/mcp/:token", (c) => handleMcpRequest(db, c.req.raw, c.req.param("token")));
-// Public waitlist endpoint used by the marketing site (site/).
-app.post("/api/waitlist", async (c) => {
-    const body = await c.req.json().catch(() => ({}));
-    const email = String(body.email ?? "").trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
-        return c.json({ error: "email", message: "Adresse email invalide." }, 400);
-    const added = db.addToWaitlist(email, body.situation ? String(body.situation).slice(0, 80) : null, body.source ? String(body.source).slice(0, 80) : null);
-    return c.json({ ok: true, nouveau: added, position: db.countWaitlist() });
-});
+// The waitlist of the marketing site (sign-up, confirmation email, unsubscribe, admin): listeAttente.ts, under /api.
 // Marketing site (site/) served under /site when present; in production it lives on monlucien.fr.
 const SITE_DIR = join(__dirname, "..", "..", "site");
 if (existsSync(SITE_DIR))
