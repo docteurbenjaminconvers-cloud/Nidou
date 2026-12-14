@@ -103,7 +103,7 @@
       <div class="cta">
         <a class="btn big cta-principal" href="#inscription" data-i18n="t9" data-ouvert="o1">Εγγραφή στη λίστα αναμονής</a>
         <a class="btn ghost big" href="../app/" data-i18n="d1">Δοκιμάστε το demo</a>
-        <button class="btn-film" id="voir-film" type="button" aria-haspopup="dialog"><span class="play" aria-hidden="true">▶</span><span data-i18n="film1">Δείτε την ταινία</span><small>1 min</small></button>
+        <button class="btn-film" id="voir-film" type="button" aria-haspopup="dialog"><span class="film-vignette" aria-hidden="true"><video id="film-extrait" src="../video/lucien-film-extrait.mp4" poster="../video/lucien-film-extrait.webp" muted loop playsinline autoplay preload="metadata" width="480" height="270"></video><span class="play">▶</span></span><span class="film-txt"><span data-i18n="film1">Δείτε την ταινία</span><small>1 min</small></span></button>
       </div>
       <ul class="pills-trust">
         <li data-i18n="h1">Φιλοξενία στην Ευρώπη</li>
@@ -750,6 +750,13 @@
       if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) jouerFond(); else fond.pause(); }, { threshold: 0.05 }).observe(fond);
       else jouerFond();
     }
+  }
+  // ---- moving thumbnail on the "watch the film" button: still image for reduced motion / data saver ----
+  var extrait = document.getElementById("film-extrait");
+  if (extrait) {
+    var economie = navigator.connection && navigator.connection.saveData;
+    if (reduce || economie) { extrait.removeAttribute("autoplay"); extrait.pause(); }
+    else { extrait.muted = true; extrait.play().catch(function () {}); }
   }
   // ---- full film in a dialog, with sound ----
   var dlg = document.getElementById("film-dialog"), film = document.getElementById("film"), ouvrirFilm = document.getElementById("voir-film");

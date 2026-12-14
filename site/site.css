@@ -519,10 +519,16 @@ html[dir="rtl"] .legal .tableau th, html[dir="rtl"] .legal .tableau td { text-al
 .hero-fond::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 95%, transparent) 0%, color-mix(in srgb, var(--paper) 88%, transparent) 48%, color-mix(in srgb, var(--paper) 62%, transparent) 78%, color-mix(in srgb, var(--paper) 50%, transparent) 100%); }
 @media (max-width: 900px) { .hero-fond::after { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 93%, transparent) 0%, color-mix(in srgb, var(--paper) 86%, transparent) 55%, color-mix(in srgb, var(--paper) 70%, transparent) 100%); } }
-.btn-film { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 8px; border: 0; background: none; color: var(--ink); font: 800 16px/1 var(--font); cursor: pointer; border-radius: 999px; }
-.btn-film .play { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-size: 13px; padding-left: 3px; transition: transform .15s; }
+.btn-film { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 6px 18px 6px 6px; border: 0; background: color-mix(in srgb, var(--white) 82%, transparent); color: var(--ink); font: 800 16px/1 var(--font); cursor: pointer; border-radius: 20px; box-shadow: var(--shadow-lg); text-align: start; }
+.film-vignette { position: relative; flex: 0 0 auto; width: 150px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #1c141e; }
+.film-vignette video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.btn-film .film-vignette .play { position: absolute; left: 8px; bottom: 8px; width: 30px; height: 30px; font-size: 10px; padding-left: 2px; background: color-mix(in srgb, var(--ink) 82%, transparent); box-shadow: 0 0 0 3px rgba(255,255,255,.4); }
+html[dir="rtl"] .btn-film .film-vignette .play { left: auto; right: 8px; }
+.film-txt { display: flex; flex-direction: column; gap: 6px; }
+.btn-film .play { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-size: 13px; padding-left: 3px; transition: scale .15s; }
 .btn-film small { font-weight: 700; font-size: 13px; color: var(--mist); }
-.btn-film:hover .play { transform: scale(1.08); }
+.btn-film:hover .play { scale: 1.08; }
+@media (max-width: 480px) { .film-vignette { width: 128px; } }
 .btn-film:focus-visible { outline: 3px solid var(--nest); outline-offset: 2px; }
 .film-dialog { border: 0; padding: 0; background: transparent; width: min(1100px, 94vw, (100vh - 150px) * 16 / 9); width: min(1100px, 94vw, (100dvh - 150px) * 16 / 9); max-width: none; max-height: none; overflow: visible; }
 .film-dialog::backdrop { background: rgba(35, 26, 35, .86); }
