@@ -19,6 +19,7 @@ import { initPush } from "./push.js";
 import { decrireDisque, etatDisque, planifierSauvegardes } from "./sauvegardeJob.js";
 import { demarrerBoite } from "./boiteBrevo.js";
 import { handleMcpRequest } from "./mcp.js";
+import { plateforme } from "./plateforme.js";
 import { seedDemo } from "./seed.js";
 import { demoStatement } from "./seed-statement.js";
 import { parseStatement, merchantOf, categorise, fingerprint } from "./transactions.js";
@@ -74,6 +75,8 @@ console.log(`[push] clés : ${{ env: "réglage du serveur", disque: "sur le disq
     if (process.env.LUCIEN_COFFRE_MIGRER === "1")
         chiffrerExistants(join(DATA_DIR, "uploads")).then((r) => console.log(`[coffre] anciens fichiers chiffrés : ${r.chiffres} (déjà chiffrés : ${r.deja})`)).catch((err) => console.error("[coffre] chiffrement des anciens fichiers interrompu :", err.message));
 }
+// Console Kookla Platform: signed read-only figures, mounted before the app's API (which asks for a session).
+app.route("/api/plateforme", plateforme(db));
 app.route("/api", createApi(db, { uploadDir: join(DATA_DIR, "uploads") }));
 // MCP endpoint (streamable HTTP). Claude Desktop / claude.ai: https://<host>/mcp
 app.all("/mcp", (c) => handleMcpRequest(db, c.req.raw));
