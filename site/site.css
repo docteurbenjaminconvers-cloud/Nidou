@@ -84,6 +84,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hp-texte { display: flex; flex-direction: column; gap: 4px; line-height: 1.3; }
 .hp-texte b { font-size: 17px; font-weight: 900; }
 .hp-texte span { font-size: 14.5px; font-weight: 700; color: var(--mist); }
+.hp-texte .hp-lien { margin-top: 2px; font-style: normal; font-size: 14.5px; font-weight: 900; color: var(--nest-deep); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: rgba(196, 81, 58, .35); }
+.hp-lien::after { content: " →"; } html[dir="rtl"] .hp-lien::after { content: " ←"; }
+.hero-prix:hover .hp-lien { text-decoration-color: currentColor; }
 .hp-badge { position: absolute; top: -13px; inset-inline-end: -10px; padding: 5px 12px; border-radius: 999px; background: var(--yolk); color: #3b2a3a; font-size: 12.5px; font-weight: 900; transform: rotate(4deg); box-shadow: 0 6px 14px rgba(233, 178, 58, .35); white-space: nowrap; }
 html[dir="rtl"] .hp-badge { transform: rotate(-4deg); }
 @media (prefers-reduced-motion: reduce) { .hero-prix { transition: none; } .hero-prix:hover { transform: none; } }
