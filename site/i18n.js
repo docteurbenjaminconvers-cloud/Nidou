@@ -1,6 +1,7 @@
 /* Lucien — traductions du site. Le français est dans le HTML ; chaque clé data-i18n reçoit ici sa version EN / ES / IT / EL / AR. */
 window.LUCIEN_I18N = {
   en: {
+    hp7: "€5.75", hp4: "All of Lucien, billed yearly", hp5: "15 days free, no card needed",
     film1: "Watch the film", film2: "Lucien presentation film", film3: "AI-generated images, fictional people. Spoken in French, with English subtitles.", film4: "Close",
     w12: "Shopping",
     w13: "One shopping list for the whole household",
@@ -95,6 +96,7 @@ window.LUCIEN_I18N = {
     nq7: "Does Lucien help with a move or a new baby?", nq8: "Yes. In “Life situations”, choose what is happening and when: moving house, a birth, marriage or civil partnership, a separation, the death of a relative, a new car, losing a job, buying a home, getting a mortgage, a child leaving to study, retirement. Each step lands in your calendar on the right date, linked to your contracts, with the letters ready: change of address, notice to the landlord.",
   },
   es: {
+    hp7: "5,75 €", hp4: "Todo Lucien, con pago anual", hp5: "15 días gratis, sin tarjeta",
     film1: "Ver la película", film2: "Película de presentación de Lucien", film3: "Imágenes generadas por IA, personas ficticias. Hablada en francés, con subtítulos en español.", film4: "Cerrar",
     w12: "Compras",
     w13: "Una lista de la compra para todo el hogar",
@@ -189,6 +191,7 @@ window.LUCIEN_I18N = {
     nq7: "¿Lucien me ayuda con una mudanza o un nacimiento?", nq8: "Sí. En «Situaciones de la vida», elige lo que ocurre y su fecha: mudanza, nacimiento, boda o pareja de hecho, separación, fallecimiento de un familiar, coche nuevo, pérdida de empleo, compra de una vivienda, préstamo hipotecario, un hijo que se va a estudiar, jubilación. Cada trámite llega a tu agenda en la fecha adecuada, vinculado a tus contratos, con las cartas listas: cambio de dirección, preaviso al arrendador.",
   },
   it: {
+    hp7: "5,75 €", hp4: "Tutto Lucien, con pagamento annuale", hp5: "15 giorni gratis, senza carta",
     film1: "Guarda il film", film2: "Film di presentazione di Lucien", film3: "Immagini generate dall'IA, persone immaginarie. In francese, con sottotitoli in italiano.", film4: "Chiudi",
     w12: "Spesa",
     w13: "Una lista della spesa per tutta la famiglia",
@@ -283,6 +286,7 @@ window.LUCIEN_I18N = {
     nq7: "Lucien mi aiuta con un trasloco o una nascita?", nq8: "Sì. In «Situazioni di vita», scegli cosa succede e la data: trasloco, nascita, matrimonio o unione civile, separazione, lutto in famiglia, auto nuova, perdita del lavoro, acquisto di una casa, mutuo, un figlio che parte per studiare, pensione. Ogni pratica arriva nella tua agenda alla data giusta, collegata ai tuoi contratti, con le lettere pronte: cambio di indirizzo, disdetta al proprietario.",
   },
   el: {
+    hp7: "5,75 €", hp4: "Όλο το Lucien, με ετήσια χρέωση", hp5: "15 ημέρες δωρεάν, χωρίς κάρτα",
     film1: "Δείτε την ταινία", film2: "Ταινία παρουσίασης του Lucien", film3: "Εικόνες που δημιουργήθηκαν με ΤΝ, φανταστικά πρόσωπα. Στα γαλλικά, με ελληνικούς υπότιτλους.", film4: "Κλείσιμο",
     w12: "Ψώνια",
     w13: "Μία λίστα για τα ψώνια όλου του σπιτιού",
@@ -664,6 +668,7 @@ window.LUCIEN_I18N = {
     nq8: "Ναι. Στις «Καταστάσεις ζωής», επιλέξτε τι συμβαίνει και πότε: μετακόμιση, γέννηση, γάμος ή σύμφωνο συμβίωσης, χωρισμός, απώλεια συγγενή, νέο αυτοκίνητο, απώλεια εργασίας, αγορά κατοικίας, στεγαστικό δάνειο, παιδί που φεύγει για σπουδές, σύνταξη. Κάθε βήμα μπαίνει στο ημερολόγιό σας την κατάλληλη ημερομηνία, συνδεδεμένο με τις συμβάσεις σας, με τις επιστολές έτοιμες: αλλαγή διεύθυνσης, καταγγελία μίσθωσης στον ιδιοκτήτη."
   },
   ar: {
+    hp7: "5,75 €", hp4: "كل لوسيان، باشتراك سنوي", hp5: "15 يومًا مجانًا، دون بطاقة بنكية",
     film1: "شاهد الفيلم", film2: "فيلم تقديم Lucien", film3: "صور مولّدة بالذكاء الاصطناعي، وأشخاص خياليون. الفيلم بالفرنسية مع ترجمة عربية.", film4: "إغلاق",
     w12: "التسوّق",
     w13: "قائمة تسوّق واحدة للعائلة كلها",

@@ -76,7 +76,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero h1 b { color: var(--nest); font-weight: 600; position: relative; white-space: nowrap; }
 .hero h1 b::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .18em; background: var(--yolk); opacity: .45; border-radius: 1em; z-index: -1; transform: rotate(-1.2deg); }
 .hero .lead { margin-top: 20px; }
-.hero .cta { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; align-items: center; }
+.hero-prix { position: relative; display: inline-flex; align-items: center; gap: 18px; margin: 26px 0 0; padding: 14px 26px 14px 20px; border-radius: 24px; background: var(--white); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.hero-prix:hover, .hero-prix:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.hp-prix { display: flex; flex-direction: column; align-items: center; line-height: 1; padding-inline-end: 18px; border-inline-end: 2px dashed var(--line); }
+.hp-prix small { font-size: 12.5px; font-weight: 800; color: var(--mist); }
+.hp-prix b { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 40px; color: var(--nest-deep); margin: 4px 0 3px; letter-spacing: -.01em; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.hp-texte { display: flex; flex-direction: column; gap: 4px; line-height: 1.3; }
+.hp-texte b { font-size: 17px; font-weight: 900; }
+.hp-texte span { font-size: 14.5px; font-weight: 700; color: var(--mist); }
+.hp-badge { position: absolute; top: -13px; inset-inline-end: -10px; padding: 5px 12px; border-radius: 999px; background: var(--yolk); color: #3b2a3a; font-size: 12.5px; font-weight: 900; transform: rotate(4deg); box-shadow: 0 6px 14px rgba(233, 178, 58, .35); white-space: nowrap; }
+html[dir="rtl"] .hp-badge { transform: rotate(-4deg); }
+@media (prefers-reduced-motion: reduce) { .hero-prix { transition: none; } .hero-prix:hover { transform: none; } }
+@media (max-width: 520px) { .hero-prix { gap: 14px; padding: 14px 18px 14px 14px; } .hp-prix { padding-inline-end: 14px; } .hp-prix b { font-size: 34px; } .hp-texte b { font-size: 15.5px; } .hp-texte span { font-size: 13.5px; } }
+.hero .cta { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; align-items: center; }
 .pills-trust { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .pills-trust li { font-size: 13.5px; font-weight: 800; padding: 7px 14px 7px 30px; border-radius: 999px; background: var(--white); box-shadow: var(--shadow); position: relative; }
 .pills-trust li::before { content: ""; position: absolute; left: 12px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--moss); box-shadow: inset 0 0 0 2px var(--mint-ink); opacity: .9; }
