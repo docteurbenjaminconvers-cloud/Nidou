@@ -2957,7 +2957,14 @@
   "Sur iPhone, ajoutez d'abord Lucien à l'écran d'accueil (Partager, puis « Sur l'écran d'accueil »).": "On iPhone, first add Lucien to the home screen (Share, then “Add to Home Screen”).",
   "Un prélèvement qui arrive, une échéance, un préavis : Lucien vous prévient même appli fermée, jamais la nuit.": "A direct debit coming up, a deadline, a notice period: Lucien lets you know even when the app is closed, never at night.",
   "Les notifications sur ce téléphone ne sont pas encore disponibles.": "Notifications on this phone aren't available yet.",
-  "Recevez vos rappels d'échéances et vos économies même quand l'appli est fermée, entre 8 h et 21 h.": "Get your deadline reminders and savings even when the app is closed, between 8 am and 9 pm."
+  "Recevez vos rappels d'échéances et vos économies même quand l'appli est fermée, entre 8 h et 21 h.": "Get your deadline reminders and savings even when the app is closed, between 8 am and 9 pm.",
+  "Ajouter Lucien à l'écran d'accueil": "Add Lucien to the home screen",
+  "Lucien sur votre écran d'accueil": "Lucien on your home screen",
+  "S'ouvre comme une appli, avec les rappels sur votre téléphone. Gratuit.": "Opens like an app, with reminders on your phone. Free.",
+  "Touchez Partager (le carré avec une flèche), puis « Sur l'écran d'accueil ». Les rappels arrivent ensuite sur votre iPhone.": "Tap Share (the square with an arrow), then “Add to Home Screen”. Reminders will then reach your iPhone.",
+  "Menu ⋮ du navigateur, puis « Ajouter à l'écran d'accueil ».": "Browser menu ⋮, then “Add to Home screen”.",
+  "Installer": "Install",
+  "Compris": "Got it"
  },
  "motifs": [
   [

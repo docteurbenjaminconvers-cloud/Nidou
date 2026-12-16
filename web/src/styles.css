@@ -1820,3 +1820,14 @@ section.visite-cible { padding: 10px; margin-left: -10px; margin-right: -10px; }
 .push-invite b { display: block; font-size: 15.5px; margin-bottom: 2px; }
 .push-invite > span:nth-child(2) { font-size: 14px; line-height: 1.4; color: var(--ink); }
 .push-invite-actions { grid-column: 2; display: flex; gap: 14px; align-items: center; margin-top: 6px; }
+
+/* Invitation « Ajouter à l'écran d'accueil » (téléphone, navigateur seulement) */
+.a2hs{position:fixed;left:12px;right:12px;bottom:calc(108px + env(safe-area-inset-bottom,0px));z-index:60;display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 10px 12px 12px;border-radius:16px;background:#3b2a3b;color:#f3f1ea;box-shadow:0 12px 32px rgba(0,0,0,.28);animation:a2hs-in .3s ease}
+@keyframes a2hs-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.a2hs img{width:44px;height:44px;border-radius:10px;display:block}
+.a2hs>div{display:grid;gap:2px;min-width:0}
+.a2hs b{font-size:14.5px;line-height:1.25}
+.a2hs span{font-size:12.5px;line-height:1.4;opacity:.8}
+.a2hs .btn{white-space:nowrap;padding:8px 14px}
+.a2hs-x{width:32px;height:32px;border:0;background:transparent;color:#aaa;font-size:22px;line-height:1;cursor:pointer}
+@media (min-width:980px){.a2hs{display:none}}

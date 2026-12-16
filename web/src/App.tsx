@@ -54,6 +54,8 @@ const TabIcon = ({ d }: { d: string }) => (
 /** The app's language is sent once per launch: emails and notifications follow it. */
 let langueEnvoyee = false;
 
+import { InviterInstallation } from "./InviterInstallation";
+
 export default function App() {
   const [api, setApi] = useState<Api | null>(null);
   const [route, setRoute] = useState<Route>(() => parseHash());
@@ -192,6 +194,7 @@ export default function App() {
         <Today api={api} household={household} deadlines={deadlines} docs={docs} charges={charges} budget={budget} go={go} onDone={onDone} unread={notifs.unread} famille={famille} />
       )}
 
+      {api.mode !== "demo" && <InviterInstallation />}
       <nav className="tabs" aria-label="Navigation">
         <div className="tabs-inner">
           <div className="tabs-marque" aria-hidden="true"><Logo /></div>
