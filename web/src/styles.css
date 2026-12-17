@@ -1831,3 +1831,6 @@ section.visite-cible { padding: 10px; margin-left: -10px; margin-right: -10px; }
 .a2hs .btn{white-space:nowrap;padding:8px 14px}
 .a2hs-x{width:32px;height:32px;border:0;background:transparent;color:#aaa;font-size:22px;line-height:1;cursor:pointer}
 @media (min-width:980px){.a2hs{display:none}}
+.a2hs{grid-template-columns:44px minmax(0,1fr) 32px!important;grid-template-areas:"i t x" "i b x";align-items:start!important;row-gap:10px}
+.a2hs img{grid-area:i;align-self:center}.a2hs>div{grid-area:t}.a2hs-x{grid-area:x}
+.a2hs .btn{grid-area:b;justify-self:start}
